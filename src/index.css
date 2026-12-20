@@ -33,6 +33,25 @@
     scroll-behavior: smooth;
     background-color: var(--color-meadow-50);
     color: #0c2612;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form focus */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   html[dir="rtl"] {
@@ -138,7 +157,11 @@
 }
 
 .pb-safe {
-  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.25rem);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.35rem);
+}
+
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
 }
 
 @media (prefers-reduced-motion: reduce) {

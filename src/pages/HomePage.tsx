@@ -113,7 +113,7 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
   return (
     <div className="space-y-12 sm:space-y-18">
       {/* Lush 3D Pasture Hero */}
-      <section className="relative overflow-hidden bg-[#0a3613] text-white min-h-[520px] sm:min-h-[590px] flex items-center">
+      <section className="relative overflow-hidden bg-[#0a3613] text-white min-h-[430px] sm:min-h-[560px] flex items-center">
         <SafeImage
           src={ASSET_PATHS.heroPasture}
           alt="Holstein dairy cow grazing in a vibrant emerald green grass pasture"
@@ -132,23 +132,23 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
           }`}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 pb-32 sm:pt-16 sm:pb-36 lg:pb-40">
-          <div className="max-w-3xl space-y-5">
-            <p className="text-sm font-semibold text-[#ffe05a] drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-20 sm:pt-16 sm:pb-36 lg:pb-40">
+          <div className="max-w-3xl space-y-4 sm:space-y-5">
+            <p className="text-xs sm:text-sm font-semibold text-[#ffe05a] drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]">
               {COPY.brandName[lang]} · Karachi · ahgrassandsilage.com
             </p>
-            <h1 className="text-balance text-[clamp(1.85rem,3.8vw,3.15rem)] font-extrabold leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+            <h1 className="text-balance text-[clamp(1.6rem,4.5vw,3.1rem)] font-extrabold leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
               {COPY.heroTitle[lang]}
             </h1>
-            <p className="text-[15px] sm:text-lg text-white/95 leading-relaxed max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
+            <p className="text-sm sm:text-lg text-white/95 leading-relaxed max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
               {COPY.heroSubtitle[lang]}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
               <a
                 href={PAGE_SEO.order.path}
                 onClick={(e) => handleLinkNav(e, 'order')}
-                className="btn-3d-gold min-h-[48px] px-6 py-3 rounded-xl font-bold text-sm sm:text-base inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                className="btn-3d-gold min-h-[48px] px-4 sm:px-6 py-3 rounded-xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <ShoppingCart className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{COPY.ctaOrder[lang]}</span>
@@ -157,7 +157,7 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
               <a
                 href={PAGE_SEO.bill.path}
                 onClick={(e) => handleLinkNav(e, 'bill')}
-                className="btn-3d-green min-h-[48px] px-5 py-3 rounded-xl font-bold text-sm sm:text-base text-white inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                className="btn-3d-green min-h-[48px] px-4 sm:px-5 py-3 rounded-xl font-bold text-sm sm:text-base text-white inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{COPY.ctaBill[lang]}</span>
@@ -167,7 +167,7 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
                 href={OFFICIAL_WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="min-h-[48px] px-5 py-3 rounded-xl bg-white/14 hover:bg-white/24 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                className="col-span-2 sm:col-span-1 min-h-[48px] px-5 py-3 rounded-xl bg-white/14 hover:bg-white/24 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{COPY.ctaWhatsApp[lang]}</span>

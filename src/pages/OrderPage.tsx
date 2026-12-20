@@ -743,7 +743,10 @@ export function OrderPage({
           </div>
 
           {/* Right: Step 2 — Customer Name, Phone, Address & Order Buttons */}
-          <div className="lg:col-span-5 card-3d rounded-3xl p-5 sm:p-6 space-y-4 lg:sticky lg:top-20">
+          <div
+            id="order-checkout-form"
+            className="lg:col-span-5 card-3d rounded-3xl p-5 sm:p-6 space-y-4 lg:sticky lg:top-20 scroll-mt-20"
+          >
             <h2 className="text-lg font-extrabold text-[#0b3a15] inline-flex items-center gap-2">
               <span className="w-7 h-7 rounded-full bg-[#0e521b] text-[#ffe05a] text-xs font-mono font-bold inline-flex items-center justify-center">
                 2
@@ -953,6 +956,34 @@ export function OrderPage({
             </button>
           </div>
         </form>
+      )}
+
+      {/* Mobile Sticky Cart & Quick Checkout Bar */}
+      {mode === 'order' && !confirmedOrder && cartItems.length > 0 && (
+        <div className="no-print lg:hidden fixed bottom-[68px] inset-x-3 z-30">
+          <div className="forest-arch-3d rounded-2xl px-4 py-2.5 text-white shadow-2xl border border-[#77d442]/35 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] text-[#ffe05a] font-semibold truncate">
+                {cartItems.length} {isUr ? 'آئٹمز' : 'item(s)'}
+                {totalWeightKg > 0 ? ` · ${totalWeightKg.toLocaleString('en-PK')} kg` : ''}
+              </p>
+              <p className="text-base font-extrabold font-mono tabular-nums leading-tight">
+                {formatPkr(subtotal)}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById('order-checkout-form')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+              className="btn-3d-gold min-h-[40px] px-4 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer"
+            >
+              {isUr ? 'آرڈر مکمل کریں ↓' : 'Checkout ↓'}
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );

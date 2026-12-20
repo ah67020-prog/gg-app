@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import {
   Home,
   TrendingUp,
@@ -10,6 +10,11 @@ import {
   MapPin,
   Globe,
   Shield,
+  Menu,
+  X,
+  BookOpen,
+  Calculator,
+  Info,
 } from 'lucide-react';
 import {
   BRANCHES,
@@ -55,14 +60,24 @@ export function Layout({
   children,
 }: LayoutProps) {
   const isUr = lang === 'ur';
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, target: PageId) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
       return;
     }
     event.preventDefault();
+    setMobileMenuOpen(false);
     onNavigate(target);
   };
+
+  const MOBILE_DRAWER_ITEMS: Array<{ id: PageId; icon: typeof BookOpen }> = [
+    { id: 'blog', icon: BookOpen },
+    { id: 'export', icon: Globe },
+    { id: 'tools', icon: Calculator },
+    { id: 'whatsapp', icon: MessageCircle },
+    { id: 'about', icon: Info },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col meadow-canvas-bg overflow-x-clip">
@@ -137,9 +152,105 @@ export function Layout({
             >
               <span>{isUr ? 'English' : 'اردو'}</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#f4faf1] hover:bg-[#daf0cf] border border-[#c5e3b6] text-[#0b3a15] shrink-0 transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Menu className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
       </header>
+
+      {/* Mobile slide-down quick menu drawer (gives 1-tap access to Blog, Tools, WhatsApp, Export, About & Branch Calls) */}
+      {mobileMenuOpen && (
+        <div
+          className="no-print lg:hidden fixed inset-0 z-50 bg-[#06210c]/50 backdrop-blur-xs"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <div
+            className="bg-white border-b border-[#d5ecc9] rounded-b-3xl shadow-2xl p-4 pt-3 space-y-4 max-h-[85vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-2 border-b border-[#e2f0da]">
+              <div className="flex items-center gap-2">
+                <BrandMark size={28} />
+                <span className="font-bold text-sm text-[#0b3a15]">{COPY.brandName[lang]}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close menu"
+                className="w-9 h-9 rounded-xl bg-[#f4faf1] border border-[#cde4c0] flex items-center justify-center text-[#0b3a15] cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              {MOBILE_DRAWER_ITEMS.map(({ id, icon: Icon }) => {
+                const active = page === id;
+                return (
+                  <a
+                    key={id}
+                    href={PAGE_SEO[id].path}
+                    onClick={(e) => handleNavClick(e, id)}
+                    className={`min-h-[48px] px-3.5 py-2.5 rounded-2xl border text-xs font-bold flex items-center gap-2.5 transition-colors ${
+                      active
+                        ? 'bg-[#0e521b] border-[#0e521b] text-white'
+                        : 'bg-[#f6fbf3] border-[#d5ecc9] text-[#0b3a15] hover:bg-[#ebf7e4]'
+                    }`}
+                  >
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${active ? 'text-[#ffe05a]' : 'text-[#147425]'}`}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{NAV_LABELS[id][lang]}</span>
+                  </a>
+                );
+              })}
+            </div>
+
+            <div className="pt-2 border-t border-[#e2f0da] space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#4b6a51]">
+                {isUr ? 'فوری رابطہ' : 'Quick Contact'}
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {BRANCHES.map((branch) => (
+                  <a
+                    key={branch.id}
+                    href={`tel:${branch.phone}`}
+                    className="min-h-[44px] px-3 py-2 rounded-xl bg-[#ebf7e4] border border-[#cde4c0] text-[#0b3a15] text-xs font-bold flex flex-col justify-center"
+                  >
+                    <span className="text-[10px] font-semibold text-[#147425] truncate">
+                      {isUr ? branch.labelUr : branch.labelEn}
+                    </span>
+                    <span className="font-mono tabular-nums" dir="ltr">
+                      {branch.phone}
+                    </span>
+                  </a>
+                ))}
+              </div>
+              <a
+                href={OFFICIAL_WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-3d-green w-full min-h-[46px] px-4 rounded-xl text-white text-xs font-bold inline-flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{COPY.ctaWhatsApp[lang]}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main content */}
       <main className="flex-1 pb-20 lg:pb-0">{children}</main>
@@ -225,12 +336,12 @@ export function Layout({
         </div>
       </footer>
 
-      {/* Mobile thumb-zone bottom navigation bar (60px height) */}
+      {/* Mobile thumb-zone bottom navigation bar */}
       <nav
         aria-label="Mobile navigation"
-        className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 h-[60px] pb-safe bg-white/95 backdrop-blur-md border-t border-[#d5ecc9]"
+        className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 min-h-[60px] pb-safe bg-white/95 backdrop-blur-md border-t border-[#d5ecc9]"
       >
-        <div className="grid grid-cols-5 h-full max-w-lg mx-auto">
+        <div className="grid grid-cols-5 h-[56px] max-w-lg mx-auto">
           {MOBILE_TABS.map(({ id, icon: Icon, shortEn, shortUr }) => {
             const active = page === id;
             const badgeCount =

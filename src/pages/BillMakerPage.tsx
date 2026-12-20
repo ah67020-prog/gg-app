@@ -891,7 +891,7 @@ export function BillMakerPage({
         </div>
 
         {/* Right: Printable Receipt Preview & Actions */}
-        <div className="xl:col-span-5 space-y-4 xl:sticky xl:top-20">
+        <div id="bill-preview-section" className="xl:col-span-5 space-y-4 xl:sticky xl:top-20 scroll-mt-20">
           <div className="print-invoice card-3d rounded-3xl overflow-hidden bg-white">
             {/* Invoice Banner */}
             <div className="forest-arch-3d p-5 sm:p-6 text-white flex items-start justify-between gap-4">
@@ -1075,6 +1075,35 @@ export function BillMakerPage({
           </div>
         </div>
       </div>
+      {/* Mobile Sticky Bill Summary & Preview Bar */}
+      {items.length > 0 && (
+        <div className="no-print xl:hidden fixed bottom-[68px] inset-x-3 z-30">
+          <div className="forest-arch-3d rounded-2xl px-4 py-2.5 text-white shadow-2xl border border-[#77d442]/35 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] text-[#ffe05a] font-semibold truncate">
+                {items.length} {isUr ? 'آئٹمز' : 'item(s)'}
+                {totals.totalWeightKg > 0
+                  ? ` · ${totals.totalWeightKg.toLocaleString('en-PK')} kg`
+                  : ''}
+              </p>
+              <p className="text-base font-extrabold font-mono tabular-nums leading-tight">
+                {formatPkr(totals.grandTotal)}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById('bill-preview-section')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+              className="btn-3d-gold min-h-[40px] px-4 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer"
+            >
+              {isUr ? 'بل دیکھیں / بھیجیں ↓' : 'Preview / Send ↓'}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
