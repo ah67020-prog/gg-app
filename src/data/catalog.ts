@@ -505,12 +505,20 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   },
 };
 
-export const CUSTOM_WEIGHT_MIN_KG = 36;
-export const CUSTOM_WEIGHT_MAX_KG = 1000;
+export const CUSTOM_WEIGHT_MIN_KG = 1;
+export const CUSTOM_WEIGHT_MAX_KG = 10000;
+
+export function sanitizeWholeKg(raw: string | number, min = CUSTOM_WEIGHT_MIN_KG, max = CUSTOM_WEIGHT_MAX_KG): number {
+  const digits = String(raw).replace(/[^\d]/g, '');
+  if (!digits) return min;
+  const parsed = Number.parseInt(digits, 10);
+  if (!Number.isFinite(parsed)) return min;
+  return Math.min(max, Math.max(min, parsed));
+}
 
 export function clampCustomWeightKg(value: number): number {
   if (!Number.isFinite(value)) return CUSTOM_WEIGHT_MIN_KG;
-  return Math.min(CUSTOM_WEIGHT_MAX_KG, Math.max(CUSTOM_WEIGHT_MIN_KG, Math.round(value)));
+  return Math.min(CUSTOM_WEIGHT_MAX_KG, Math.max(CUSTOM_WEIGHT_MIN_KG, Math.floor(value)));
 }
 
 export function getProductPerKgRate(product: ProductItem): number {
@@ -518,19 +526,26 @@ export function getProductPerKgRate(product: ProductItem): number {
   return product.pricePkr / baseWeight;
 }
 
-export function resolveCustomWeightProduct(product: ProductItem, customKg: number): ProductItem {
+export function resolveCustomWeightProduct(
+  product: ProductItem,
+  customKg: number,
+  overridePerKg?: number
+): ProductItem {
   const weightKg = clampCustomWeightKg(customKg);
-  const perKg = getProductPerKgRate(product);
+  const perKg =
+    overridePerKg !== undefined && Number.isFinite(overridePerKg) && overridePerKg >= 0
+      ? overridePerKg
+      : getProductPerKgRate(product);
   const perKgDisplay = Math.round(perKg * 10) / 10;
   const pricePkr = Math.round(weightKg * perKg);
 
   return {
     ...product,
-    id: `${product.id}-custom-${weightKg}kg`,
-    nameEn: `${product.nameEn} (${weightKg} kg Custom)`,
-    nameUr: `${product.nameUr} (${weightKg} کلو کسٹم)`,
-    unitEn: `Custom Weight (${weightKg} kg · Rs. ${perKgDisplay}/kg)`,
-    unitUr: `کسٹم وزن (${weightKg} کلو · ${perKgDisplay} روپے/کلو)`,
+    id: `${product.id}-w${weightKg}kg-r${Math.round(perKg)}`,
+    nameEn: `${product.nameEn} (${weightKg} kg)`,
+    nameUr: `${product.nameUr} (${weightKg} کلو)`,
+    unitEn: `${weightKg} kg · Rs. ${perKgDisplay}/kg`,
+    unitUr: `${weightKg} کلو · ${perKgDisplay} روپے/کلو`,
     weightKg,
     pricePkr,
     bundleSizes: undefined,

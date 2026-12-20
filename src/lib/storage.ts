@@ -14,6 +14,8 @@ export interface BillLineItem {
   unit: string;
   quantity: number;
   rate: number;
+  weightKg?: number;
+  pricePerKg?: number;
 }
 
 export interface SavedBill {

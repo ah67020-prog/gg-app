@@ -9,13 +9,15 @@ import {
   MessageCircle,
   History,
   RotateCcw,
+  Building2,
+  Scale,
 } from 'lucide-react';
 import {
   BRANCHES,
   buildWhatsAppUrl,
   formatPkr,
-  getBundleSizes,
-  resolveProductVariant,
+  getProductPerKgRate,
+  sanitizeWholeKg,
   type Lang,
   type ProductItem,
 } from '../data/catalog.ts';
@@ -40,11 +42,12 @@ interface BillMakerPageProps {
 }
 
 const UNITS = [
-  { en: 'Bale', ur: 'بیل' },
-  { en: 'Roll', ur: 'رول' },
-  { en: 'Maund (40kg)', ur: 'من (40 کلو)' },
   { en: 'Kg', ur: 'کلو' },
   { en: 'Bundle', ur: 'بنڈل' },
+  { en: 'Bori', ur: 'بوری' },
+  { en: 'Bag (36kg)', ur: 'بیگ (36 کلو)' },
+  { en: 'Maund (40kg)', ur: 'من (40 کلو)' },
+  { en: 'Bale', ur: 'بیل' },
   { en: 'Trolley', ur: 'ٹرالی' },
 ];
 
@@ -71,6 +74,17 @@ export function BillMakerPage({
   const [invoiceNo, setInvoiceNo] = useState<string>(() => getNextInvoiceNo());
   const [billDate, setBillDate] = useState<string>(() => new Date().toISOString().slice(0, 10));
   const [branchId, setBranchId] = useState<'branch1' | 'branch2'>('branch1');
+
+  // Optional custom business header for other business owners making their own bills
+  const [useCustomBusiness, setUseCustomBusiness] = useState(false);
+  const [customBusinessName, setCustomBusinessName] = useState('');
+  const [customBusinessPhone, setCustomBusinessPhone] = useState('');
+  const [customBusinessAddress, setCustomBusinessAddress] = useState('');
+
+  // Per-product custom weight (whole kg >= 1) and custom price/kg in the Quick Add picker
+  const [pickerWeights, setPickerWeights] = useState<Record<string, string>>({});
+  const [pickerRatesPerKg, setPickerRatesPerKg] = useState<Record<string, string>>({});
+
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [customerAddress, setCustomerAddress] = useState('');
@@ -83,34 +97,74 @@ export function BillMakerPage({
 
   const selectedBranch = BRANCHES.find((b) => b.id === branchId) || BRANCHES[0];
 
+  const activeHeader = {
+    name:
+      useCustomBusiness && customBusinessName.trim()
+        ? customBusinessName.trim()
+        : COPY.brandName[lang],
+    phone:
+      useCustomBusiness && customBusinessPhone.trim()
+        ? customBusinessPhone.trim()
+        : selectedBranch.phone,
+    address:
+      useCustomBusiness && customBusinessAddress.trim()
+        ? customBusinessAddress.trim()
+        : isUr
+          ? selectedBranch.addressUr
+          : selectedBranch.addressEn,
+    isCustom: useCustomBusiness && Boolean(customBusinessName.trim()),
+  };
+
   const totals = useMemo(() => {
     const subtotal = items.reduce((sum, row) => sum + row.quantity * row.rate, 0);
+    const totalWeightKg = items.reduce(
+      (sum, row) => sum + (row.weightKg ? row.weightKg * row.quantity : 0),
+      0
+    );
     const grandTotal = Math.max(0, subtotal - discount + deliveryCharge + previousBalance);
     const balanceDue = grandTotal - paidAmount;
-    return { subtotal, grandTotal, balanceDue };
+    return { subtotal, totalWeightKg, grandTotal, balanceDue };
   }, [items, discount, deliveryCharge, previousBalance, paidAmount]);
 
-  const addCatalogProduct = (product: ProductItem) => {
-    const existing = items.find((row) => row.productId === product.id);
+  const addCatalogProductWithCustom = (product: ProductItem) => {
+    const defaultKg = Math.max(1, Math.round(product.weightKg || 1));
+    const defaultPerKg = Math.round(getProductPerKgRate(product) * 10) / 10;
+
+    const weightKg = sanitizeWholeKg(pickerWeights[product.id] ?? defaultKg, 1, 10000);
+    const rawRateStr = pickerRatesPerKg[product.id];
+    const pricePerKg =
+      rawRateStr !== undefined && rawRateStr !== ''
+        ? Math.max(0, Number(rawRateStr) || 0)
+        : defaultPerKg;
+    const unitRate = Math.round(weightKg * pricePerKg);
+
+    const variantKey = `${product.id}-${weightKg}kg-${pricePerKg}`;
+    const existing = items.find((row) => row.productId === variantKey);
     if (existing) {
       onChangeItems(
         items.map((row) =>
-          row.productId === product.id ? { ...row, quantity: row.quantity + 1 } : row
+          row.productId === variantKey ? { ...row, quantity: row.quantity + 1 } : row
         )
       );
-    } else {
-      onChangeItems([
-        ...items,
-        {
-          id: createUuid(),
-          productId: product.id,
-          name: isUr ? product.nameUr : product.nameEn,
-          unit: isUr ? product.unitUr : product.unitEn,
-          quantity: 1,
-          rate: product.pricePkr,
-        },
-      ]);
+      return;
     }
+
+    const baseName = isUr ? product.nameUr : product.nameEn;
+    onChangeItems([
+      ...items,
+      {
+        id: createUuid(),
+        productId: variantKey,
+        name: `${baseName} (${weightKg} kg)`,
+        unit: isUr
+          ? `${weightKg} کلو · ${pricePerKg} روپے/کلو`
+          : `${weightKg} kg · Rs. ${pricePerKg}/kg`,
+        quantity: 1,
+        rate: unitRate,
+        weightKg,
+        pricePerKg,
+      },
+    ]);
   };
 
   const addCustomRow = () => {
@@ -118,10 +172,12 @@ export function BillMakerPage({
       ...items,
       {
         id: createUuid(),
-        name: isUr ? 'کسٹم آئٹم' : 'Custom Fodder Item',
-        unit: isUr ? UNITS[0].ur : UNITS[0].en,
+        name: isUr ? 'کسٹم آئٹم' : 'Custom Item',
+        unit: isUr ? '1 کلو · 0 روپے/کلو' : '1 kg · Rs. 0/kg',
         quantity: 1,
         rate: 0,
+        weightKg: 1,
+        pricePerKg: 0,
       },
     ]);
   };
@@ -130,27 +186,50 @@ export function BillMakerPage({
     onChangeItems(items.map((row) => (row.id === id ? { ...row, ...patch } : row)));
   };
 
+  const updateRowWeightOrPerKg = (
+    row: BillLineItem,
+    nextWeightKg: number,
+    nextPricePerKg: number
+  ) => {
+    const cleanKg = sanitizeWholeKg(nextWeightKg, 1, 10000);
+    const cleanPerKg = Math.max(0, Number.isFinite(nextPricePerKg) ? nextPricePerKg : 0);
+    const nextRate = Math.round(cleanKg * cleanPerKg);
+    updateRow(row.id, {
+      weightKg: cleanKg,
+      pricePerKg: cleanPerKg,
+      rate: nextRate,
+      unit: isUr
+        ? `${cleanKg} کلو · ${cleanPerKg} روپے/کلو`
+        : `${cleanKg} kg · Rs. ${cleanPerKg}/kg`,
+    });
+  };
+
   const removeRow = (id: string) => {
     onChangeItems(items.filter((row) => row.id !== id));
   };
 
   const buildPlainTextReceipt = () => {
     const lines: string[] = [];
-    lines.push(isUr ? '🌿 *اے ایچ گھاس اینڈ سائیلیج*' : '🌿 *A-H Grass & Silage*');
-    lines.push(`${isUr ? selectedBranch.labelUr : selectedBranch.labelEn}: ${selectedBranch.phone}`);
-    lines.push(`ahgrassandsilage.com`);
+    lines.push(`🌿 *${activeHeader.name}*`);
+    lines.push(`${activeHeader.address}`);
+    lines.push(`Phone: ${activeHeader.phone}`);
+    if (!activeHeader.isCustom) lines.push('ahgrassandsilage.com');
     lines.push('------------------------');
     lines.push(`${COPY.billNumber[lang]}: ${invoiceNo}`);
     lines.push(`${COPY.billDate[lang]}: ${billDate}`);
     if (customerName.trim()) lines.push(`${COPY.customerName[lang]}: ${customerName.trim()}`);
+    if (customerPhone.trim()) lines.push(`${COPY.customerPhone[lang]}: ${customerPhone.trim()}`);
     if (customerAddress.trim()) lines.push(`${COPY.customerAddress[lang]}: ${customerAddress.trim()}`);
     lines.push('------------------------');
     for (const row of items) {
       lines.push(
-        `• ${row.name} — ${row.quantity} × ${formatPkr(row.rate)} = ${formatPkr(row.quantity * row.rate)}`
+        `• ${row.name} [${row.unit}] — ${row.quantity} × ${formatPkr(row.rate)} = ${formatPkr(row.quantity * row.rate)}`
       );
     }
     lines.push('------------------------');
+    if (totals.totalWeightKg > 0) {
+      lines.push(`${isUr ? 'کل وزن' : 'Total Weight'}: ${totals.totalWeightKg.toLocaleString('en-PK')} kg`);
+    }
     lines.push(`${COPY.subtotal[lang]}: ${formatPkr(totals.subtotal)}`);
     if (discount > 0) lines.push(`${COPY.discount[lang]}: -${formatPkr(discount)}`);
     if (deliveryCharge > 0) lines.push(`${COPY.deliveryCharge[lang]}: +${formatPkr(deliveryCharge)}`);
@@ -246,7 +325,9 @@ export function BillMakerPage({
             {COPY.billHeading[lang]}
           </h1>
           <p className="text-sm sm:text-base text-[#3b5e42] max-w-2xl">
-            {COPY.billSub[lang]}
+            {isUr
+              ? 'کسی بھی بزنس یا ڈیری فارم کے لیے کسٹم وزن (1 کلو سے اوپر)، کسٹم ریٹ اور اپنے کاروبار کے نام کے ساتھ PDF بل اور واٹس ایپ رسید بنائیں۔'
+              : 'Free invoice builder for fodder shops & dairy businesses — customize weight (1 kg steps), set your own price per kg or item rate, add your business name, and print or share on WhatsApp.'}
           </p>
         </div>
 
@@ -334,30 +415,96 @@ export function BillMakerPage({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* Left: Invoice Editor */}
         <div className="no-print xl:col-span-7 space-y-5">
-          {/* Branch & Invoice metadata */}
+          {/* Business Header & Customer Info */}
           <div className="card-3d rounded-3xl p-5 sm:p-6 space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {BRANCHES.map((branch) => {
-                const active = branchId === branch.id;
-                return (
-                  <button
-                    key={branch.id}
-                    type="button"
-                    onClick={() => setBranchId(branch.id)}
-                    className={`min-h-[48px] px-4 py-2.5 rounded-xl text-start border transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#0e521b] border-[#0e521b] text-white'
-                        : 'bg-[#f6fbf3] border-[#d5ecc9] text-[#0b3a15] hover:bg-[#ebf7e4]'
-                    }`}
-                  >
-                    <p className="text-xs opacity-85">{isUr ? branch.labelUr : branch.labelEn}</p>
-                    <p className="text-sm font-bold font-mono tabular-nums" dir="ltr">
-                      {branch.phone}
-                    </p>
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#147425] inline-flex items-center gap-1.5">
+                <Building2 className="w-4 h-4" aria-hidden="true" />
+                <span>{isUr ? 'بل ہیڈر / کاروبار منتخب کریں' : 'Bill Header / Business Profile'}</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => setUseCustomBusiness((v) => !v)}
+                className={`h-8 px-3 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                  useCustomBusiness
+                    ? 'bg-[#0e521b] text-white border-[#0e521b]'
+                    : 'bg-[#ebf7e4] text-[#0b3a15] border-[#cde4c0] hover:bg-[#d7ecd0]'
+                }`}
+              >
+                {useCustomBusiness
+                  ? isUr
+                    ? '✓ اپنا کاروبار فعال ہے'
+                    : '✓ Using My Business Name'
+                  : isUr
+                    ? 'اپنے کاروبار کا نام استعمال کریں'
+                    : 'Use My Own Business Name'}
+              </button>
             </div>
+
+            {useCustomBusiness ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[#f4faf1] border border-[#cde4c0]">
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-[#35573c]">
+                    {isUr ? 'آپ کے کاروبار کا نام' : 'Your Business / Shop Name'}
+                  </span>
+                  <input
+                    type="text"
+                    value={customBusinessName}
+                    onChange={(e) => setCustomBusinessName(e.target.value)}
+                    placeholder={isUr ? 'مثال: بسم اللہ ڈیری اینڈ چارہ' : 'e.g. Bismillah Dairy & Fodder'}
+                    className="w-full h-10 px-3 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+                  />
+                </label>
+                <label className="space-y-1">
+                  <span className="text-xs font-semibold text-[#35573c]">
+                    {isUr ? 'آپ کا فون نمبر' : 'Your Business Phone'}
+                  </span>
+                  <input
+                    type="tel"
+                    dir="ltr"
+                    value={customBusinessPhone}
+                    onChange={(e) => setCustomBusinessPhone(e.target.value)}
+                    placeholder="03XX-XXXXXXX"
+                    className="w-full h-10 px-3 rounded-xl bg-white border border-[#cde4c0] font-mono text-sm text-[#0b3a15]"
+                  />
+                </label>
+                <label className="sm:col-span-2 space-y-1">
+                  <span className="text-xs font-semibold text-[#35573c]">
+                    {isUr ? 'آپ کے کاروبار کا پتہ' : 'Your Business Address'}
+                  </span>
+                  <input
+                    type="text"
+                    value={customBusinessAddress}
+                    onChange={(e) => setCustomBusinessAddress(e.target.value)}
+                    placeholder={isUr ? 'دکان / فارم کا پتہ' : 'Shop / Farm Address, City'}
+                    className="w-full h-10 px-3 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+                  />
+                </label>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {BRANCHES.map((branch) => {
+                  const active = branchId === branch.id;
+                  return (
+                    <button
+                      key={branch.id}
+                      type="button"
+                      onClick={() => setBranchId(branch.id)}
+                      className={`min-h-[48px] px-4 py-2.5 rounded-xl text-start border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#0e521b] border-[#0e521b] text-white'
+                          : 'bg-[#f6fbf3] border-[#d5ecc9] text-[#0b3a15] hover:bg-[#ebf7e4]'
+                      }`}
+                    >
+                      <p className="text-xs opacity-85">{isUr ? branch.labelUr : branch.labelEn}</p>
+                      <p className="text-sm font-bold font-mono tabular-nums" dir="ltr">
+                        {branch.phone}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <label className="space-y-1">
@@ -416,138 +563,274 @@ export function BillMakerPage({
             </div>
           </div>
 
-          {/* Quick add from catalog */}
+          {/* Quick Add Products with Custom Weight (1 kg steps) & Custom Price/kg */}
           <div className="card-3d rounded-3xl p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-[#0b3a15]">{COPY.addItemCatalog[lang]}</h2>
+              <div>
+                <h2 className="text-base font-bold text-[#0b3a15] inline-flex items-center gap-1.5">
+                  <Scale className="w-4 h-4 text-[#147425]" aria-hidden="true" />
+                  <span>
+                    {isUr
+                      ? 'پروڈکٹ شامل کریں (کسٹم وزن اور کسٹم ریٹ)'
+                      : 'Add Products (Custom Weight & Custom Price)'}
+                  </span>
+                </h2>
+                <p className="text-xs text-[#4b6a51]">
+                  {isUr
+                    ? 'کسی بھی پروڈکٹ کا وزن (1 کلو سے شروع، بغیر اعشاریہ) اور فی کلو ریٹ اپنی مرضی سے سیٹ کر کے بل میں شامل کریں۔'
+                    : 'Set any whole-kg weight (min 1 kg, no decimals) and your own Rs./kg price for any product before adding.'}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={addCustomRow}
-                className="min-h-[38px] px-3 rounded-lg bg-[#ebf7e4] hover:bg-[#d7ecd0] text-[#0b3a15] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                className="min-h-[38px] px-3.5 rounded-xl bg-[#ebf7e4] hover:bg-[#d7ecd0] border border-[#cde4c0] text-[#0b3a15] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                <Plus className="w-3.5 h-3.5 text-[#147425]" aria-hidden="true" />
                 <span>{COPY.addCustomItem[lang]}</span>
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {products.flatMap((p) => {
-                const sizes = getBundleSizes(p);
-                const list =
-                  sizes.length > 0
-                    ? sizes.map((s) => resolveProductVariant(p, s.weightKg))
-                    : [p];
-                return list.map((variant) => (
-                  <button
-                    key={variant.id}
-                    type="button"
-                    onClick={() => addCatalogProduct(variant)}
-                    className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#f4faf1] hover:bg-[#e1f2d8] border border-[#cde4c0] text-xs font-semibold text-[#0b3a15] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5 text-[#147425]" aria-hidden="true" />
-                    <span>{isUr ? variant.nameUr : variant.nameEn}</span>
-                    <span className="font-mono tabular-nums text-[#147425]">
-                      {variant.pricePkr}
-                    </span>
-                  </button>
-                ));
-              })}
-            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {products.map((p) => {
+                const defaultKg = Math.max(1, Math.round(p.weightKg || 1));
+                const defaultPerKg = Math.round(getProductPerKgRate(p) * 10) / 10;
+                const weightStr = pickerWeights[p.id] ?? String(defaultKg);
+                const weightKg = sanitizeWholeKg(weightStr, 1, 10000);
+                const rateStr = pickerRatesPerKg[p.id] ?? String(defaultPerKg);
+                const perKg = Math.max(0, Number(rateStr) || 0);
+                const linePreview = Math.round(weightKg * perKg);
 
-            {/* Line items */}
-            <div className="space-y-3 pt-2">
-              {items.length === 0 ? (
-                <p className="text-sm text-[#4b6a51] py-6 text-center bg-[#f6fbf3] rounded-2xl border border-dashed border-[#cde4c0]">
-                  {isUr
-                    ? 'اوپر سے کوئی چارہ منتخب کریں یا نئی آئٹم شامل کریں۔'
-                    : 'Tap any fodder product above or add a custom item to start your bill.'}
-                </p>
-              ) : (
-                items.map((row) => (
+                return (
                   <div
-                    key={row.id}
-                    className="p-3.5 rounded-2xl bg-[#f6fbf3] border border-[#d8eccf] space-y-3"
+                    key={p.id}
+                    className="p-3.5 rounded-2xl bg-[#f6fbf3] border border-[#d5ecc9] space-y-2.5"
                   >
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="text"
-                        value={row.name}
-                        onChange={(e) => updateRow(row.id, { name: e.target.value })}
-                        className="flex-1 h-10 px-3 rounded-lg bg-white border border-[#cde4c0] text-sm font-semibold text-[#0b3a15]"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => removeRow(row.id)}
-                        aria-label="Remove item"
-                        className="min-h-[40px] min-w-[40px] rounded-lg bg-white border border-[#e3d2d2] text-red-700 hover:bg-red-50 inline-flex items-center justify-center cursor-pointer shrink-0"
-                      >
-                        <Trash2 className="w-4 h-4" aria-hidden="true" />
-                      </button>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-sm font-bold text-[#0b3a15] leading-snug">
+                        {isUr ? p.nameUr : p.nameEn}
+                      </p>
+                      <span className="text-xs font-extrabold font-mono tabular-nums text-[#147425] bg-white border border-[#cde4c0] px-2 py-0.5 rounded-md whitespace-nowrap">
+                        {formatPkr(linePreview)}
+                      </span>
                     </div>
 
-                    <div className="grid grid-cols-12 gap-2.5 items-center">
-                      {/* Quantity stepper */}
-                      <div className="col-span-5 sm:col-span-4 flex items-center bg-white border border-[#cde4c0] rounded-lg overflow-hidden h-10">
-                        <button
-                          type="button"
-                          onClick={() => updateRow(row.id, { quantity: Math.max(0.5, row.quantity - 1) })}
-                          aria-label="Decrease quantity"
-                          className="w-9 h-full flex items-center justify-center text-[#0b3a15] hover:bg-[#ebf7e4] cursor-pointer"
-                        >
-                          <Minus className="w-3.5 h-3.5" aria-hidden="true" />
-                        </button>
+                    <div className="grid grid-cols-2 gap-2">
+                      <label className="space-y-1">
+                        <span className="text-[10px] font-semibold text-[#4b6a51]">
+                          {isUr ? 'وزن (کلو)' : 'Weight (kg)'}
+                        </span>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          dir="ltr"
+                          value={weightStr}
+                          onChange={(e) => {
+                            const digits = e.target.value.replace(/[^\d]/g, '');
+                            setPickerWeights((prev) => ({ ...prev, [p.id]: digits }));
+                          }}
+                          onBlur={() =>
+                            setPickerWeights((prev) => ({
+                              ...prev,
+                              [p.id]: String(sanitizeWholeKg(weightStr, 1, 10000)),
+                            }))
+                          }
+                          className="w-full h-9 px-2.5 rounded-lg bg-white border border-[#cde4c0] font-mono text-xs font-bold text-[#0b3a15]"
+                        />
+                      </label>
+
+                      <label className="space-y-1">
+                        <span className="text-[10px] font-semibold text-[#4b6a51]">
+                          {isUr ? 'ریٹ (روپے/کلو)' : 'Price (Rs./kg)'}
+                        </span>
                         <input
                           type="number"
                           min={0}
                           step="any"
-                          value={row.quantity}
-                          onChange={(e) => updateRow(row.id, { quantity: Math.max(0, Number(e.target.value) || 0) })}
-                          className="w-full text-center font-mono tabular-nums text-sm font-semibold text-[#0b3a15] focus:outline-none"
+                          dir="ltr"
+                          value={rateStr}
+                          onChange={(e) =>
+                            setPickerRatesPerKg((prev) => ({ ...prev, [p.id]: e.target.value }))
+                          }
+                          className="w-full h-9 px-2.5 rounded-lg bg-white border border-[#cde4c0] font-mono text-xs font-bold text-[#0b3a15]"
+                        />
+                      </label>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => addCatalogProductWithCustom(p)}
+                      className="btn-3d-green w-full min-h-[38px] px-3 rounded-xl text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>
+                        {isUr
+                          ? `بل میں شامل کریں (${weightKg} کلو)`
+                          : `Add to Bill (${weightKg} kg)`}
+                      </span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Line items editor */}
+            <div className="space-y-3 pt-2">
+              {items.length === 0 ? (
+                <p className="text-sm text-[#4b6a51] py-6 text-center bg-[#f6fbf3] rounded-2xl border border-dashed border-[#cde4c0]">
+                  {isUr
+                    ? 'اوپر سے کوئی چارہ منتخب کریں یا کسٹم آئٹم شامل کریں۔'
+                    : 'Add any product above with custom weight & price, or tap Add Custom Item.'}
+                </p>
+              ) : (
+                items.map((row) => {
+                  const rowKg = row.weightKg ?? 0;
+                  const rowPerKg = row.pricePerKg ?? (rowKg > 0 ? Math.round((row.rate / rowKg) * 10) / 10 : 0);
+                  return (
+                    <div
+                      key={row.id}
+                      className="p-3.5 rounded-2xl bg-[#f6fbf3] border border-[#d8eccf] space-y-3"
+                    >
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={row.name}
+                          onChange={(e) => updateRow(row.id, { name: e.target.value })}
+                          placeholder={isUr ? 'آئٹم کا نام' : 'Item Name'}
+                          className="flex-1 h-10 px-3 rounded-lg bg-white border border-[#cde4c0] text-sm font-semibold text-[#0b3a15]"
                         />
                         <button
                           type="button"
-                          onClick={() => updateRow(row.id, { quantity: row.quantity + 1 })}
-                          aria-label="Increase quantity"
-                          className="w-9 h-full flex items-center justify-center text-[#0b3a15] hover:bg-[#ebf7e4] cursor-pointer"
+                          onClick={() => removeRow(row.id)}
+                          aria-label="Remove item"
+                          className="min-h-[40px] min-w-[40px] rounded-lg bg-white border border-[#e3d2d2] text-red-700 hover:bg-red-50 inline-flex items-center justify-center cursor-pointer shrink-0"
                         >
-                          <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
 
-                      {/* Unit */}
-                      <select
-                        value={row.unit}
-                        onChange={(e) => updateRow(row.id, { unit: e.target.value })}
-                        className="col-span-3 sm:col-span-3 h-10 px-2 rounded-lg bg-white border border-[#cde4c0] text-xs text-[#0b3a15]"
-                      >
-                        <option value={row.unit}>{row.unit}</option>
-                        {UNITS.map((u) => {
-                          const label = isUr ? u.ur : u.en;
-                          if (label === row.unit) return null;
-                          return (
-                            <option key={u.en} value={label}>
-                              {label}
-                            </option>
-                          );
-                        })}
-                      </select>
+                      {/* Weight (kg) + Price/kg calculator strip for every line item */}
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end">
+                        <label className="space-y-1">
+                          <span className="text-[10px] font-semibold text-[#4b6a51]">
+                            {isUr ? 'وزن (کلو · مکمل عدد)' : 'Weight (kg · whole)'}
+                          </span>
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            dir="ltr"
+                            value={rowKg > 0 ? String(rowKg) : ''}
+                            placeholder="kg"
+                            onChange={(e) => {
+                              const digits = e.target.value.replace(/[^\d]/g, '');
+                              if (!digits) {
+                                updateRow(row.id, { weightKg: undefined });
+                                return;
+                              }
+                              updateRowWeightOrPerKg(row, Number.parseInt(digits, 10), rowPerKg);
+                            }}
+                            className="w-full h-9 px-2.5 rounded-lg bg-white border border-[#cde4c0] font-mono text-xs font-bold text-[#0b3a15]"
+                          />
+                        </label>
 
-                      {/* Rate */}
-                      <input
-                        type="number"
-                        min={0}
-                        value={row.rate}
-                        onChange={(e) => updateRow(row.id, { rate: Math.max(0, Number(e.target.value) || 0) })}
-                        aria-label={COPY.itemRate[lang]}
-                        className="col-span-4 sm:col-span-3 h-10 px-2.5 rounded-lg bg-white border border-[#cde4c0] font-mono tabular-nums text-sm text-[#0b3a15] text-end"
-                      />
+                        <label className="space-y-1">
+                          <span className="text-[10px] font-semibold text-[#4b6a51]">
+                            {isUr ? 'ریٹ / کلو (Rs)' : 'Price / kg (Rs)'}
+                          </span>
+                          <input
+                            type="number"
+                            min={0}
+                            step="any"
+                            dir="ltr"
+                            value={row.pricePerKg ?? ''}
+                            placeholder="Rs/kg"
+                            onChange={(e) => {
+                              const val = Math.max(0, Number(e.target.value) || 0);
+                              const effectiveKg = rowKg > 0 ? rowKg : 1;
+                              updateRowWeightOrPerKg(row, effectiveKg, val);
+                            }}
+                            className="w-full h-9 px-2.5 rounded-lg bg-white border border-[#cde4c0] font-mono text-xs font-bold text-[#0b3a15]"
+                          />
+                        </label>
 
-                      <p className="col-span-12 sm:col-span-2 text-end font-mono tabular-nums text-sm font-bold text-[#0e521b]">
-                        {formatPkr(row.quantity * row.rate)}
-                      </p>
+                        <label className="space-y-1">
+                          <span className="text-[10px] font-semibold text-[#4b6a51]">
+                            {isUr ? 'تعداد (Qty)' : 'Quantity'}
+                          </span>
+                          <div className="flex items-center bg-white border border-[#cde4c0] rounded-lg overflow-hidden h-9">
+                            <button
+                              type="button"
+                              onClick={() => updateRow(row.id, { quantity: Math.max(1, row.quantity - 1) })}
+                              aria-label="Decrease quantity"
+                              className="w-8 h-full flex items-center justify-center text-[#0b3a15] hover:bg-[#ebf7e4] cursor-pointer"
+                            >
+                              <Minus className="w-3 h-3" aria-hidden="true" />
+                            </button>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              dir="ltr"
+                              value={String(row.quantity)}
+                              onChange={(e) => {
+                                const digits = e.target.value.replace(/[^\d]/g, '');
+                                updateRow(row.id, { quantity: Math.max(1, Number.parseInt(digits || '1', 10)) });
+                              }}
+                              className="w-full text-center font-mono tabular-nums text-xs font-bold text-[#0b3a15] focus:outline-none"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => updateRow(row.id, { quantity: row.quantity + 1 })}
+                              aria-label="Increase quantity"
+                              className="w-8 h-full flex items-center justify-center text-[#0b3a15] hover:bg-[#ebf7e4] cursor-pointer"
+                            >
+                              <Plus className="w-3 h-3" aria-hidden="true" />
+                            </button>
+                          </div>
+                        </label>
+
+                        <label className="space-y-1">
+                          <span className="text-[10px] font-semibold text-[#4b6a51]">
+                            {isUr ? 'کسٹم فی آئٹم قیمت (Rs)' : 'Custom Item Rate (Rs)'}
+                          </span>
+                          <input
+                            type="number"
+                            min={0}
+                            dir="ltr"
+                            value={row.rate}
+                            onChange={(e) =>
+                              updateRow(row.id, { rate: Math.max(0, Number(e.target.value) || 0) })
+                            }
+                            aria-label={COPY.itemRate[lang]}
+                            className="w-full h-9 px-2.5 rounded-lg bg-white border border-[#cde4c0] font-mono tabular-nums text-xs font-bold text-[#0b3a15] text-end"
+                          />
+                        </label>
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#e2f0da]">
+                        <select
+                          value={row.unit}
+                          onChange={(e) => updateRow(row.id, { unit: e.target.value })}
+                          className="h-8 px-2 rounded-lg bg-white border border-[#cde4c0] text-[11px] text-[#35573c]"
+                        >
+                          <option value={row.unit}>{row.unit}</option>
+                          {UNITS.map((u) => {
+                            const label = isUr ? u.ur : u.en;
+                            if (label === row.unit) return null;
+                            return (
+                              <option key={u.en} value={label}>
+                                {label}
+                              </option>
+                            );
+                          })}
+                        </select>
+                        <p className="font-mono tabular-nums text-sm font-extrabold text-[#0e521b]">
+                          {isUr ? 'کل: ' : 'Total: '}
+                          {formatPkr(row.quantity * row.rate)}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ))
+                  );
+                })
               )}
             </div>
           </div>
@@ -613,13 +896,13 @@ export function BillMakerPage({
             {/* Invoice Banner */}
             <div className="forest-arch-3d p-5 sm:p-6 text-white flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
-                <BrandMark size={42} className="shrink-0" />
+                {!activeHeader.isCustom && <BrandMark size={42} className="shrink-0" />}
                 <div>
-                  <h2 className="text-lg font-extrabold leading-tight">{COPY.brandName[lang]}</h2>
-                  <p className="text-xs text-[#ffe05a]">ahgrassandsilage.com</p>
-                  <p className="text-xs text-white/85 pt-0.5">
-                    {isUr ? selectedBranch.addressUr : selectedBranch.addressEn}
+                  <h2 className="text-lg font-extrabold leading-tight">{activeHeader.name}</h2>
+                  <p className="text-xs text-[#ffe05a] font-mono" dir="ltr">
+                    {activeHeader.isCustom ? activeHeader.phone : 'ahgrassandsilage.com'}
                   </p>
+                  <p className="text-xs text-white/85 pt-0.5">{activeHeader.address}</p>
                 </div>
               </div>
             </div>
@@ -643,7 +926,7 @@ export function BillMakerPage({
                 <div className="text-end">
                   <p className="text-[#56745b]">{COPY.customerPhone[lang]}</p>
                   <p className="font-mono tabular-nums text-[#0b3a15]" dir="ltr">
-                    {customerPhone.trim() || selectedBranch.phone}
+                    {customerPhone.trim() || activeHeader.phone}
                   </p>
                 </div>
                 {customerAddress.trim() && (
@@ -697,6 +980,14 @@ export function BillMakerPage({
 
               {/* Totals breakdown */}
               <div className="pt-3 border-t border-[#d7eacb] space-y-2 text-sm">
+                {totals.totalWeightKg > 0 && (
+                  <div className="flex justify-between text-xs text-[#4b6a51]">
+                    <span>{isUr ? 'کل وزن' : 'Total Weight'}</span>
+                    <span className="font-mono font-bold tabular-nums">
+                      {totals.totalWeightKg.toLocaleString('en-PK')} kg
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between text-[#3c5e42]">
                   <span>{COPY.subtotal[lang]}</span>
                   <span className="font-mono tabular-nums">{formatPkr(totals.subtotal)}</span>
@@ -740,7 +1031,9 @@ export function BillMakerPage({
               )}
 
               <p className="text-[11px] text-center text-[#5c7861] pt-2 border-t border-[#eef6ea]">
-                {COPY.slogan[lang]} · 03055221857 | 03181199520
+                {activeHeader.isCustom
+                  ? `${activeHeader.name} · ${activeHeader.phone}`
+                  : `${COPY.slogan[lang]} · 03055221857 | 03181199520`}
               </p>
             </div>
           </div>
