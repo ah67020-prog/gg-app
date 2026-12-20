@@ -37,7 +37,16 @@ import { WhatsAppPage } from './pages/WhatsAppPage.tsx';
 import { ToolsPage } from './pages/ToolsPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { ExportPage } from './pages/ExportPage.tsx';
+import { BlogPage } from './pages/BlogPage.tsx';
 import { AdminPage } from './pages/AdminPage.tsx';
+
+function readBlogSlugFromPath(): string | null {
+  const clean = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (clean.startsWith('blog/')) {
+    return clean.slice(5) || null;
+  }
+  return null;
+}
 
 function readPageFromPath(): PageId {
   const clean = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -48,6 +57,7 @@ function readPageFromPath(): PageId {
   if (clean === 'whatsapp') return 'whatsapp';
   if (clean === 'tools') return 'tools';
   if (clean === 'about') return 'about';
+  if (clean === 'blog' || clean.startsWith('blog/')) return 'blog';
   if (
     clean === 'export' ||
     clean === 'export-grass' ||
@@ -72,6 +82,7 @@ export default function App() {
     }
   });
   const [page, setPage] = useState<PageId>(() => readPageFromPath());
+  const [blogSlug, setBlogSlug] = useState<string | null>(() => readBlogSlugFromPath());
   const [productsCategory, setProductsCategory] = useState<ProductCategory>('all');
   const [products, setProducts] = useState<ProductItem[]>(SEED_PRODUCTS);
   const [mandiRates, setMandiRates] = useState<MandiRateItem[]>(SEED_MANDI_RATES);
@@ -169,7 +180,10 @@ export default function App() {
   }, [page]);
 
   useEffect(() => {
-    const onPop = () => setPage(readPageFromPath());
+    const onPop = () => {
+      setPage(readPageFromPath());
+      setBlogSlug(readBlogSlugFromPath());
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
@@ -184,8 +198,19 @@ export default function App() {
   const navigate = (nextPage: PageId, category?: ProductCategory) => {
     if (category) setProductsCategory(category);
     else if (nextPage === 'products' && page !== 'products') setProductsCategory('all');
+    if (nextPage === 'blog') setBlogSlug(null);
     setPage(nextPage);
     const nextPath = PAGE_SEO[nextPage].path;
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToBlog = (slug: string | null) => {
+    setPage('blog');
+    setBlogSlug(slug);
+    const nextPath = slug ? `/blog/${slug}` : '/blog';
     if (window.location.pathname !== nextPath) {
       window.history.pushState({}, '', nextPath);
     }
@@ -310,6 +335,14 @@ export default function App() {
       )}
       {page === 'about' && <AboutPage lang={lang} />}
       {page === 'export' && <ExportPage lang={lang} onNavigate={(p) => navigate(p)} />}
+      {page === 'blog' && (
+        <BlogPage
+          lang={lang}
+          slug={blogSlug}
+          onSelectArticle={navigateToBlog}
+          onNavigate={(p) => navigate(p)}
+        />
+      )}
       {page === 'admin' && (
         <AdminPage
           lang={lang}

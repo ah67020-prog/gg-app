@@ -20,6 +20,10 @@ const URL_LIST = [
   `https://${HOST}/bill`,
   `https://${HOST}/tools`,
   `https://${HOST}/about`,
+  `https://${HOST}/blog`,
+  `https://${HOST}/blog/making-silage-for-better-dairy-returns`,
+  `https://${HOST}/blog/how-is-silage-made-step-by-step`,
+  `https://${HOST}/blog/quality-silage-nutrition-and-storage-guide`,
 ];
 
 async function main() {

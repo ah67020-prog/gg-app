@@ -10,6 +10,7 @@ export const NAV_LABELS: Record<PageId, Record<Lang, string>> = {
   tools: { en: 'Tools', ur: 'ٹولز' },
   about: { en: 'About', ur: 'ہمارے بارے میں' },
   export: { en: 'Export', ur: 'ایکسپورٹ' },
+  blog: { en: 'Blog', ur: 'بلاگ' },
   admin: { en: 'Admin', ur: 'ایڈمن' },
 };
 

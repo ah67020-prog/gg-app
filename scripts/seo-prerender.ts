@@ -22,6 +22,7 @@ const SHARED_NAV_HTML = `
         <a href="/mandi-rate">Karachi Mandi Rate</a> ·
         <a href="/products">Fodder Products</a> ·
         <a href="/export">Export Grass &amp; Corn Silage</a> ·
+        <a href="/blog">Silage Blog &amp; Guides</a> ·
         <a href="/order">Order Online</a> ·
         <a href="/bill">Dairy Bill Maker</a> ·
         <a href="/tools">Farm Ration Tools</a> ·
@@ -268,6 +269,101 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
       name: 'About A-H Grass & Silage Karachi',
       url: `${SITE_URL}/about`,
       mainEntity: { '@id': `${SITE_URL}/#organization` },
+    },
+  },
+  {
+    route: '/blog',
+    title: 'Silage & Dairy Fodder Guides (Blog) – A-H Grass & Silage',
+    description:
+      'Practical guides on how to make quality corn & grass silage, improve dairy farm returns, test dry matter & fermentation, and store silage in Karachi.',
+    keywords:
+      'how to make grass silage, making silage for better dairy returns, quality silage guide Pakistan, corn silage fermentation guide, dairy fodder blog Karachi',
+    breadcrumb: 'Blog',
+    heading: 'How to Make & Feed Quality Silage — Practical Dairy Farm Guides',
+    summary:
+      'Science-backed English and Urdu guides for Pakistani dairy farms on making high-return silage, step-by-step fermentation, dry matter testing, and balancing rations with Rhodes Grass Hay.',
+    bullets: [
+      'Making Quality Silage for Better Dairy Farm Returns in Pakistan (/blog/making-silage-for-better-dairy-returns)',
+      'How Is Corn & Grass Silage Made? Complete Step-by-Step Guide (/blog/how-is-silage-made-step-by-step)',
+      'Quality Silage Guide: How to Inspect Color, Smell, Nutrition & Storage (/blog/quality-silage-nutrition-and-storage-guide)',
+    ],
+  },
+  {
+    route: '/blog/making-silage-for-better-dairy-returns',
+    title: 'Making Quality Silage for Better Dairy Farm Returns in Pakistan – A-H Grass & Silage',
+    description:
+      'Learn how high-energy corn & grass silage cuts concentrate feed cost, increases daily milk yield, and protects dairy farm profit in Karachi and Pakistan.',
+    keywords:
+      'making silage for better returns, corn silage dairy profit Pakistan, milk yield silage Karachi, silage vs loose fodder cost',
+    breadcrumb: 'Making Quality Silage for Better Returns',
+    heading: 'Making Quality Silage for Better Dairy Farm Returns in Pakistan',
+    summary:
+      'Feed accounts for over 60% of dairy farm expenses. Cutting at 30–35% dry matter, targeting 68% TDN and 10.6 MJ/kg DM, and sealing silage airtight lifts milk yield while lowering concentrate (wanda) bills.',
+    bullets: [
+      'Target 30–35% Dry Matter (milk-line stage) for peak starch and clean lactic fermentation.',
+      'Pair 15–22 kg/day Corn Silage with 4–8 kg/day Sun-Cured Rhodes Grass Hay for balanced rumen fiber.',
+      'Order airtight 60/80/90 kg bundles, Bori, or 36–1,000 kg custom weights from A-H Grass & Silage Karachi.',
+    ],
+    extraJsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: 'Making Quality Silage for Better Dairy Farm Returns in Pakistan',
+      url: `${SITE_URL}/blog/making-silage-for-better-dairy-returns`,
+      datePublished: '2026-12-21',
+      image: `${SITE_URL}/src/assets/images/product_silage_bales_1797787817749.jpg`,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  },
+  {
+    route: '/blog/how-is-silage-made-step-by-step',
+    title: 'How Is Corn & Grass Silage Made? Complete Step-by-Step Guide – A-H Grass & Silage',
+    description:
+      'Step-by-step guide to making clean, mold-free corn and grass silage: harvesting, wilting, precision chopping, airtight compaction, sealing, and anaerobic fermentation.',
+    keywords:
+      'how is grass silage made, how corn silage is made step by step, silage fermentation process, silage chop length, anaerobic sealing silage Pakistan',
+    breadcrumb: 'How Is Silage Made?',
+    heading: 'How Is Corn & Grass Silage Made? Complete Step-by-Step Guide',
+    summary:
+      'From clean field harvesting and 12–20 mm precision chopping to oxygen-free compaction, UV airtight wrapping, and 21–35 day anaerobic lactic fermentation (pH 3.8–4.2).',
+    bullets: [
+      'Step 1: Harvest clean forage at 30–35% Dry Matter (10–15 cm above soil to prevent contamination).',
+      'Step 2: Precision chop (12–20 mm) and crack maize kernels for full digestibility.',
+      'Step 3: Compress densely and seal airtight in UV-protected wrapping for 21–35 days to lock in sweet aroma.',
+    ],
+    extraJsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: 'How Is Corn & Grass Silage Made? Complete Step-by-Step Guide',
+      url: `${SITE_URL}/blog/how-is-silage-made-step-by-step`,
+      datePublished: '2026-12-21',
+      image: `${SITE_URL}/src/assets/images/maize_grass_field_1797790591633.jpg`,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  },
+  {
+    route: '/blog/quality-silage-nutrition-and-storage-guide',
+    title: 'Quality Silage Guide: Color, Smell, Nutrition & Storage – A-H Grass & Silage',
+    description:
+      'How to check silage quality before feeding dairy cattle: ideal olive-green color, sweet aroma, zero mold, nutrition benchmarks, and pairing with Rhodes grass hay.',
+    keywords:
+      'quality grass silage guide, how to check silage quality, mold free corn silage Karachi, silage storage tips Pakistan',
+    breadcrumb: 'Quality Silage Guide',
+    heading: 'Quality Silage Guide: How to Inspect Color, Smell, Nutrition & Storage',
+    summary:
+      'A practical 60-second farm checklist to evaluate olive-green color, sweet aroma, cool texture, moisture squeeze test, and warm-climate storage tips for Karachi dairy farms.',
+    bullets: [
+      'Ideal quality: Olive-green/golden-yellow color, clean sweet mildly tangy aroma, cool and non-slimy texture.',
+      'Store sealed bundles off direct soil under shade; feed opened bundles within 24–48 hours.',
+      'Balance daily cow & buffalo rations with 15–22 kg Corn Silage + 4–8 kg Sun-Cured Rhodes Grass Hay.',
+    ],
+    extraJsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: 'Quality Silage Guide: How to Inspect Color, Smell, Nutrition & Storage',
+      url: `${SITE_URL}/blog/quality-silage-nutrition-and-storage-guide`,
+      datePublished: '2026-12-21',
+      image: `${SITE_URL}/src/assets/images/product_road_grass_1797787816242.jpg`,
+      publisher: { '@id': `${SITE_URL}/#organization` },
     },
   },
   {

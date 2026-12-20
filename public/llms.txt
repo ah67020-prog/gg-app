@@ -21,6 +21,7 @@
 - [Dairy Fodder Bill Maker](https://ahgrassandsilage.com/bill): Free printable PDF invoice and Urdu/English WhatsApp receipt generator for dairy farms.
 - [Dairy Ration & Silage Calculators](https://ahgrassandsilage.com/tools): Herd ration planner, kg/maund/bale converter, milk profit estimator, and silage storage calculator.
 - [About & Karachi Branches](https://ahgrassandsilage.com/about): Company profile, quality pillars, service areas, and Google Maps directions.
+- [Silage & Dairy Fodder Guides (Blog)](https://ahgrassandsilage.com/blog): Practical English & Urdu guides on making silage for better dairy returns, step-by-step silage production & fermentation, and quality silage inspection & storage.
 
 ## Core Products & Indicative Rates (PKR)
 

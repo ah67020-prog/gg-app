@@ -9,6 +9,7 @@ export type PageId =
   | 'tools'
   | 'about'
   | 'export'
+  | 'blog'
   | 'admin';
 export type ProductCategory = 'all' | 'silage' | 'road_grass' | 'green_grass' | 'dry_fodder';
 
@@ -484,6 +485,15 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
     breadcrumb: 'Export Grass',
     keywords:
       'export grass Pakistan, Rhodes grass hay export Pakistan, Chloris gayana exporter Karachi, corn silage export Pakistan, 40ft container hay loading, EX-FARM CNF Rhodes grass',
+  },
+  blog: {
+    title: 'Silage & Dairy Fodder Guides (Blog) – A-H Grass & Silage',
+    description:
+      'Practical guides on how to make quality corn & grass silage, improve dairy farm returns, test dry matter & fermentation, and store silage in Karachi.',
+    path: '/blog',
+    breadcrumb: 'Blog',
+    keywords:
+      'how to make grass silage, making silage for better dairy returns, quality silage guide Pakistan, corn silage fermentation guide, dairy fodder blog Karachi',
   },
   admin: {
     title: 'Owner Admin Panel – A-H Grass & Silage',
