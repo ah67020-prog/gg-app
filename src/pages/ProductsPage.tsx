@@ -168,14 +168,6 @@ export function ProductsPage({
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{isUr ? 'AI غذائیت کیلکولیٹر' : 'AI Nutrition Calculator'}</span>
           </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('admin')}
-            className="min-h-[42px] px-4 rounded-xl bg-white border border-[#cde4c0] hover:bg-[#ebf7e4] text-[#0b3a15] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-          >
-            <Shield className="w-3.5 h-3.5 text-[#147425]" aria-hidden="true" />
-            <span>{isUr ? 'ایڈمن سے ریٹ بدلیں' : 'Owner: Update Rates'}</span>
-          </button>
         </div>
       </div>
 

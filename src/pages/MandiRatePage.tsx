@@ -226,13 +226,6 @@ export function MandiRatePage({
       <section className="card-3d rounded-3xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-bold text-[#0b3a15]">{COPY.mandiHistory[lang]}</h2>
-          <button
-            type="button"
-            onClick={() => onNavigate('admin')}
-            className="text-xs font-semibold text-[#147425] hover:underline cursor-pointer"
-          >
-            {isUr ? 'مالک ایڈمن سے ریٹ اپ ڈیٹ کریں' : 'Owner? Update rates in Admin Panel'}
-          </button>
         </div>
 
         {history.length === 0 ? (

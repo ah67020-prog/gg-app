@@ -1,0 +1,21 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Ping every 3 days at 06:00 UTC as backup to Vercel daily cron
+    - cron: '0 6 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /api/keepalive
+        run: |
+          response=$(curl -sS -w "\nHTTP_STATUS:%{http_code}" https://ahgrassandsilage.com/api/keepalive)
+          echo "$response"
+          status=$(echo "$response" | grep "HTTP_STATUS:" | cut -d: -f2)
+          if [ "$status" -ne 200 ]; then
+            echo "Keep-alive ping returned HTTP $status"
+            exit 1
+          fi

@@ -9,7 +9,6 @@ import {
   Phone,
   MapPin,
   Globe,
-  Shield,
   Menu,
   X,
   BookOpen,
@@ -40,7 +39,7 @@ interface LayoutProps {
 
 const DESKTOP_NAV: PageId[] = ['home', 'mandi', 'products', 'order', 'bill', 'blog', 'tools'];
 
-const FOOTER_LINKS: PageId[] = ['home', 'mandi', 'products', 'export', 'blog', 'order', 'bill', 'whatsapp', 'tools', 'about', 'admin'];
+const FOOTER_LINKS: PageId[] = ['home', 'mandi', 'products', 'export', 'blog', 'order', 'bill', 'whatsapp', 'tools', 'about'];
 
 const MOBILE_TABS: Array<{ id: PageId; icon: typeof Home; shortEn: string; shortUr: string }> = [
   { id: 'home', icon: Home, shortEn: 'Home', shortUr: 'ہوم' },
@@ -275,11 +274,9 @@ export function Layout({
                   <a
                     key={item}
                     href={PAGE_SEO[item].path}
-                    rel={item === 'admin' ? 'nofollow' : undefined}
                     onClick={(e) => handleNavClick(e, item)}
                     className="hover:text-[#ffe05a] transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1"
                   >
-                    {item === 'admin' && <Shield className="w-3.5 h-3.5 text-[#ffe05a]" aria-hidden="true" />}
                     <span>{NAV_LABELS[item][lang]}</span>
                   </a>
                 ))}
