@@ -10,10 +10,14 @@ import {
 } from 'lucide-react';
 import {
   BRANCHES,
+  CUSTOM_WEIGHT_MAX_KG,
+  CUSTOM_WEIGHT_MIN_KG,
   OFFICIAL_WHATSAPP_URL,
   buildOfficialWhatsAppUrl,
+  clampCustomWeightKg,
   formatPkr,
   getBundleSizes,
+  resolveCustomWeightProduct,
   resolveProductVariant,
   type Lang,
   type ProductItem,
@@ -73,6 +77,9 @@ export function OrderPage({
   const [trackLoading, setTrackLoading] = useState(false);
   const [trackedResult, setTrackedResult] = useState<Awaited<ReturnType<typeof trackOrderByNo>> | 'not_found' | null>(null);
   const [selectedBundleWeights, setSelectedBundleWeights] = useState<Record<string, number>>({});
+  const [customWeightMode, setCustomWeightMode] = useState<Record<string, boolean>>({});
+  const [customWeightInput, setCustomWeightInput] = useState<Record<string, string>>({});
+  const [emailNotified, setEmailNotified] = useState(false);
 
   const selectedBranch = BRANCHES.find((b) => b.id === branchId) || BRANCHES[0];
 
@@ -112,43 +119,117 @@ export function OrderPage({
     }
   };
 
+  const paymentLabel = (method: 'cod' | 'bank' | 'branch') => {
+    if (method === 'bank') return isUr ? 'بینک / ایزی پیسہ / جاز کیش' : 'Bank / Easypaisa / JazzCash';
+    if (method === 'branch') return isUr ? 'برانچ پر ادائیگی' : 'Pay at Branch';
+    return isUr ? 'کیش آن ڈلیوری' : 'Cash on Delivery';
+  };
+
+  const slotLabel = (slot: 'morning' | 'afternoon' | 'evening') => {
+    if (slot === 'afternoon') return isUr ? 'دوپہر' : 'Afternoon';
+    if (slot === 'evening') return isUr ? 'شام' : 'Evening';
+    return isUr ? 'صبح' : 'Morning';
+  };
+
+  const notifyOwnerByEmail = async (
+    payload: {
+      orderNo: string;
+      branchId: 'branch1' | 'branch2';
+      deliveryType: 'delivery' | 'pickup';
+      preferredDate: string;
+      preferredSlot: 'morning' | 'afternoon' | 'evening';
+      paymentMethod: 'cod' | 'bank' | 'branch';
+      customerName: string;
+      customerPhone: string;
+      customerAddress: string;
+      items: BillLineItem[];
+      totalAmount: number;
+      notes: string;
+      source: 'online_order' | 'whatsapp_order';
+    }
+  ): Promise<boolean> => {
+    try {
+      const branch = BRANCHES.find((b) => b.id === payload.branchId) || BRANCHES[0];
+      const res = await fetch('/api/order-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...payload,
+          branchLabel: branch.nameEn,
+        }),
+      });
+      if (!res.ok) return false;
+      const data = (await res.json()) as { delivered?: boolean };
+      return Boolean(data.delivered);
+    } catch {
+      return false;
+    }
+  };
+
   const buildOrderMessageText = (order: CustomerOrder) => {
     const branch = BRANCHES.find((b) => b.id === order.branchId) || BRANCHES[0];
     const lines = [
       isUr ? '🌿 *نیا آن لائن آرڈر — اے ایچ گھاس اینڈ سائیلیج*' : '🌿 *New Online Order — A-H Grass & Silage*',
       `${isUr ? 'آرڈر نمبر' : 'Order No'}: *${order.orderNo}*`,
-      `${isUr ? 'برانچ' : 'Branch'}: ${isUr ? branch.labelUr : branch.labelEn}`,
-      `${isUr ? 'نام' : 'Name'}: ${order.customerName}`,
-      `${isUr ? 'فون' : 'Phone'}: ${order.customerPhone}`,
-      `${isUr ? 'طریقہ' : 'Type'}: ${order.deliveryType === 'delivery' ? (isUr ? 'فارم ڈلیوری' : 'Farm Delivery') : (isUr ? 'برانچ پک اپ' : 'Branch Pickup')}`,
-      order.customerAddress ? `${isUr ? 'پتہ' : 'Address'}: ${order.customerAddress}` : '',
-      `${isUr ? 'تاریخ' : 'Date'}: ${order.preferredDate} (${order.preferredSlot})`,
+      `${isUr ? 'برانچ' : 'Branch'}: ${isUr ? branch.nameUr : branch.nameEn}`,
+      `${isUr ? 'نام' : 'Customer Name'}: ${order.customerName}`,
+      `${isUr ? 'فون نمبر' : 'Customer Phone'}: ${order.customerPhone}`,
+      `${isUr ? 'طریقہ' : 'Fulfillment'}: ${order.deliveryType === 'delivery' ? (isUr ? 'فارم ڈلیوری' : 'Farm Delivery') : (isUr ? 'برانچ پک اپ' : 'Branch Pickup')}`,
+      order.customerAddress ? `${isUr ? 'پتہ' : 'Delivery Address'}: ${order.customerAddress}` : '',
+      `${isUr ? 'تاریخ اور وقت' : 'Date & Slot'}: ${order.preferredDate} (${slotLabel(order.preferredSlot)})`,
+      `${isUr ? 'ادائیگی' : 'Payment'}: ${paymentLabel(order.paymentMethod)}`,
       '------------------------',
       ...order.items.map(
-        (i) => `• ${i.name} × ${i.quantity} = ${formatPkr(i.quantity * i.rate)}`
+        (i) => `• ${i.name} [${i.unit}] × ${i.quantity} = ${formatPkr(i.quantity * i.rate)}`
       ),
       '------------------------',
-      `*${isUr ? 'کل رقم' : 'Total'}: ${formatPkr(order.totalAmount)}*`,
-      order.notes ? `${isUr ? 'نوٹ' : 'Note'}: ${order.notes}` : '',
+      `*${isUr ? 'کل رقم' : 'Grand Total'}: ${formatPkr(order.totalAmount)}*`,
+      order.notes ? `${isUr ? 'نوٹ' : 'Notes'}: ${order.notes}` : '',
     ].filter(Boolean);
     return lines.join('\n');
   };
 
   const buildCartWhatsAppText = () => {
     const lines = [
-      isUr ? '🌿 *کارٹ آرڈر — اے ایچ گھاس اینڈ سائیلیج*' : '🌿 *Cart Order — A-H Grass & Silage*',
-      `${isUr ? 'برانچ' : 'Branch'}: ${isUr ? selectedBranch.labelUr : selectedBranch.labelEn}`,
-      customerName.trim() ? `${isUr ? 'نام' : 'Name'}: ${customerName.trim()}` : '',
-      customerPhone.trim() ? `${isUr ? 'فون' : 'Phone'}: ${customerPhone.trim()}` : '',
-      `${isUr ? 'طریقہ' : 'Type'}: ${deliveryType === 'delivery' ? (isUr ? 'فارم ڈلیوری' : 'Farm Delivery') : (isUr ? 'برانچ پک اپ' : 'Branch Pickup')}`,
-      customerAddress.trim() ? `${isUr ? 'پتہ' : 'Address'}: ${customerAddress.trim()}` : '',
+      isUr ? '🌿 *واٹس ایپ آرڈر — اے ایچ گھاس اینڈ سائیلیج*' : '🌿 *WhatsApp Order — A-H Grass & Silage*',
+      `${isUr ? 'برانچ' : 'Branch'}: ${isUr ? selectedBranch.nameUr : selectedBranch.nameEn}`,
+      customerName.trim() ? `${isUr ? 'نام' : 'Customer Name'}: ${customerName.trim()}` : '',
+      customerPhone.trim() ? `${isUr ? 'فون نمبر' : 'Customer Phone'}: ${customerPhone.trim()}` : '',
+      `${isUr ? 'طریقہ' : 'Fulfillment'}: ${deliveryType === 'delivery' ? (isUr ? 'فارم ڈلیوری' : 'Farm Delivery') : (isUr ? 'برانچ پک اپ' : 'Branch Pickup')}`,
+      customerAddress.trim() ? `${isUr ? 'پتہ' : 'Delivery Address'}: ${customerAddress.trim()}` : '',
+      `${isUr ? 'تاریخ اور وقت' : 'Date & Slot'}: ${preferredDate} (${slotLabel(preferredSlot)})`,
+      `${isUr ? 'ادائیگی' : 'Payment'}: ${paymentLabel(paymentMethod)}`,
       '------------------------',
-      ...cartItems.map((i) => `• ${i.name} × ${i.quantity} = ${formatPkr(i.quantity * i.rate)}`),
+      ...cartItems.map(
+        (i) => `• ${i.name} [${i.unit}] × ${i.quantity} = ${formatPkr(i.quantity * i.rate)}`
+      ),
       '------------------------',
-      `*${isUr ? 'کل رقم' : 'Total'}: ${formatPkr(subtotal)}*`,
-      notes.trim() ? `${isUr ? 'نوٹ' : 'Note'}: ${notes.trim()}` : '',
+      `*${isUr ? 'کل رقم' : 'Grand Total'}: ${formatPkr(subtotal)}*`,
+      notes.trim() ? `${isUr ? 'نوٹ' : 'Notes'}: ${notes.trim()}` : '',
     ].filter(Boolean);
     return lines.join('\n');
+  };
+
+  const handleWhatsAppCartClick = () => {
+    const text = buildCartWhatsAppText();
+    copyForOfficialWhatsApp(text);
+    if (cartItems.length > 0) {
+      void notifyOwnerByEmail({
+        orderNo: generateOrderNo(),
+        branchId,
+        deliveryType,
+        preferredDate,
+        preferredSlot,
+        paymentMethod,
+        customerName: customerName.trim() || 'WhatsApp Customer',
+        customerPhone: customerPhone.trim() || 'Sent via WhatsApp',
+        customerAddress: customerAddress.trim(),
+        items: cartItems,
+        totalAmount: subtotal,
+        notes: notes.trim(),
+        source: 'whatsapp_order',
+      });
+    }
   };
 
   const copyForOfficialWhatsApp = (text: string) => {
@@ -205,13 +286,20 @@ export function OrderPage({
       createdAt: new Date().toISOString(),
     };
 
-    const res = await createOrder(order);
+    const [res, emailSent] = await Promise.all([
+      createOrder(order),
+      notifyOwnerByEmail({
+        ...order,
+        source: 'online_order',
+      }),
+    ]);
     setSubmitting(false);
+    setEmailNotified(emailSent);
     if (!res.ok) {
       onNotify(
         isUr
-          ? 'آرڈر محفوظ ہو گیا (لوکل) — واٹس ایپ پر بھی کنفرم کریں۔'
-          : 'Order saved locally — also confirm via WhatsApp.'
+          ? 'آرڈر محفوظ ہو گیا — واٹس ایپ پر بھی کنفرم کریں۔'
+          : 'Order saved — tap WhatsApp below to send instantly.'
       );
     }
     setConfirmedOrder(order);
@@ -374,6 +462,13 @@ export function OrderPage({
               {formatPkr(confirmedOrder.totalAmount)} · {confirmedOrder.preferredDate}
             </p>
             <p>{confirmedOrder.customerName} ({confirmedOrder.customerPhone})</p>
+            {emailNotified && (
+              <p className="text-xs font-semibold text-[#147425]">
+                {isUr
+                  ? '✓ آرڈر کی ای میل اطلاع ہماری ٹیم کو بھیج دی گئی ہے'
+                  : '✓ Order notification email sent to A-H Grass & Silage'}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -411,12 +506,20 @@ export function OrderPage({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {products.map((p) => {
                   const bundleSizes = getBundleSizes(p);
+                  const isCustomWeight = Boolean(customWeightMode[p.id]);
+                  const rawCustomKg = customWeightInput[p.id] ?? String(Math.max(CUSTOM_WEIGHT_MIN_KG, p.weightKg));
+                  const parsedCustomKg = clampCustomWeightKg(Number(rawCustomKg) || CUSTOM_WEIGHT_MIN_KG);
                   const selectedWeight =
                     bundleSizes.length > 0
-                      ? selectedBundleWeights[p.id] ?? bundleSizes[0].weightKg
+                      ? isCustomWeight
+                        ? -1
+                        : selectedBundleWeights[p.id] ?? bundleSizes[0].weightKg
                       : p.weightKg;
-                  const activeVariant =
-                    bundleSizes.length > 0 ? resolveProductVariant(p, selectedWeight) : p;
+                  const activeVariant = isCustomWeight
+                    ? resolveCustomWeightProduct(p, parsedCustomKg)
+                    : bundleSizes.length > 0
+                      ? resolveProductVariant(p, selectedWeight)
+                      : p;
                   return (
                     <div
                       key={p.id}
@@ -439,27 +542,163 @@ export function OrderPage({
                           <Plus className="w-4 h-4" aria-hidden="true" />
                         </span>
                       </button>
-                      {bundleSizes.length > 0 && (
-                        <select
-                          aria-label={isUr ? 'بنڈل سائز' : 'Bundle Size'}
-                          value={selectedWeight}
-                          onChange={(e) =>
-                            setSelectedBundleWeights((prev) => ({
-                              ...prev,
-                              [p.id]: Number(e.target.value),
-                            }))
-                          }
-                          className="w-full h-9 px-2.5 rounded-lg bg-white border border-[#cde4c0] text-xs font-semibold text-[#0b3a15] cursor-pointer"
-                        >
-                          {bundleSizes.map((size) => (
-                            <option key={size.weightKg} value={size.weightKg}>
-                              {isUr ? size.labelUr : size.labelEn} —{' '}
-                              {size.isBori
-                                ? `${formatPkr(size.pricePkr)}/kg`
-                                : formatPkr(size.pricePkr)}
+
+                      {bundleSizes.length > 0 ? (
+                        <div className="space-y-2">
+                          <select
+                            aria-label={isUr ? 'بنڈل سائز یا کسٹم وزن' : 'Bundle Size or Custom Weight'}
+                            value={selectedWeight}
+                            onChange={(e) => {
+                              const val = Number(e.target.value);
+                              if (val === -1) {
+                                setCustomWeightMode((prev) => ({ ...prev, [p.id]: true }));
+                                setCustomWeightInput((prev) => ({
+                                  ...prev,
+                                  [p.id]: prev[p.id] || '100',
+                                }));
+                              } else {
+                                setCustomWeightMode((prev) => ({ ...prev, [p.id]: false }));
+                                setSelectedBundleWeights((prev) => ({ ...prev, [p.id]: val }));
+                              }
+                            }}
+                            className="w-full h-9 px-2.5 rounded-lg bg-white border border-[#cde4c0] text-xs font-semibold text-[#0b3a15] cursor-pointer"
+                          >
+                            {bundleSizes.map((size) => (
+                              <option key={size.weightKg} value={size.weightKg}>
+                                {isUr ? size.labelUr : size.labelEn} —{' '}
+                                {size.isBori
+                                  ? `${formatPkr(size.pricePkr)}/kg`
+                                  : formatPkr(size.pricePkr)}
+                              </option>
+                            ))}
+                            <option value={-1}>
+                              {isUr
+                                ? `کسٹم وزن (${CUSTOM_WEIGHT_MIN_KG}–${CUSTOM_WEIGHT_MAX_KG} کلو)`
+                                : `Custom Weight (${CUSTOM_WEIGHT_MIN_KG}–${CUSTOM_WEIGHT_MAX_KG} kg)`}
                             </option>
-                          ))}
-                        </select>
+                          </select>
+
+                          {isCustomWeight && (
+                            <div className="rounded-lg bg-white border border-[#cde4c0] p-2 space-y-1.5">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[11px] font-semibold text-[#35573c]">
+                                  {isUr ? 'کسٹم وزن (36–1000 کلو)' : 'Custom kg (36–1000)'}
+                                </span>
+                                <div className="flex items-center gap-1">
+                                  <input
+                                    type="number"
+                                    min={CUSTOM_WEIGHT_MIN_KG}
+                                    max={CUSTOM_WEIGHT_MAX_KG}
+                                    step={1}
+                                    dir="ltr"
+                                    value={rawCustomKg}
+                                    onChange={(e) =>
+                                      setCustomWeightInput((prev) => ({
+                                        ...prev,
+                                        [p.id]: e.target.value,
+                                      }))
+                                    }
+                                    onBlur={() =>
+                                      setCustomWeightInput((prev) => ({
+                                        ...prev,
+                                        [p.id]: String(parsedCustomKg),
+                                      }))
+                                    }
+                                    className="w-20 h-8 px-2 rounded-md border border-[#cde4c0] font-mono text-xs font-bold text-[#0b3a15] text-center"
+                                  />
+                                  <span className="text-[11px] font-bold text-[#35573c]">kg</span>
+                                </div>
+                              </div>
+                              <div className="flex flex-wrap gap-1">
+                                {[50, 100, 200, 500].map((preset) => (
+                                  <button
+                                    key={preset}
+                                    type="button"
+                                    onClick={() =>
+                                      setCustomWeightInput((prev) => ({
+                                        ...prev,
+                                        [p.id]: String(preset),
+                                      }))
+                                    }
+                                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border cursor-pointer ${
+                                      parsedCustomKg === preset
+                                        ? 'bg-[#0e521b] text-white border-[#0e521b]'
+                                        : 'bg-[#f4faf1] text-[#0b3a15] border-[#cde4c0]'
+                                    }`}
+                                  >
+                                    {preset}kg
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="space-y-1.5">
+                          <div className="grid grid-cols-2 gap-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setCustomWeightMode((prev) => ({ ...prev, [p.id]: false }))
+                              }
+                              className={`h-7 rounded-md text-[10px] font-semibold border cursor-pointer ${
+                                !isCustomWeight
+                                  ? 'bg-[#0e521b] text-white border-[#0e521b]'
+                                  : 'bg-white text-[#35573c] border-[#cde4c0]'
+                              }`}
+                            >
+                              {isUr ? `معیاری (${p.weightKg} کلو)` : `Std (${p.weightKg} kg)`}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCustomWeightMode((prev) => ({ ...prev, [p.id]: true }));
+                                setCustomWeightInput((prev) => ({
+                                  ...prev,
+                                  [p.id]: prev[p.id] || String(Math.max(CUSTOM_WEIGHT_MIN_KG, p.weightKg)),
+                                }));
+                              }}
+                              className={`h-7 rounded-md text-[10px] font-semibold border cursor-pointer ${
+                                isCustomWeight
+                                  ? 'bg-[#0e521b] text-white border-[#0e521b]'
+                                  : 'bg-white text-[#35573c] border-[#cde4c0]'
+                              }`}
+                            >
+                              {isUr ? 'کسٹم وزن' : 'Custom kg'}
+                            </button>
+                          </div>
+                          {isCustomWeight && (
+                            <div className="flex items-center justify-between gap-2 bg-white border border-[#cde4c0] rounded-lg px-2 py-1.5">
+                              <span className="text-[10px] font-semibold text-[#35573c]">
+                                {isUr ? '36–1000 کلو' : '36–1000 kg'}
+                              </span>
+                              <div className="flex items-center gap-1">
+                                <input
+                                  type="number"
+                                  min={CUSTOM_WEIGHT_MIN_KG}
+                                  max={CUSTOM_WEIGHT_MAX_KG}
+                                  step={1}
+                                  dir="ltr"
+                                  value={rawCustomKg}
+                                  onChange={(e) =>
+                                    setCustomWeightInput((prev) => ({
+                                      ...prev,
+                                      [p.id]: e.target.value,
+                                    }))
+                                  }
+                                  onBlur={() =>
+                                    setCustomWeightInput((prev) => ({
+                                      ...prev,
+                                      [p.id]: String(parsedCustomKg),
+                                    }))
+                                  }
+                                  className="w-20 h-7 px-1.5 rounded border border-[#cde4c0] font-mono text-xs font-bold text-[#0b3a15] text-center"
+                                />
+                                <span className="text-[10px] font-bold text-[#35573c]">kg</span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       )}
                     </div>
                   );
@@ -540,7 +779,7 @@ export function OrderPage({
                     href={buildOfficialWhatsAppUrl(buildCartWhatsAppText())}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => copyForOfficialWhatsApp(buildCartWhatsAppText())}
+                    onClick={handleWhatsAppCartClick}
                     className="btn-3d-green w-full min-h-[46px] px-5 rounded-xl text-white text-sm font-bold inline-flex items-center justify-center gap-2"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -738,7 +977,7 @@ export function OrderPage({
               rel="noreferrer"
               onClick={() => {
                 if (cartItems.length > 0) {
-                  copyForOfficialWhatsApp(buildCartWhatsAppText());
+                  handleWhatsAppCartClick();
                 }
               }}
               className="btn-3d-green w-full min-h-[46px] px-5 rounded-xl text-white font-bold text-sm inline-flex items-center justify-center gap-2"

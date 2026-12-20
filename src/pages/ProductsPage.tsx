@@ -18,9 +18,13 @@ import {
 } from 'lucide-react';
 import {
   buildOfficialWhatsAppUrl,
+  CUSTOM_WEIGHT_MAX_KG,
+  CUSTOM_WEIGHT_MIN_KG,
   PRODUCT_IMAGES,
+  clampCustomWeightKg,
   formatPkr,
   getBundleSizes,
+  resolveCustomWeightProduct,
   resolveProductVariant,
   type Lang,
   type PageId,
@@ -61,6 +65,8 @@ export function ProductsPage({
   const [expandedNutritionId, setExpandedNutritionId] = useState<string | null>(null);
   const [aiSelectedId, setAiSelectedId] = useState<string | undefined>(undefined);
   const [selectedBundleWeights, setSelectedBundleWeights] = useState<Record<string, number>>({});
+  const [customWeightMode, setCustomWeightMode] = useState<Record<string, boolean>>({});
+  const [customWeightInput, setCustomWeightInput] = useState<Record<string, string>>({});
 
   const cartTotal = useMemo(
     () => cartItems.reduce((sum, item) => sum + item.quantity * item.rate, 0),
@@ -253,12 +259,18 @@ export function ProductsPage({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((product) => {
             const bundleSizes = getBundleSizes(product);
+            const isCustomWeight = Boolean(customWeightMode[product.id]);
+            const rawCustomKg = customWeightInput[product.id] ?? String(Math.max(CUSTOM_WEIGHT_MIN_KG, product.weightKg));
+            const parsedCustomKg = clampCustomWeightKg(Number(rawCustomKg) || CUSTOM_WEIGHT_MIN_KG);
             const selectedWeight =
               bundleSizes.length > 0
-                ? selectedBundleWeights[product.id] ?? bundleSizes[0].weightKg
+                ? isCustomWeight
+                  ? -1
+                  : selectedBundleWeights[product.id] ?? bundleSizes[0].weightKg
                 : product.weightKg;
-            const activeVariant =
-              bundleSizes.length > 0
+            const activeVariant = isCustomWeight
+              ? resolveCustomWeightProduct(product, parsedCustomKg)
+              : bundleSizes.length > 0
                 ? resolveProductVariant(product, selectedWeight)
                 : product;
             const name = isUr ? product.nameUr : product.nameEn;
@@ -290,32 +302,169 @@ export function ProductsPage({
                     <p className="text-xs text-[#4b6a51] leading-relaxed">{summary}</p>
                   </div>
 
-                  {/* Bundle Size Dropdown (for multi-size bundles like Silage Bundle) */}
-                  {bundleSizes.length > 0 && (
-                    <label className="block space-y-1">
-                      <span className="text-[11px] font-semibold text-[#35573c]">
-                        {isUr ? 'بنڈل سائز منتخب کریں' : 'Bundle Size'}
-                      </span>
-                      <select
-                        value={selectedWeight}
-                        onChange={(e) =>
-                          setSelectedBundleWeights((prev) => ({
-                            ...prev,
-                            [product.id]: Number(e.target.value),
-                          }))
-                        }
-                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#cde4c0] text-sm font-semibold text-[#0b3a15] focus:outline-none focus:ring-2 focus:ring-[#26942a] cursor-pointer"
-                      >
-                        {bundleSizes.map((size) => (
-                          <option key={size.weightKg} value={size.weightKg}>
-                            {isUr ? size.labelUr : size.labelEn} —{' '}
-                            {size.isBori
-                              ? `${formatPkr(size.pricePkr)}/kg`
-                              : formatPkr(size.pricePkr)}
+                  {/* Bundle Size / Custom Weight Selector (36 kg – 1,000 kg) */}
+                  {bundleSizes.length > 0 ? (
+                    <div className="space-y-2">
+                      <label className="block space-y-1">
+                        <span className="text-[11px] font-semibold text-[#35573c]">
+                          {isUr ? 'بنڈل سائز یا کسٹم وزن منتخب کریں' : 'Bundle Size / Custom Weight'}
+                        </span>
+                        <select
+                          value={selectedWeight}
+                          onChange={(e) => {
+                            const val = Number(e.target.value);
+                            if (val === -1) {
+                              setCustomWeightMode((prev) => ({ ...prev, [product.id]: true }));
+                              setCustomWeightInput((prev) => ({
+                                ...prev,
+                                [product.id]: prev[product.id] || '100',
+                              }));
+                            } else {
+                              setCustomWeightMode((prev) => ({ ...prev, [product.id]: false }));
+                              setSelectedBundleWeights((prev) => ({ ...prev, [product.id]: val }));
+                            }
+                          }}
+                          className="w-full h-10 px-3 rounded-xl bg-white border border-[#cde4c0] text-sm font-semibold text-[#0b3a15] focus:outline-none focus:ring-2 focus:ring-[#26942a] cursor-pointer"
+                        >
+                          {bundleSizes.map((size) => (
+                            <option key={size.weightKg} value={size.weightKg}>
+                              {isUr ? size.labelUr : size.labelEn} —{' '}
+                              {size.isBori
+                                ? `${formatPkr(size.pricePkr)}/kg`
+                                : formatPkr(size.pricePkr)}
+                            </option>
+                          ))}
+                          <option value={-1}>
+                            {isUr
+                              ? `کسٹم وزن (${CUSTOM_WEIGHT_MIN_KG} تا ${CUSTOM_WEIGHT_MAX_KG} کلو)`
+                              : `Custom Weight (${CUSTOM_WEIGHT_MIN_KG}–${CUSTOM_WEIGHT_MAX_KG} kg)`}
                           </option>
-                        ))}
-                      </select>
-                    </label>
+                        </select>
+                      </label>
+
+                      {isCustomWeight && (
+                        <div className="rounded-xl bg-[#f4faf1] border border-[#cde4c0] p-3 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold text-[#35573c]">
+                              {isUr
+                                ? `اپنا وزن درج کریں (${CUSTOM_WEIGHT_MIN_KG}–${CUSTOM_WEIGHT_MAX_KG} کلو)`
+                                : `Enter Weight (${CUSTOM_WEIGHT_MIN_KG}–${CUSTOM_WEIGHT_MAX_KG} kg)`}
+                            </span>
+                            <div className="flex items-center gap-1">
+                              <input
+                                type="number"
+                                min={CUSTOM_WEIGHT_MIN_KG}
+                                max={CUSTOM_WEIGHT_MAX_KG}
+                                step={1}
+                                dir="ltr"
+                                value={rawCustomKg}
+                                onChange={(e) =>
+                                  setCustomWeightInput((prev) => ({
+                                    ...prev,
+                                    [product.id]: e.target.value,
+                                  }))
+                                }
+                                onBlur={() =>
+                                  setCustomWeightInput((prev) => ({
+                                    ...prev,
+                                    [product.id]: String(parsedCustomKg),
+                                  }))
+                                }
+                                className="w-24 h-9 px-2.5 rounded-lg bg-white border border-[#cde4c0] font-mono text-sm font-bold text-[#0b3a15] text-center focus:outline-none focus:ring-2 focus:ring-[#26942a]"
+                              />
+                              <span className="text-xs font-bold text-[#35573c]">kg</span>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {[50, 100, 200, 500].map((preset) => (
+                              <button
+                                key={preset}
+                                type="button"
+                                onClick={() =>
+                                  setCustomWeightInput((prev) => ({
+                                    ...prev,
+                                    [product.id]: String(preset),
+                                  }))
+                                }
+                                className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold border cursor-pointer ${
+                                  parsedCustomKg === preset
+                                    ? 'bg-[#0e521b] text-white border-[#0e521b]'
+                                    : 'bg-white text-[#0b3a15] border-[#cde4c0] hover:bg-[#ebf7e4]'
+                                }`}
+                              >
+                                {preset}kg
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCustomWeightMode((prev) => ({ ...prev, [product.id]: false }))
+                          }
+                          className={`h-8 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+                            !isCustomWeight
+                              ? 'bg-[#0e521b] text-white border-[#0e521b]'
+                              : 'bg-white text-[#35573c] border-[#cde4c0]'
+                          }`}
+                        >
+                          {isUr ? `معیاری (${product.weightKg} کلو)` : `Standard (${product.weightKg} kg)`}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCustomWeightMode((prev) => ({ ...prev, [product.id]: true }));
+                            setCustomWeightInput((prev) => ({
+                              ...prev,
+                              [product.id]: prev[product.id] || String(Math.max(CUSTOM_WEIGHT_MIN_KG, product.weightKg)),
+                            }));
+                          }}
+                          className={`h-8 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+                            isCustomWeight
+                              ? 'bg-[#0e521b] text-white border-[#0e521b]'
+                              : 'bg-white text-[#35573c] border-[#cde4c0]'
+                          }`}
+                        >
+                          {isUr ? 'کسٹم وزن (36–1000)' : 'Custom kg (36–1000)'}
+                        </button>
+                      </div>
+                      {isCustomWeight && (
+                        <div className="rounded-xl bg-[#f4faf1] border border-[#cde4c0] p-2.5 flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold text-[#35573c]">
+                            {isUr ? 'وزن (36–1000 کلو)' : 'Weight (36–1000 kg)'}
+                          </span>
+                          <div className="flex items-center gap-1">
+                            <input
+                              type="number"
+                              min={CUSTOM_WEIGHT_MIN_KG}
+                              max={CUSTOM_WEIGHT_MAX_KG}
+                              step={1}
+                              dir="ltr"
+                              value={rawCustomKg}
+                              onChange={(e) =>
+                                setCustomWeightInput((prev) => ({
+                                  ...prev,
+                                  [product.id]: e.target.value,
+                                }))
+                              }
+                              onBlur={() =>
+                                setCustomWeightInput((prev) => ({
+                                  ...prev,
+                                  [product.id]: String(parsedCustomKg),
+                                }))
+                              }
+                              className="w-24 h-8 px-2 rounded-lg bg-white border border-[#cde4c0] font-mono text-xs font-bold text-[#0b3a15] text-center"
+                            />
+                            <span className="text-xs font-bold text-[#35573c]">kg</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   )}
 
                   {/* Compact Nutrition Summary Strip */}

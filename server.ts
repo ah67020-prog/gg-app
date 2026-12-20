@@ -7,6 +7,7 @@ import { createServer as createViteServer } from 'vite';
 import nutritionHandler from './api/nutrition.ts';
 import adminAuthHandler from './api/admin/auth.ts';
 import adminDataHandler from './api/admin/data.ts';
+import orderNotifyHandler from './api/order-notify.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,6 +39,10 @@ async function startServer() {
 
   app.all('/api/admin/data', (req, res) => {
     void adminDataHandler(req, res);
+  });
+
+  app.all('/api/order-notify', (req, res) => {
+    void orderNotifyHandler(req, res);
   });
 
   if (!isProd) {
