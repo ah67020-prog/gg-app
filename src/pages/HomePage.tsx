@@ -7,28 +7,37 @@ import {
   ArrowRight,
   ArrowLeft,
   Info,
+  TrendingUp,
+  TrendingDown,
+  ShoppingCart,
 } from 'lucide-react';
 import {
   ASSET_PATHS,
   BRANCHES,
   KEY_BENEFITS,
   buildWhatsAppUrl,
+  formatPkr,
   type Lang,
+  type MandiRateItem,
   type PageId,
   type ProductCategory,
 } from '../data/catalog.ts';
 import { COPY } from '../data/translations.ts';
 import { Grass3DBackdrop } from '../components/Grass3DBackdrop.tsx';
+import { InteractiveMilkCan } from '../components/InteractiveMilkCan.tsx';
 import { SafeImage } from '../components/SafeImage.tsx';
 
 interface HomePageProps {
   lang: Lang;
+  mandiRates: MandiRateItem[];
   onNavigate: (page: PageId, category?: ProductCategory) => void;
 }
 
-export function HomePage({ lang, onNavigate }: HomePageProps) {
+export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
   const isUr = lang === 'ur';
   const ArrowIcon = isUr ? ArrowLeft : ArrowRight;
+  const featuredMandi = mandiRates.find((r) => r.isFeatured) || mandiRates[0];
+  const mandiDiff = featuredMandi ? featuredMandi.ratePkr - featuredMandi.previousRatePkr : 0;
 
   const flagship = [
     {
@@ -61,7 +70,7 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
   ];
 
   return (
-    <div className="space-y-14 sm:space-y-20">
+    <div className="space-y-12 sm:space-y-18">
       {/* Lush 3D Pasture Hero */}
       <section className="relative overflow-hidden bg-[#0a3613] text-white min-h-[520px] sm:min-h-[590px] flex items-center">
         <SafeImage
@@ -71,7 +80,6 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
           fallbackLabel={COPY.brandName[lang]}
           className="pasture-breeze absolute inset-0 w-full h-full object-cover object-center sm:object-[70%_center]"
         />
-        {/* Measured scrim for crisp daylight contrast */}
         <div
           className={`absolute inset-0 ${
             isUr
@@ -95,8 +103,17 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
-                onClick={() => onNavigate('bill')}
+                onClick={() => onNavigate('order')}
                 className="btn-3d-gold min-h-[48px] px-6 py-3 rounded-xl font-bold text-sm sm:text-base inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              >
+                <ShoppingCart className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{COPY.ctaOrder[lang]}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('bill')}
+                className="btn-3d-green min-h-[48px] px-5 py-3 rounded-xl font-bold text-sm sm:text-base text-white inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{COPY.ctaBill[lang]}</span>
@@ -105,27 +122,74 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('whatsapp')}
-                className="btn-3d-green min-h-[48px] px-6 py-3 rounded-xl font-bold text-sm sm:text-base text-white inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                className="min-h-[48px] px-5 py-3 rounded-xl bg-white/14 hover:bg-white/24 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{COPY.ctaWhatsApp[lang]}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onNavigate('products')}
-                className="min-h-[48px] px-5 py-3 rounded-xl bg-white/14 hover:bg-white/24 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
-              >
-                <span>{COPY.ctaExploreProducts[lang]}</span>
-                <ArrowIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Layered swaying 3D green grass depth horizon */}
         <Grass3DBackdrop />
       </section>
+
+      {/* Prominent Daily Green Grass Mandi Rate Board */}
+      {featuredMandi && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 relative z-30">
+          <div className="forest-arch-3d rounded-3xl p-5 sm:p-7 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold text-[#ffe05a]">
+                {isUr ? featuredMandi.marketLocationUr : featuredMandi.marketLocationEn} ·{' '}
+                {featuredMandi.effectiveDate}
+              </p>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 className="text-lg sm:text-2xl font-bold text-white">
+                  {isUr ? 'آج کا نیپیئر گھاس منڈی ریٹ =' : 'Mandi Rate Napier / Corn Grass ='}
+                </h2>
+                <span className="text-3xl sm:text-4xl font-extrabold font-mono tabular-nums text-[#ffe05a]">
+                  {formatPkr(featuredMandi.ratePkr)}
+                </span>
+              </div>
+              <p className="text-xs text-white/80 inline-flex items-center gap-2">
+                <span>{isUr ? featuredMandi.unitUr : featuredMandi.unitEn}</span>
+                <span aria-hidden="true">·</span>
+                {mandiDiff > 0 ? (
+                  <span className="inline-flex items-center gap-1 text-[#b7ff7f] font-semibold">
+                    <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
+                    +{mandiDiff.toLocaleString('en-PK')} {COPY.mandiTrendUp[lang]}
+                  </span>
+                ) : mandiDiff < 0 ? (
+                  <span className="inline-flex items-center gap-1 text-[#ffd0c2] font-semibold">
+                    <TrendingDown className="w-3.5 h-3.5" aria-hidden="true" />
+                    {mandiDiff.toLocaleString('en-PK')} {COPY.mandiTrendDown[lang]}
+                  </span>
+                ) : (
+                  <span>{COPY.mandiTrendSteady[lang]}</span>
+                )}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => onNavigate('mandi')}
+                className="btn-3d-gold min-h-[44px] px-5 rounded-xl font-bold text-sm inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              >
+                <span>{COPY.mandiViewAll[lang]}</span>
+                <ArrowIcon className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('order')}
+                className="min-h-[44px] px-4 rounded-xl bg-white/14 hover:bg-white/24 border border-white/25 text-white text-sm font-semibold whitespace-nowrap cursor-pointer"
+              >
+                {COPY.ctaOrder[lang]}
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Core 3D Product Showcase (Road Grass, Silage, Green Grass) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -180,16 +244,11 @@ export function HomePage({ lang, onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Key Benefits + Fresh Milk Splash 3D Visual */}
+      {/* Key Benefits + Interactive 3D Milk Splash */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="card-3d rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-5 relative bg-gradient-to-br from-[#0e521b] via-[#1c852c] to-[#46b52e] min-h-[300px] lg:min-h-full">
-            <SafeImage
-              src={ASSET_PATHS.milkCan}
-              alt="Stainless steel milk can surrounded by fresh white milk splash on green grass"
-              fallbackLabel={COPY.benefitsHeading[lang]}
-              className="w-full h-full object-cover"
-            />
+          <div className="lg:col-span-5 relative bg-gradient-to-br from-[#0e521b] via-[#1c852c] to-[#46b52e] min-h-[340px] lg:min-h-full">
+            <InteractiveMilkCan lang={lang} />
           </div>
 
           <div className="lg:col-span-7 p-6 sm:p-9 lg:p-11 flex flex-col justify-center gap-6">

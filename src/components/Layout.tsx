@@ -1,17 +1,20 @@
 import type { ReactNode } from 'react';
 import {
   Home,
+  TrendingUp,
   ShoppingBag,
+  ShoppingCart,
   FileText,
   MessageCircle,
-  Calculator,
   Phone,
   MapPin,
   Globe,
+  Shield,
 } from 'lucide-react';
 import { BRANCHES, buildWhatsAppUrl, type Lang, type PageId } from '../data/catalog.ts';
 import { COPY, NAV_LABELS } from '../data/translations.ts';
 import { BrandMark } from './BrandMark.tsx';
+import { PWAInstallButton } from './PWAInstallButton.tsx';
 
 interface LayoutProps {
   lang: Lang;
@@ -19,17 +22,20 @@ interface LayoutProps {
   page: PageId;
   onNavigate: (page: PageId) => void;
   billItemCount: number;
+  orderItemCount: number;
   children: ReactNode;
 }
 
-const DESKTOP_NAV: PageId[] = ['home', 'products', 'bill', 'whatsapp', 'tools', 'about'];
+const DESKTOP_NAV: PageId[] = ['home', 'mandi', 'products', 'order', 'bill', 'whatsapp', 'tools'];
+
+const FOOTER_LINKS: PageId[] = ['home', 'mandi', 'products', 'order', 'bill', 'whatsapp', 'tools', 'about', 'admin'];
 
 const MOBILE_TABS: Array<{ id: PageId; icon: typeof Home; shortEn: string; shortUr: string }> = [
   { id: 'home', icon: Home, shortEn: 'Home', shortUr: 'ہوم' },
+  { id: 'mandi', icon: TrendingUp, shortEn: 'Mandi', shortUr: 'منڈی' },
   { id: 'products', icon: ShoppingBag, shortEn: 'Products', shortUr: 'پروڈکٹس' },
+  { id: 'order', icon: ShoppingCart, shortEn: 'Order', shortUr: 'آرڈر' },
   { id: 'bill', icon: FileText, shortEn: 'Bill', shortUr: 'بل' },
-  { id: 'whatsapp', icon: MessageCircle, shortEn: 'WhatsApp', shortUr: 'واٹس ایپ' },
-  { id: 'tools', icon: Calculator, shortEn: 'Tools', shortUr: 'ٹولز' },
 ];
 
 export function Layout({
@@ -38,6 +44,7 @@ export function Layout({
   page,
   onNavigate,
   billItemCount,
+  orderItemCount,
   children,
 }: LayoutProps) {
   const isUr = lang === 'ur';
@@ -45,8 +52,8 @@ export function Layout({
   return (
     <div className="min-h-screen flex flex-col meadow-canvas-bg">
       {/* Top navigation bar — strict 3-zone single row, compact on mobile (52px) */}
-      <header className="no-print sticky top-0 z-40 h-[52px] lg:h-16 bg-white/92 backdrop-blur-md border-b border-[#d5ecc9]">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
+      <header className="no-print sticky top-0 z-40 h-[52px] lg:h-16 bg-white/94 backdrop-blur-md border-b border-[#d5ecc9]">
+        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-6">
           {/* Zone 1: Single wordmark */}
           <button
             type="button"
@@ -60,9 +67,11 @@ export function Layout({
           </button>
 
           {/* Zone 2: Clean single-line text nav on desktop */}
-          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-5" aria-label="Main navigation">
             {DESKTOP_NAV.map((item) => {
               const active = page === item;
+              const badgeCount =
+                item === 'bill' ? billItemCount : item === 'order' ? orderItemCount : 0;
               return (
                 <button
                   key={item}
@@ -75,9 +84,9 @@ export function Layout({
                   }`}
                 >
                   {NAV_LABELS[item][lang]}
-                  {item === 'bill' && billItemCount > 0 && (
-                    <span className="ms-1.5 text-xs font-mono tabular-nums text-[#0e521b]">
-                      ({billItemCount})
+                  {badgeCount > 0 && (
+                    <span className="ms-1 text-xs font-mono tabular-nums text-[#0e521b]">
+                      ({badgeCount})
                     </span>
                   )}
                   {active && (
@@ -88,16 +97,19 @@ export function Layout({
             })}
           </nav>
 
-          {/* Zone 3: Language toggle */}
-          <button
-            type="button"
-            onClick={onToggleLang}
-            aria-label={isUr ? 'Switch language to English' : 'زبان اردو میں تبدیل کریں'}
-            className="flex items-center gap-1.5 h-9 px-3 rounded-xl bg-[#ebf7e4] hover:bg-[#daf0cf] border border-[#c5e3b6] text-[#0b3a15] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425]"
-          >
-            <Globe className="w-3.5 h-3.5 text-[#147425] shrink-0" aria-hidden="true" />
-            <span>{isUr ? 'English' : 'اردو'}</span>
-          </button>
+          {/* Zone 3: Install App (PWA) + Language toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton lang={lang} />
+            <button
+              type="button"
+              onClick={onToggleLang}
+              aria-label={isUr ? 'Switch language to English' : 'زبان اردو میں تبدیل کریں'}
+              className="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-[#ebf7e4] hover:bg-[#daf0cf] border border-[#c5e3b6] text-[#0b3a15] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425]"
+            >
+              <Globe className="w-3.5 h-3.5 text-[#147425] shrink-0" aria-hidden="true" />
+              <span>{isUr ? 'English' : 'اردو'}</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -120,14 +132,15 @@ export function Layout({
                 {COPY.slogan[lang]}
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/85">
-                {DESKTOP_NAV.map((item) => (
+                {FOOTER_LINKS.map((item) => (
                   <button
                     key={item}
                     type="button"
                     onClick={() => onNavigate(item)}
-                    className="hover:text-[#ffe05a] transition-colors cursor-pointer whitespace-nowrap"
+                    className="hover:text-[#ffe05a] transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1"
                   >
-                    {NAV_LABELS[item][lang]}
+                    {item === 'admin' && <Shield className="w-3.5 h-3.5 text-[#ffe05a]" aria-hidden="true" />}
+                    <span>{NAV_LABELS[item][lang]}</span>
                   </button>
                 ))}
               </div>
@@ -179,7 +192,7 @@ export function Layout({
         </div>
       </footer>
 
-      {/* Mobile thumb-zone bottom navigation bar (60px height — aggregate sticky well under 15%) */}
+      {/* Mobile thumb-zone bottom navigation bar (60px height) */}
       <nav
         aria-label="Mobile navigation"
         className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 h-[60px] pb-safe bg-white/95 backdrop-blur-md border-t border-[#d5ecc9]"
@@ -187,6 +200,8 @@ export function Layout({
         <div className="grid grid-cols-5 h-full max-w-lg mx-auto">
           {MOBILE_TABS.map(({ id, icon: Icon, shortEn, shortUr }) => {
             const active = page === id;
+            const badgeCount =
+              id === 'bill' ? billItemCount : id === 'order' ? orderItemCount : 0;
             return (
               <button
                 key={id}
@@ -198,13 +213,17 @@ export function Layout({
               >
                 <span className="relative">
                   <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.9} aria-hidden="true" />
-                  {id === 'bill' && billItemCount > 0 && (
+                  {badgeCount > 0 && (
                     <span className="absolute -top-1.5 -end-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#147425] text-white text-[10px] font-mono tabular-nums flex items-center justify-center">
-                      {billItemCount}
+                      {badgeCount}
                     </span>
                   )}
                 </span>
-                <span className={`text-[10px] leading-tight whitespace-nowrap ${active ? 'font-bold' : 'font-medium'}`}>
+                <span
+                  className={`text-[10px] leading-tight whitespace-nowrap ${
+                    active ? 'font-bold' : 'font-medium'
+                  }`}
+                >
                   {isUr ? shortUr : shortEn}
                 </span>
                 {active && (

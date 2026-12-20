@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Calculator, Scale, TrendingUp, Warehouse, FileText } from 'lucide-react';
+import { Calculator, Scale, TrendingUp, Warehouse, FileText, Sparkles } from 'lucide-react';
 import { formatPkr, type Lang, type ProductItem } from '../data/catalog.ts';
 import { COPY } from '../data/translations.ts';
 import type { BillLineItem } from '../lib/storage.ts';
+import { AiNutritionPanel } from '../components/AiNutritionPanel.tsx';
 
 interface ToolsPageProps {
   lang: Lang;
@@ -10,7 +11,7 @@ interface ToolsPageProps {
   onSendRationToBill: (items: BillLineItem[]) => void;
 }
 
-type ToolTab = 'ration' | 'converter' | 'profit' | 'storage';
+type ToolTab = 'ration' | 'nutrition' | 'converter' | 'profit' | 'storage';
 
 export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps) {
   const isUr = lang === 'ur';
@@ -49,12 +50,12 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
   const totalRoadKg = herdSize * roadPerHead * days;
 
   const silageUnits = Math.ceil(totalSilageKg / (silageProduct?.weightKg || 50));
-  const greenUnits = Math.ceil(totalGreenKg / (greenProduct?.weightKg || 40));
+  const greenUnits = Math.ceil(totalGreenKg / (greenProduct?.weightKg || 36));
   const roadUnits = Math.ceil(totalRoadKg / (roadProduct?.weightKg || 40));
   const estRationCost =
-    silageUnits * (silageProduct?.pricePkr || 1450) +
+    silageUnits * (silageProduct?.pricePkr || 1200) +
     greenUnits * (greenProduct?.pricePkr || 720) +
-    roadUnits * (roadProduct?.pricePkr || 880);
+    roadUnits * (roadProduct?.pricePkr || 720);
 
   const handleSendRation = () => {
     const draft: BillLineItem[] = [];
@@ -106,6 +107,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
 
   const tabs: Array<{ id: ToolTab; icon: typeof Calculator; en: string; ur: string }> = [
     { id: 'ration', icon: Calculator, en: 'Ration Planner', ur: 'راشن کیلکولیٹر' },
+    { id: 'nutrition', icon: Sparkles, en: 'AI Nutrition', ur: 'AI غذائیت' },
     { id: 'converter', icon: Scale, en: 'Weight Converter', ur: 'وزن کنورٹر' },
     { id: 'profit', icon: TrendingUp, en: 'Milk Profit', ur: 'منافع اندازہ' },
     { id: 'storage', icon: Warehouse, en: 'Silage Storage', ur: 'سائیلیج اسٹوریج' },
@@ -190,7 +192,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
               </label>
               <label className="space-y-1">
                 <span className="text-xs font-semibold text-[#35573c]">
-                  {isUr ? 'ہری گھاس فی جانور (کلو/دن)' : 'Green Grass / Animal (kg/day)'}
+                  {isUr ? 'نیپیئر گھاس فی جانور (کلو/دن)' : 'Napier / Corn Grass / Animal (kg/day)'}
                 </span>
                 <input
                   type="number"
@@ -240,7 +242,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#f4faf1] border border-[#d8eccf]">
-                  <p className="text-xs text-[#4b6a51]">{isUr ? 'ہری گھاس' : 'Green Grass'}</p>
+                  <p className="text-xs text-[#4b6a51]">{isUr ? 'نیپیئر گھاس' : 'Napier / Corn Grass'}</p>
                   <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0b3a15] mt-1">
                     {greenUnits}
                   </p>
@@ -270,63 +272,69 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
         </div>
       )}
 
+      {/* 1.5. AI Nutrition Calculator */}
+      {tab === 'nutrition' && (
+        <AiNutritionPanel lang={lang} products={products} />
+      )}
+
       {/* 2. Weight & Bale Converter */}
       {tab === 'converter' && (
         <div className="card-3d rounded-3xl p-6 sm:p-8 space-y-6 max-w-3xl">
-          <h2 className="text-xl font-bold text-[#0b3a15]">
-            {isUr ? 'وزن اور بیل کنورٹر' : 'Kg / Maund (40kg) / Ton / Bale Converter'}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label className="space-y-1">
-              <span className="text-xs font-semibold text-[#35573c]">
-                {isUr ? 'وزن (کلو گرام)' : 'Weight (Kilograms)'}
-              </span>
-              <input
-                type="number"
-                min={0}
-                value={kgInput}
-                onChange={(e) => setKgInput(Math.max(0, Number(e.target.value) || 0))}
-                className="w-full h-12 px-4 rounded-xl bg-white border border-[#cde4c0] font-mono tabular-nums text-base"
-              />
-            </label>
-            <label className="space-y-1">
-              <span className="text-xs font-semibold text-[#35573c]">
-                {isUr ? 'ایک بیل کا وزن (کلو)' : 'Standard Bale Weight (kg)'}
-              </span>
-              <select
-                value={baleWeight}
-                onChange={(e) => setBaleWeight(Number(e.target.value))}
-                className="w-full h-12 px-4 rounded-xl bg-white border border-[#cde4c0] font-mono tabular-nums text-base"
-              >
-                <option value={40}>40 kg</option>
-                <option value={45}>45 kg</option>
-                <option value={50}>50 kg</option>
-                <option value={60}>60 kg</option>
-                <option value={100}>100 kg</option>
-              </select>
-            </label>
-          </div>
+            <h2 className="text-xl font-bold text-[#0b3a15]">
+              {isUr ? 'وزن اور من / بیل کنورٹر' : 'Kg / Mun (36kg) / Ton / Bale Converter'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label className="space-y-1">
+                <span className="text-xs font-semibold text-[#35573c]">
+                  {isUr ? 'وزن (کلو گرام)' : 'Weight (Kilograms)'}
+                </span>
+                <input
+                  type="number"
+                  min={0}
+                  value={kgInput}
+                  onChange={(e) => setKgInput(Math.max(0, Number(e.target.value) || 0))}
+                  className="w-full h-12 px-4 rounded-xl bg-white border border-[#cde4c0] font-mono tabular-nums text-base"
+                />
+              </label>
+              <label className="space-y-1">
+                <span className="text-xs font-semibold text-[#35573c]">
+                  {isUr ? 'ایک بیل / من کا وزن (کلو)' : 'Standard Unit / Bale Weight (kg)'}
+                </span>
+                <select
+                  value={baleWeight}
+                  onChange={(e) => setBaleWeight(Number(e.target.value))}
+                  className="w-full h-12 px-4 rounded-xl bg-white border border-[#cde4c0] font-mono tabular-nums text-base"
+                >
+                  <option value={36}>36 kg (Corn / Mix Grass Mun)</option>
+                  <option value={40}>40 kg</option>
+                  <option value={45}>45 kg</option>
+                  <option value={50}>50 kg (Silage Bale)</option>
+                  <option value={60}>60 kg</option>
+                  <option value={100}>100 kg</option>
+                </select>
+              </label>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-5 rounded-2xl bg-[#f4faf1] border border-[#d8eccf]">
-              <p className="text-xs text-[#4b6a51]">{isUr ? 'من (40 کلو)' : 'Maunds (40 kg)'}</p>
-              <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0b3a15] mt-1">
-                {(kgInput / 40).toFixed(2)}
-              </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-5 rounded-2xl bg-[#f4faf1] border border-[#d8eccf]">
+                <p className="text-xs text-[#4b6a51]">{isUr ? 'من (36 کلو)' : 'Mun (36 kg)'}</p>
+                <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0b3a15] mt-1">
+                  {(kgInput / 36).toFixed(2)}
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-[#f4faf1] border border-[#d8eccf]">
+                <p className="text-xs text-[#4b6a51]">{isUr ? 'میٹرک ٹن' : 'Metric Tons'}</p>
+                <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0b3a15] mt-1">
+                  {(kgInput / 1000).toFixed(3)}
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-[#ebf7e4] border border-[#cde4c0]">
+                <p className="text-xs text-[#4b6a51]">{isUr ? `بیل (${baleWeight} کلو)` : `Units (${baleWeight} kg)`}</p>
+                <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0e521b] mt-1">
+                  {(kgInput / baleWeight).toFixed(1)}
+                </p>
+              </div>
             </div>
-            <div className="p-5 rounded-2xl bg-[#f4faf1] border border-[#d8eccf]">
-              <p className="text-xs text-[#4b6a51]">{isUr ? 'میٹرک ٹن' : 'Metric Tons'}</p>
-              <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0b3a15] mt-1">
-                {(kgInput / 1000).toFixed(3)}
-              </p>
-            </div>
-            <div className="p-5 rounded-2xl bg-[#ebf7e4] border border-[#cde4c0]">
-              <p className="text-xs text-[#4b6a51]">{isUr ? `بیل (${baleWeight} کلو)` : `Bales (${baleWeight} kg)`}</p>
-              <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0e521b] mt-1">
-                {(kgInput / baleWeight).toFixed(1)}
-              </p>
-            </div>
-          </div>
         </div>
       )}
 

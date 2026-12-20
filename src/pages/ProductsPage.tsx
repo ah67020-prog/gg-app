@@ -2,9 +2,12 @@ import { useMemo, useState } from 'react';
 import {
   Search,
   Plus,
+  ShoppingCart,
   MessageCircle,
-  PencilLine,
-  Check,
+  Shield,
+  ChevronDown,
+  ChevronUp,
+  Sparkles,
 } from 'lucide-react';
 import {
   BRANCHES,
@@ -12,18 +15,21 @@ import {
   buildWhatsAppUrl,
   formatPkr,
   type Lang,
+  type PageId,
   type ProductCategory,
   type ProductItem,
 } from '../data/catalog.ts';
 import { CATEGORY_LABELS, COPY } from '../data/translations.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
+import { AiNutritionPanel } from '../components/AiNutritionPanel.tsx';
 
 interface ProductsPageProps {
   lang: Lang;
   products: ProductItem[];
   initialCategory: ProductCategory;
-  onUpdateProducts: (next: ProductItem[]) => void;
+  onAddToOrder: (product: ProductItem) => void;
   onAddToBill: (product: ProductItem) => void;
+  onNavigate: (page: PageId) => void;
 }
 
 const CATEGORIES: ProductCategory[] = ['all', 'silage', 'road_grass', 'green_grass', 'dry_fodder'];
@@ -32,13 +38,15 @@ export function ProductsPage({
   lang,
   products,
   initialCategory,
-  onUpdateProducts,
+  onAddToOrder,
   onAddToBill,
+  onNavigate,
 }: ProductsPageProps) {
   const isUr = lang === 'ur';
   const [category, setCategory] = useState<ProductCategory>(initialCategory);
   const [search, setSearch] = useState('');
-  const [editingRates, setEditingRates] = useState(false);
+  const [expandedNutritionId, setExpandedNutritionId] = useState<string | null>(null);
+  const [aiSelectedId, setAiSelectedId] = useState<string | undefined>(undefined);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -54,21 +62,16 @@ export function ProductsPage({
     });
   }, [products, category, search]);
 
-  const handlePriceChange = (id: string, value: string) => {
-    const num = Math.max(0, Number(value) || 0);
-    onUpdateProducts(
-      products.map((p) => (p.id === id ? { ...p, pricePkr: num } : p))
-    );
-  };
-
-  const handleStockToggle = (id: string) => {
-    onUpdateProducts(
-      products.map((p) => (p.id === id ? { ...p, inStock: !p.inStock } : p))
-    );
+  const jumpToAiCalculator = (productId: string) => {
+    setAiSelectedId(productId);
+    const target = document.getElementById('ai-nutrition-calculator');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1.5">
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0b3a15]">
@@ -79,27 +82,24 @@ export function ProductsPage({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setEditingRates((prev) => !prev)}
-          className={`min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 self-start md:self-auto whitespace-nowrap cursor-pointer transition-colors ${
-            editingRates
-              ? 'btn-3d-green text-white'
-              : 'bg-white border border-[#cde4c0] text-[#0b3a15] hover:bg-[#ebf7e4]'
-          }`}
-        >
-          {editingRates ? (
-            <>
-              <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{COPY.doneEditing[lang]}</span>
-            </>
-          ) : (
-            <>
-              <PencilLine className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{COPY.editRates[lang]}</span>
-            </>
-          )}
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <button
+            type="button"
+            onClick={() => jumpToAiCalculator(filtered[0]?.id || products[0]?.id || '')}
+            className="btn-3d-gold min-h-[42px] px-4 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{isUr ? 'AI غذائیت کیلکولیٹر' : 'AI Nutrition Calculator'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('admin')}
+            className="min-h-[42px] px-4 rounded-xl bg-white border border-[#cde4c0] hover:bg-[#ebf7e4] text-[#0b3a15] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          >
+            <Shield className="w-3.5 h-3.5 text-[#147425]" aria-hidden="true" />
+            <span>{isUr ? 'ایڈمن سے ریٹ بدلیں' : 'Owner: Update Rates'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Category tabs + search */}
@@ -150,6 +150,8 @@ export function ProductsPage({
             const name = isUr ? product.nameUr : product.nameEn;
             const summary = isUr ? product.summaryUr : product.summaryEn;
             const unit = isUr ? product.unitUr : product.unitEn;
+            const nutrition = product.nutrition;
+            const isExpanded = expandedNutritionId === product.id;
             const waText = isUr
               ? `السلام علیکم، مجھے "${product.nameUr}" (${formatPkr(product.pricePkr)} ${product.unitUr}) آرڈر کرنا ہے۔`
               : `Assalam-o-Alaikum, I would like to order "${product.nameEn}" (${formatPkr(product.pricePkr)} ${product.unitEn}).`;
@@ -177,60 +179,140 @@ export function ProductsPage({
                     <p className="text-xs text-[#4b6a51] leading-relaxed">{summary}</p>
                   </div>
 
-                  <div className="pt-2 mt-auto border-t border-[#e1f0d9] space-y-3">
-                    {editingRates ? (
-                      <div className="flex items-center justify-between gap-3">
-                        <label className="flex-1 flex items-center gap-2 text-xs font-medium text-[#35573c]">
-                          <span>Rs.</span>
-                          <input
-                            type="number"
-                            min={0}
-                            value={product.pricePkr}
-                            onChange={(e) => handlePriceChange(product.id, e.target.value)}
-                            className="w-24 h-10 px-2.5 rounded-lg border border-[#bdd9ad] bg-white font-mono tabular-nums text-sm text-[#0b3a15] focus:outline-none focus:ring-2 focus:ring-[#26942a]"
-                          />
-                        </label>
+                  {/* Compact Nutrition Summary Strip */}
+                  {nutrition && (
+                    <div className="rounded-2xl bg-[#f4faf1] border border-[#e0f0d8] p-3 space-y-2.5">
+                      <div className="grid grid-cols-4 gap-1.5 text-center">
+                        <div>
+                          <p className="text-[10px] text-[#55745b]">DM</p>
+                          <p className="text-xs font-extrabold font-mono tabular-nums text-[#0b3a15]">
+                            {nutrition.dryMatterPct}%
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] text-[#55745b]">{isUr ? 'پروٹین' : 'CP'}</p>
+                          <p className="text-xs font-extrabold font-mono tabular-nums text-[#0b3a15]">
+                            {nutrition.crudeProteinPct}%
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] text-[#55745b]">TDN</p>
+                          <p className="text-xs font-extrabold font-mono tabular-nums text-[#0e521b]">
+                            {nutrition.tdnPct}%
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] text-[#55745b]">{isUr ? 'نمی' : 'Moist'}</p>
+                          <p className="text-xs font-extrabold font-mono tabular-nums text-[#0b3a15]">
+                            {nutrition.moisturePct}%
+                          </p>
+                        </div>
+                      </div>
+
+                      {isExpanded && (
+                        <div className="pt-2 border-t border-[#d8eccf] space-y-2 text-[11px] text-[#35573c]">
+                          <div className="grid grid-cols-2 gap-x-3 gap-y-1 font-mono tabular-nums">
+                            <div className="flex justify-between">
+                              <span className="font-sans text-[#55745b]">NDF Fiber</span>
+                              <span className="font-semibold text-[#0b3a15]">{nutrition.ndfFiberPct}%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="font-sans text-[#55745b]">ME Energy</span>
+                              <span className="font-semibold text-[#0b3a15]">{nutrition.meMjPerKgDm} MJ</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="font-sans text-[#55745b]">Calcium</span>
+                              <span className="font-semibold text-[#0b3a15]">{nutrition.calciumPct}%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="font-sans text-[#55745b]">Phosphorus</span>
+                              <span className="font-semibold text-[#0b3a15]">{nutrition.phosphorusPct}%</span>
+                            </div>
+                          </div>
+                          <p>
+                            <strong className="text-[#0b3a15]">{isUr ? 'روزانہ خوراک:' : 'Daily Intake:'}</strong>{' '}
+                            {isUr ? nutrition.dailyIntakeUr : nutrition.dailyIntakeEn}
+                          </p>
+                          <p>
+                            <strong className="text-[#0b3a15]">{isUr ? 'بہترین برائے:' : 'Best For:'}</strong>{' '}
+                            {isUr ? nutrition.bestForUr : nutrition.bestForEn}
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="flex items-center justify-between gap-2 pt-0.5">
                         <button
                           type="button"
-                          onClick={() => handleStockToggle(product.id)}
-                          className={`min-h-[40px] px-3 rounded-lg text-xs font-semibold cursor-pointer ${
-                            product.inStock
-                              ? 'bg-[#ebf7e4] text-[#0e521b]'
-                              : 'bg-neutral-100 text-neutral-700'
-                          }`}
+                          onClick={() =>
+                            setExpandedNutritionId(isExpanded ? null : product.id)
+                          }
+                          className="text-[11px] font-semibold text-[#0e521b] hover:underline inline-flex items-center gap-1 cursor-pointer"
                         >
-                          {product.inStock ? (isUr ? 'دستیاب' : 'In Stock') : (isUr ? 'ختم' : 'Paused')}
+                          {isExpanded ? (
+                            <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                          ) : (
+                            <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                          )}
+                          <span>
+                            {isExpanded
+                              ? isUr
+                                ? 'مختصر کریں'
+                                : 'Hide Details'
+                              : isUr
+                                ? 'مکمل غذائیت'
+                                : 'Nutrition Details'}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => jumpToAiCalculator(product.id)}
+                          className="text-[11px] font-semibold text-[#147425] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <Sparkles className="w-3 h-3" aria-hidden="true" />
+                          <span>{isUr ? 'AI حساب' : 'AI Analyze'}</span>
                         </button>
                       </div>
-                    ) : (
-                      <div className="flex items-baseline justify-between gap-2">
-                        <p className="text-xl font-extrabold font-mono tabular-nums text-[#0b3a15]">
-                          {formatPkr(product.pricePkr)}
-                        </p>
-                        <span className="text-xs text-[#4a6e51]">{unit}</span>
-                      </div>
-                    )}
+                    </div>
+                  )}
 
-                    <div className="grid grid-cols-2 gap-2.5">
+                  <div className="pt-2 mt-auto border-t border-[#e1f0d9] space-y-3">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="text-xl font-extrabold font-mono tabular-nums text-[#0b3a15]">
+                        {formatPkr(product.pricePkr)}
+                      </p>
+                      <span className="text-xs text-[#4a6e51]">{unit}</span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onAddToOrder(product)}
+                        className="btn-3d-gold min-h-[42px] px-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      >
+                        <ShoppingCart className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{COPY.addToOrder[lang]}</span>
+                      </button>
+
                       <button
                         type="button"
                         onClick={() => onAddToBill(product)}
-                        className="btn-3d-green min-h-[44px] px-3 rounded-xl text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                        className="btn-3d-green min-h-[42px] px-2.5 rounded-xl text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                       >
-                        <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{COPY.addToBill[lang]}</span>
                       </button>
-
-                      <a
-                        href={buildWhatsAppUrl(BRANCHES[0].whatsappDigits, waText)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="min-h-[44px] px-3 rounded-xl bg-[#ebf7e4] hover:bg-[#d7ecd0] text-[#0b3a15] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
-                      >
-                        <MessageCircle className="w-4 h-4 text-[#147425] shrink-0" aria-hidden="true" />
-                        <span>WhatsApp</span>
-                      </a>
                     </div>
+
+                    <a
+                      href={buildWhatsAppUrl(BRANCHES[0].whatsappDigits, waText)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="min-h-[38px] w-full rounded-xl bg-[#ebf7e4] hover:bg-[#d7ecd0] text-[#0b3a15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 text-[#147425]" aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
                   </div>
                 </div>
               </article>
@@ -238,6 +320,13 @@ export function ProductsPage({
           })}
         </div>
       )}
+
+      {/* AI Fodder Nutrition Calculator */}
+      <AiNutritionPanel
+        lang={lang}
+        products={products}
+        selectedProductId={aiSelectedId}
+      />
     </div>
   );
 }

@@ -3,10 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
+  PAGE_SEO,
+  SEED_MANDI_RATES,
   SEED_PRODUCTS,
   type Lang,
+  type MandiHistoryEntry,
+  type MandiRateItem,
   type PageId,
   type ProductCategory,
   type ProductItem,
@@ -15,25 +19,35 @@ import { COPY } from './data/translations.ts';
 import {
   deleteBill,
   loadBills,
+  loadMandiHistory,
+  loadMandiRates,
   loadProducts,
   saveBill,
-  saveProductRates,
   type BillLineItem,
+  type CustomerOrder,
   type SavedBill,
 } from './lib/storage.ts';
 import { Layout } from './components/Layout.tsx';
 import { HomePage } from './pages/HomePage.tsx';
+import { MandiRatePage } from './pages/MandiRatePage.tsx';
 import { ProductsPage } from './pages/ProductsPage.tsx';
+import { OrderPage } from './pages/OrderPage.tsx';
 import { BillMakerPage } from './pages/BillMakerPage.tsx';
 import { WhatsAppPage } from './pages/WhatsAppPage.tsx';
 import { ToolsPage } from './pages/ToolsPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
-
-const VALID_PAGES: PageId[] = ['home', 'products', 'bill', 'whatsapp', 'tools', 'about'];
+import { AdminPage } from './pages/AdminPage.tsx';
 
 function readPageFromPath(): PageId {
   const clean = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-  if (VALID_PAGES.includes(clean as PageId)) return clean as PageId;
+  if (clean === 'mandi-rate' || clean === 'mandi') return 'mandi';
+  if (clean === 'products') return 'products';
+  if (clean === 'order') return 'order';
+  if (clean === 'bill') return 'bill';
+  if (clean === 'whatsapp') return 'whatsapp';
+  if (clean === 'tools') return 'tools';
+  if (clean === 'about') return 'about';
+  if (clean === 'admin') return 'admin';
   return 'home';
 }
 
@@ -49,10 +63,31 @@ export default function App() {
   const [page, setPage] = useState<PageId>(() => readPageFromPath());
   const [productsCategory, setProductsCategory] = useState<ProductCategory>('all');
   const [products, setProducts] = useState<ProductItem[]>(SEED_PRODUCTS);
+  const [mandiRates, setMandiRates] = useState<MandiRateItem[]>(SEED_MANDI_RATES);
+  const [mandiHistory, setMandiHistory] = useState<MandiHistoryEntry[]>([]);
   const [savedBills, setSavedBills] = useState<SavedBill[]>([]);
   const [billItems, setBillItems] = useState<BillLineItem[]>([]);
+  const [orderCart, setOrderCart] = useState<BillLineItem[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
+  const refreshData = useCallback(async () => {
+    const [p, m, h, b] = await Promise.all([
+      loadProducts(),
+      loadMandiRates(),
+      loadMandiHistory(),
+      loadBills(),
+    ]);
+    setProducts(p);
+    setMandiRates(m);
+    setMandiHistory(h);
+    setSavedBills(b);
+  }, []);
+
+  useEffect(() => {
+    void refreshData();
+  }, [refreshData]);
+
+  // Language + RTL direction persistence
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
@@ -63,65 +98,84 @@ export default function App() {
     }
   }, [lang]);
 
+  // Dynamic per-page SEO title & meta description for Google / social sharing
+  useEffect(() => {
+    const seo = PAGE_SEO[page];
+    document.title = seo.title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', seo.description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', seo.title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', seo.description);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', `https://ahgrassandsilage.com${seo.path}`);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', `https://ahgrassandsilage.com${seo.path}`);
+  }, [page]);
+
   useEffect(() => {
     const onPop = () => setPage(readPageFromPath());
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  useEffect(() => {
-    void loadProducts().then(setProducts);
-    void loadBills().then(setSavedBills);
-  }, []);
-
   const showToast = (msg: string) => {
     setToast(msg);
     window.setTimeout(() => {
       setToast((current) => (current === msg ? null : current));
-    }, 2400);
+    }, 2600);
   };
 
   const navigate = (nextPage: PageId, category?: ProductCategory) => {
     if (category) setProductsCategory(category);
     else if (nextPage === 'products' && page !== 'products') setProductsCategory('all');
     setPage(nextPage);
-    const nextPath = nextPage === 'home' ? '/' : `/${nextPage}`;
+    const nextPath = PAGE_SEO[nextPage].path;
     if (window.location.pathname !== nextPath) {
       window.history.pushState({}, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleUpdateProducts = (next: ProductItem[]) => {
-    setProducts(next);
-    void saveProductRates(next);
+  const upsertCartItem = (prev: BillLineItem[], product: ProductItem): BillLineItem[] => {
+    const existing = prev.find((row) => row.productId === product.id);
+    if (existing) {
+      return prev.map((row) =>
+        row.productId === product.id ? { ...row, quantity: row.quantity + 1 } : row
+      );
+    }
+    return [
+      ...prev,
+      {
+        id: `item-${product.id}-${Date.now()}`,
+        productId: product.id,
+        name: lang === 'ur' ? product.nameUr : product.nameEn,
+        unit: lang === 'ur' ? product.unitUr : product.unitEn,
+        quantity: 1,
+        rate: product.pricePkr,
+      },
+    ];
   };
 
   const handleAddToBill = (product: ProductItem) => {
-    setBillItems((prev) => {
-      const existing = prev.find((row) => row.productId === product.id);
-      if (existing) {
-        return prev.map((row) =>
-          row.productId === product.id ? { ...row, quantity: row.quantity + 1 } : row
-        );
-      }
-      return [
-        ...prev,
-        {
-          id: `item-${product.id}-${Date.now()}`,
-          productId: product.id,
-          name: lang === 'ur' ? product.nameUr : product.nameEn,
-          unit: lang === 'ur' ? product.unitUr : product.unitEn,
-          quantity: 1,
-          rate: product.pricePkr,
-        },
-      ];
-    });
+    setBillItems((prev) => upsertCartItem(prev, product));
     showToast(COPY.addedToBillToast[lang]);
+  };
+
+  const handleAddToOrder = (product: ProductItem) => {
+    setOrderCart((prev) => upsertCartItem(prev, product));
+    showToast(COPY.addedToOrderToast[lang]);
   };
 
   const handleSendRationToBill = (items: BillLineItem[]) => {
     setBillItems(items);
+    navigate('bill');
+    showToast(COPY.addedToBillToast[lang]);
+  };
+
+  const handleConvertOrderToBill = (order: CustomerOrder) => {
+    setBillItems(order.items);
     navigate('bill');
     showToast(COPY.addedToBillToast[lang]);
   };
@@ -143,15 +197,37 @@ export default function App() {
       page={page}
       onNavigate={(p) => navigate(p)}
       billItemCount={billItems.length}
+      orderItemCount={orderCart.length}
     >
-      {page === 'home' && <HomePage lang={lang} onNavigate={navigate} />}
+      {page === 'home' && (
+        <HomePage lang={lang} mandiRates={mandiRates} onNavigate={navigate} />
+      )}
+      {page === 'mandi' && (
+        <MandiRatePage
+          lang={lang}
+          rates={mandiRates}
+          history={mandiHistory}
+          onNavigate={(p) => navigate(p)}
+          onNotify={showToast}
+        />
+      )}
       {page === 'products' && (
         <ProductsPage
           lang={lang}
           products={products}
           initialCategory={productsCategory}
-          onUpdateProducts={handleUpdateProducts}
+          onAddToOrder={handleAddToOrder}
           onAddToBill={handleAddToBill}
+          onNavigate={(p) => navigate(p)}
+        />
+      )}
+      {page === 'order' && (
+        <OrderPage
+          lang={lang}
+          products={products}
+          cartItems={orderCart}
+          onChangeCart={setOrderCart}
+          onNotify={showToast}
         />
       )}
       {page === 'bill' && (
@@ -177,6 +253,18 @@ export default function App() {
         />
       )}
       {page === 'about' && <AboutPage lang={lang} />}
+      {page === 'admin' && (
+        <AdminPage
+          lang={lang}
+          products={products}
+          mandiRates={mandiRates}
+          savedBills={savedBills}
+          onRefreshData={refreshData}
+          onDeleteBill={handleDeleteBill}
+          onConvertOrderToBill={handleConvertOrderToBill}
+          onNotify={showToast}
+        />
+      )}
 
       {toast && (
         <div

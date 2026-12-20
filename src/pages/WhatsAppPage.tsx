@@ -68,8 +68,8 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
     {
       titleEn: "Ask Today's Rates",
       titleUr: 'آج کے ریٹ پوچھیں',
-      msgEn: 'Assalam-o-Alaikum, please share today’s rates for Road Grass, Corn Silage Bales, and Fresh Green Grass.',
-      msgUr: 'السلام علیکم، براہ کرم آج کے روڈ گراس، مکئی سائیلیج بیلز اور تازہ ہری گھاس کے ریٹس بھیج دیں۔',
+      msgEn: 'Assalam-o-Alaikum, please share today’s rates for Road Grass, Corn Silage Bales, and Napier / Corn Grass.',
+      msgUr: 'السلام علیکم، براہ کرم آج کے روڈ گراس، مکئی سائیلیج بیلز اور نیپیئر گھاس کے ریٹس بھیج دیں۔',
     },
     {
       titleEn: 'Bulk Dairy Farm Supply',

@@ -2,18 +2,21 @@ import type { Lang, PageId, ProductCategory } from './catalog.ts';
 
 export const NAV_LABELS: Record<PageId, Record<Lang, string>> = {
   home: { en: 'Home', ur: 'ہوم' },
+  mandi: { en: 'Mandi Rate', ur: 'منڈی ریٹ' },
   products: { en: 'Products', ur: 'پروڈکٹس' },
+  order: { en: 'Order', ur: 'آرڈر' },
   bill: { en: 'Bill Maker', ur: 'بل میکر' },
   whatsapp: { en: 'WhatsApp', ur: 'واٹس ایپ' },
   tools: { en: 'Tools', ur: 'ٹولز' },
   about: { en: 'About', ur: 'ہمارے بارے میں' },
+  admin: { en: 'Admin', ur: 'ایڈمن' },
 };
 
 export const CATEGORY_LABELS: Record<ProductCategory, Record<Lang, string>> = {
   all: { en: 'All Fodder', ur: 'تمام چارہ' },
   silage: { en: 'Silage', ur: 'سائیلیج' },
   road_grass: { en: 'Road Grass', ur: 'روڈ گراس' },
-  green_grass: { en: 'Green Grass', ur: 'ہری گھاس' },
+  green_grass: { en: 'Napier / Corn Grass', ur: 'نیپیئر گھاس' },
   dry_fodder: { en: 'Dry Fodder', ur: 'خشک چارہ' },
 };
 
@@ -26,18 +29,32 @@ export const COPY = {
     ur: 'بہتر چارہ اور صحتمند جانور، زیادہ پیداوار',
   },
   heroTitle: {
-    en: 'Fresh Green Grass & Premium Silage in Karachi',
-    ur: 'کراچی میں تازہ ہری گھاس اور بہترین سائیلیج',
+    en: 'Fresh Napier Grass, Corn Grass & Silage in Karachi',
+    ur: 'کراچی میں تازہ نیپیئر گھاس اور سائیلیج',
   },
   heroSubtitle: {
-    en: 'Daily harvested road grass, sealed corn silage bales, and nutritious green fodder delivered directly to dairy farms in Cattle Colony and Memon Goth.',
-    ur: 'کیٹل کالونی اور میمن گوٹھ کے ڈیری فارمز کے لیے روزانہ تازہ روڈ گراس، محفوظ مکئی کا سائیلیج اور غذائیت سے بھرپور ہرا چارہ۔',
+    en: 'Daily harvested road grass, sealed corn silage bales, and fresh Napier & corn grass (makai ghass) delivered directly to dairy farms in Cattle Colony and Memon Goth.',
+    ur: 'کیٹل کالونی اور میمن گوٹھ کے ڈیری فارمز کے لیے روزانہ تازہ روڈ گراس، محفوظ مکئی کا سائیلیج اور نیپیئر گھاس۔',
   },
+  ctaOrder: { en: 'Order Online', ur: 'آن لائن آرڈر' },
   ctaBill: { en: 'Create Bill', ur: 'بل بنائیں' },
   ctaWhatsApp: { en: 'Order on WhatsApp', ur: 'واٹس ایپ آرڈر' },
   ctaExploreProducts: { en: 'Browse Products', ur: 'پروڈکٹس دیکھیں' },
   ctaCallNow: { en: 'Call Now', ur: 'کال کریں' },
   ctaDirections: { en: 'Directions', ur: 'لوکیشن' },
+
+  mandiRateHeading: { en: 'Napier & Corn Grass Mandi Rate', ur: 'نیپیئر گھاس منڈی ریٹ' },
+  mandiRateSub: {
+    en: 'Daily Karachi market benchmark rates for Napier grass, corn grass (makai ghass), road grass, and corn silage updated directly by our owners.',
+    ur: 'کراچی کیٹل کالونی اور میمن گوٹھ منڈی کے روزانہ تازہ نیپیئر گھاس، روڈ گراس اور سائیلیج ریٹس۔',
+  },
+  mandiViewAll: { en: 'Full Mandi Board', ur: 'مکمل منڈی ریٹس' },
+  mandiUpdated: { en: 'Effective Date', ur: 'تاریخ' },
+  mandiPrevious: { en: 'Previous', ur: 'سابقہ ریٹ' },
+  mandiTrendUp: { en: 'Up', ur: 'اضافہ' },
+  mandiTrendDown: { en: 'Down', ur: 'کمی' },
+  mandiTrendSteady: { en: 'Steady', ur: 'برقرار' },
+  mandiHistory: { en: 'Recent Rate Updates', ur: 'حالیہ ریٹ تاریخ' },
 
   flagshipHeading: { en: 'Our Core Fodder Range', ur: 'ہماری خاص مصنوعات' },
   flagshipSub: {
@@ -48,8 +65,8 @@ export const COPY = {
   flagshipRoadDesc: { en: 'Best Cut Fodder Available', ur: 'بہترین کتر دستیاب ہے' },
   flagshipSilageTitle: { en: 'Silage', ur: 'سائیلیج' },
   flagshipSilageDesc: { en: 'Best Silage Available', ur: 'بہترین سائیلیج دستیاب ہے' },
-  flagshipGrassTitle: { en: 'Grass', ur: 'گھاس' },
-  flagshipGrassDesc: { en: 'Best Road Grass Available', ur: 'بہترین روڈ گراس دستیاب ہے' },
+  flagshipGrassTitle: { en: 'Napier / Corn Grass', ur: 'نیپیئر گھاس' },
+  flagshipGrassDesc: { en: 'Fresh Napier & Corn Grass (Makai Ghass)', ur: 'تازہ نیپیئر گھاس دستیاب ہے' },
 
   benefitsHeading: { en: 'Key Benefits', ur: 'اہم فوائد' },
   benefitsSub: {
@@ -65,16 +82,25 @@ export const COPY = {
 
   productsHeading: { en: 'Products & Daily Rates', ur: 'پروڈکٹس اور روزانہ ریٹس' },
   productsSub: {
-    en: 'Tap Add to Bill to build an invoice, or adjust rates anytime for your daily sheet.',
-    ur: 'بل میں شامل کریں یا اپنے روزانہ ریٹ کے مطابق قیمتیں تبدیل کریں۔',
+    en: 'Add fodder straight to your online order or Bill Maker invoice.',
+    ur: 'چارہ سیدھا آن لائن آرڈر یا بل میکر میں شامل کریں۔',
   },
-  addToBill: { en: 'Add to Bill', ur: 'بل میں شامل کریں' },
-  editRates: { en: 'Edit Rates', ur: 'ریٹس بدلیں' },
-  doneEditing: { en: 'Save Rates', ur: 'ریٹس محفوظ کریں' },
+  addToOrder: { en: 'Add to Order', ur: 'آرڈر میں شامل' },
+  addToBill: { en: 'Add to Bill', ur: 'بل میں شامل' },
   inStock: { en: 'Available Today', ur: 'آج دستیاب ہے' },
   outOfStock: { en: 'Ask Availability', ur: 'دستیابی پوچھیں' },
   searchProducts: { en: 'Search fodder...', ur: 'چارہ تلاش کریں...' },
   noProducts: { en: 'No products match this filter.', ur: 'کوئی پروڈکٹ نہیں ملا۔' },
+
+  orderHeading: { en: 'Online Order System', ur: 'آن لائن آرڈر سسٹم' },
+  orderSub: {
+    en: 'Order fresh Napier grass, corn grass (makai ghass), road grass, or corn silage bales for delivery or pickup and track your order number.',
+    ur: 'تازہ نیپیئر گھاس، روڈ گراس یا سائیلیج آن لائن آرڈر کریں اور اپنا آرڈر نمبر ٹریک کریں۔',
+  },
+  placeOrder: { en: 'Place Order', ur: 'آرڈر کنفرم کریں' },
+  trackOrder: { en: 'Track Order', ur: 'آرڈر ٹریک کریں' },
+  orderConfirmed: { en: 'Order Received!', ur: 'آرڈر موصول ہو گیا!' },
+  addedToOrderToast: { en: 'Added to Order Cart', ur: 'آرڈر کارٹ میں شامل ہو گیا' },
 
   billHeading: { en: 'Bill Maker', ur: 'بل میکر' },
   billSub: {
@@ -138,13 +164,18 @@ export const COPY = {
     ur: 'کراچی بھر کے ڈیری فارمز کے لیے قابل اعتماد روزانہ چارہ اور سائیلیج سپلائی۔',
   },
   aboutStory1: {
-    en: 'A-H Grass & Silage specializes in clean, nutritious cut road grass, sealed corn silage bales, and fresh morning green grass. Every load is selected for moisture balance, aroma, and easy digestion so dairy animals stay healthy and milk output stays consistent.',
-    ur: 'اے ایچ گھاس اینڈ سائیلیج صاف، غذائیت سے بھرپور کٹے ہوئے روڈ گراس، محفوظ مکئی سائیلیج بیلز اور صبح کی تازہ ہری گھاس کی سپلائی کرتا ہے۔ ہر لوڈ جانوروں کی صحت اور مستقل دودھ کی پیداوار کو مدنظر رکھ کر تیار کیا جاتا ہے۔',
+    en: 'A-H Grass & Silage specializes in clean, nutritious cut road grass, sealed corn silage bales, and fresh morning Napier & corn grass. Every load is selected for moisture balance, aroma, and easy digestion so dairy animals stay healthy and milk output stays consistent.',
+    ur: 'اے ایچ گھاس اینڈ سائیلیج صاف، غذائیت سے بھرپور کٹے ہوئے روڈ گراس، محفوظ مکئی سائیلیج بیلز اور صبح کی تازہ نیپیئر گھاس کی سپلائی کرتا ہے۔ ہر لوڈ جانوروں کی صحت اور مستقل دودھ کی پیداوار کو مدنظر رکھ کر تیار کیا جاتا ہے۔',
   },
   aboutStory2: {
     en: 'Operating from two strategic Karachi branches — Road No. 7 Cattle Colony near Gujar Chowk and Major Fasih on Memon Goth Highway near Sulangi Stop — we support both small cattle sheds and large commercial dairy farms with timely loading and transparent billing.',
     ur: 'کراچی کی دو اہم برانچز — روڈ نمبر 7 کیٹل کالونی نزد گجر چوک اور میجر فصیح میمن گوٹھ ہائی وے نزد سولنگی اسٹاپ — سے ہم چھوٹے اور بڑے تمام ڈیری فارمز کو بروقت سپلائی اور صاف بلنگ فراہم کرتے ہیں۔',
   },
   originalPosterTitle: { en: 'Official Rate & Info Banner', ur: 'آفیشل برانچ اور معلومات بینر' },
+  adminHeading: { en: 'Owner Admin Panel', ur: 'مالک ایڈمن پینل' },
+  adminSub: {
+    en: 'Sign in with your saved Owner ID and password to update daily Napier / Corn Grass Mandi Rates, product prices, and customer orders.',
+    ur: 'منڈی ریٹس، پروڈکٹ قیمتیں اور آن لائن آرڈرز اپ ڈیٹ کرنے کے لیے اپنے ایڈمن آئی ڈی اور پاس ورڈ سے سائن ان کریں۔',
+  },
   footerRights: { en: 'All rights reserved.', ur: 'تمام حقوق محفوظ ہیں۔' },
 } as const;
