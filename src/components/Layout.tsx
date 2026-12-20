@@ -56,18 +56,18 @@ export function Layout({
   const isUr = lang === 'ur';
 
   return (
-    <div className="min-h-screen flex flex-col meadow-canvas-bg">
+    <div className="min-h-screen flex flex-col meadow-canvas-bg overflow-x-clip">
       {/* Top navigation bar — strict 3-zone single row, compact on mobile (52px) */}
       <header className="no-print sticky top-0 z-40 h-[52px] lg:h-16 bg-white/94 backdrop-blur-md border-b border-[#d5ecc9]">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-6">
+        <div className="max-w-7xl mx-auto h-full px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-4 lg:gap-6">
           {/* Zone 1: Single wordmark */}
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425] rounded-lg"
+            className="flex items-center gap-1.5 sm:gap-2.5 text-start min-w-0 flex-1 lg:flex-initial min-h-[40px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425] rounded-lg"
           >
-            <BrandMark size={32} className="shrink-0" />
-            <span className="font-bold text-[15px] sm:text-[17px] tracking-tight text-[#0b3a15] whitespace-nowrap">
+            <BrandMark size={30} className="shrink-0 sm:w-8 sm:h-8" />
+            <span className="font-bold text-[13px] sm:text-[17px] tracking-tight text-[#0b3a15] truncate">
               {COPY.brandName[lang]}
             </span>
           </button>
@@ -104,12 +104,12 @@ export function Layout({
           </nav>
 
           {/* Zone 3: Top-right Export button + Install App (PWA) + Language toggle */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => onNavigate('export')}
               aria-current={page === 'export' ? 'page' : undefined}
-              className={`flex items-center gap-1.5 h-9 px-2.5 sm:px-3.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425] ${
+              className={`flex items-center gap-1 sm:gap-1.5 h-8 sm:h-9 px-2 sm:px-3.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425] ${
                 page === 'export'
                   ? 'bg-[#0e521b] text-[#ffe05a] shadow-sm'
                   : 'bg-[#ffe05a] hover:bg-[#f4c41f] text-[#0b2e10]'
@@ -123,7 +123,7 @@ export function Layout({
               type="button"
               onClick={onToggleLang}
               aria-label={isUr ? 'Switch language to English' : 'زبان اردو میں تبدیل کریں'}
-              className="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-[#ebf7e4] hover:bg-[#daf0cf] border border-[#c5e3b6] text-[#0b3a15] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425]"
+              className="flex items-center gap-1 h-8 sm:h-9 px-2 sm:px-3 rounded-xl bg-[#ebf7e4] hover:bg-[#daf0cf] border border-[#c5e3b6] text-[#0b3a15] text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425]"
             >
               <span>{isUr ? 'English' : 'اردو'}</span>
             </button>

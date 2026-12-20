@@ -66,7 +66,7 @@ export function PWAInstallButton({ lang }: PWAInstallButtonProps) {
         type="button"
         onClick={handleClick}
         aria-label={isUr ? 'ایپ انسٹال کریں' : 'Install A-H Grass & Silage App'}
-        className="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-[#0e521b] hover:bg-[#147425] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425]"
+        className="flex items-center gap-1 sm:gap-1.5 h-8 sm:h-9 px-2 sm:px-3 rounded-xl bg-[#0e521b] hover:bg-[#147425] text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425]"
       >
         <Download className="w-3.5 h-3.5 text-[#ffe05a] shrink-0" aria-hidden="true" />
         <span className="hidden sm:inline">{isUr ? 'ایپ انسٹال' : 'Install App'}</span>

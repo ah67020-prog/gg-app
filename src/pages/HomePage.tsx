@@ -82,22 +82,22 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
           }`}
         />
         <div
-          className={`absolute inset-0 ${
+          className={`absolute inset-0 bg-gradient-to-b from-[#06210c]/80 via-[#072a0f]/58 to-[#06210c]/40 ${
             isUr
-              ? 'bg-gradient-to-l from-[#06210c]/88 via-[#093212]/52 via-42% to-transparent to-72%'
-              : 'bg-gradient-to-r from-[#06210c]/88 via-[#093212]/52 via-42% to-transparent to-72%'
+              ? 'sm:bg-gradient-to-l sm:from-[#06210c]/88 sm:via-[#093212]/58 sm:via-50% sm:to-[#06210c]/20'
+              : 'sm:bg-gradient-to-r sm:from-[#06210c]/88 sm:via-[#093212]/58 sm:via-50% sm:to-[#06210c]/20'
           }`}
         />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 pb-32 sm:pt-16 sm:pb-36 lg:pb-40">
           <div className="max-w-3xl space-y-5">
-            <p className="text-sm font-semibold text-[#ffe05a]">
+            <p className="text-sm font-semibold text-[#ffe05a] drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]">
               {COPY.brandName[lang]} · Karachi · ahgrassandsilage.com
             </p>
-            <h1 className="text-balance text-[clamp(1.85rem,3.8vw,3.15rem)] font-extrabold leading-[1.15] tracking-tight text-white">
+            <h1 className="text-balance text-[clamp(1.85rem,3.8vw,3.15rem)] font-extrabold leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
               {COPY.heroTitle[lang]}
             </h1>
-            <p className="text-[15px] sm:text-lg text-white/90 leading-relaxed max-w-2xl">
+            <p className="text-[15px] sm:text-lg text-white/95 leading-relaxed max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
               {COPY.heroSubtitle[lang]}
             </p>
 
