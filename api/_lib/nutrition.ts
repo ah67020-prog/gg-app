@@ -80,7 +80,7 @@ function clampNum(value: unknown, min: number, max: number, fallback: number): n
 }
 
 export function validateNutritionInput(raw: Record<string, unknown>): NutritionRequestInput {
-  const productName = String(raw.productName || 'Napier Grass / Corn Grass')
+  const productName = String(raw.productName || 'Mix Grass')
     .trim()
     .slice(0, 120);
   const fodderType = String(raw.fodderType || 'green_grass')
@@ -95,7 +95,7 @@ export function validateNutritionInput(raw: Record<string, unknown>): NutritionR
   const lang: 'en' | 'ur' = raw.lang === 'ur' ? 'ur' : 'en';
 
   return {
-    productName: productName || 'Napier Grass / Corn Grass',
+    productName: productName || 'Mix Grass',
     fodderType,
     weightKg: clampNum(raw.weightKg, 1, 50000, 40),
     animalType,
@@ -125,8 +125,8 @@ export async function calculateAiNutrition(
 
   const languageRule =
     input.lang === 'ur'
-      ? 'Write summary, bestFor, and feedingTips strictly in natural Pakistani Urdu. Always write Napier grass as نیپیئر گھاس (never write ہری گھاس).'
-      : 'Write summary, bestFor, and feedingTips in clear, practical English for Karachi dairy farm owners. Refer to Napier fodder as Napier / Corn Grass.';
+      ? 'Write summary, bestFor, and feedingTips strictly in natural Pakistani Urdu. Always use کتر instead of گھاس for chopped fodder (e.g., مکس کتر, مکئی کتر; describe Mix Grass as نیپیئر اور مکئی کتر کا مکس; never write گھاس).'
+      : 'Write summary, bestFor, and feedingTips in clear, practical English for Karachi dairy farm owners. Refer to the mixed fodder as Mix Grass (mix of Napier and Maize grass).';
 
   const prompt = [
     `Calculate realistic dairy cattle nutrition values for this fodder lot from Karachi, Pakistan:`,

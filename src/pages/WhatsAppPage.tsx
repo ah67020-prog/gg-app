@@ -81,8 +81,8 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
     {
       titleEn: "Ask Today's Rates",
       titleUr: 'آج کے ریٹ پوچھیں',
-      msgEn: 'Assalam-o-Alaikum, please share today’s rates for Rhodes Grass (80kg), Silage Bundles (60/80/90kg), and Napier / Corn Grass.',
-      msgUr: 'السلام علیکم، براہ کرم آج کے روڈس گراس (80 کلو)، سائیلیج بنڈلز اور نیپیئر گھاس کے ریٹس بھیج دیں۔',
+      msgEn: 'Assalam-o-Alaikum, please share today’s rates for Rhodes Grass (80kg), Silage Bundles (60/80/90kg & Bori), and Mix Grass (Napier & Maize mix).',
+      msgUr: 'السلام علیکم، براہ کرم آج کے روڈس گراس (80 کلو)، سائیلیج بنڈلز/بوری اور مکس کتر (نیپیئر اور مکئی کتر کا مکس) کے ریٹس بھیج دیں۔',
     },
     {
       titleEn: 'Bulk Dairy Farm Supply',
@@ -227,7 +227,10 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
                 >
                   {bundleSizes.map((size) => (
                     <option key={size.weightKg} value={size.weightKg}>
-                      {isUr ? size.labelUr : size.labelEn} — {formatPkr(size.pricePkr)}
+                      {isUr ? size.labelUr : size.labelEn} —{' '}
+                      {size.isBori
+                        ? `${formatPkr(size.pricePkr)}/kg`
+                        : formatPkr(size.pricePkr)}
                     </option>
                   ))}
                 </select>

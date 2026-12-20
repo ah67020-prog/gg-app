@@ -192,7 +192,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
               </label>
               <label className="space-y-1">
                 <span className="text-xs font-semibold text-[#35573c]">
-                  {isUr ? 'نیپیئر گھاس فی جانور (کلو/دن)' : 'Napier / Corn Grass / Animal (kg/day)'}
+                  {isUr ? 'مکس کتر فی جانور (کلو/دن)' : 'Mix Grass / Animal (kg/day)'}
                 </span>
                 <input
                   type="number"
@@ -242,7 +242,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#f4faf1] border border-[#d8eccf]">
-                  <p className="text-xs text-[#4b6a51]">{isUr ? 'نیپیئر گھاس' : 'Napier / Corn Grass'}</p>
+                  <p className="text-xs text-[#4b6a51]">{isUr ? 'مکس کتر' : 'Mix Grass'}</p>
                   <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0b3a15] mt-1">
                     {greenUnits}
                   </p>
@@ -305,7 +305,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
                   onChange={(e) => setBaleWeight(Number(e.target.value))}
                   className="w-full h-12 px-4 rounded-xl bg-white border border-[#cde4c0] font-mono tabular-nums text-base"
                 >
-                  <option value={36}>36 kg (Corn / Mix Grass Bag · Mun)</option>
+                  <option value={36}>36 kg (Mix / Maize Grass Bag · Mun)</option>
                   <option value={60}>60 kg (Silage Bundle)</option>
                   <option value={80}>80 kg (Silage / Rhodes Grass Bundle)</option>
                   <option value={90}>90 kg (Silage Bundle)</option>

@@ -421,7 +421,10 @@ export function OrderPage({
                         >
                           {bundleSizes.map((size) => (
                             <option key={size.weightKg} value={size.weightKg}>
-                              {isUr ? size.labelUr : size.labelEn} — {formatPkr(size.pricePkr)}
+                              {isUr ? size.labelUr : size.labelEn} —{' '}
+                              {size.isBori
+                                ? `${formatPkr(size.pricePkr)}/kg`
+                                : formatPkr(size.pricePkr)}
                             </option>
                           ))}
                         </select>

@@ -45,6 +45,7 @@ export interface ProductBundleSize {
   labelEn: string;
   labelUr: string;
   pricePkr: number;
+  isBori?: boolean;
 }
 
 export interface ProductItem {
@@ -59,7 +60,7 @@ export interface ProductItem {
   weightKg: number;
   pricePkr: number;
   inStock: boolean;
-  imageKey: 'silage' | 'road_grass' | 'fresh_grass';
+  imageKey: 'silage' | 'road_grass' | 'fresh_grass' | 'maize_grass';
   sortOrder: number;
   nutrition?: ProductNutrition;
   bundleSizes?: ProductBundleSize[];
@@ -97,6 +98,7 @@ export const ASSET_PATHS = {
   roadGrass: '/src/assets/images/product_road_grass_1797787816242.jpg',
   silage: '/src/assets/images/product_silage_bales_1797787817749.jpg',
   freshGrass: '/src/assets/images/product_fresh_grass_1797787818280.jpg',
+  maizeGrass: '/src/assets/images/maize_grass_field_1797790591633.jpg',
   milkCan: '/src/assets/images/benefits_milk_can_1797787818390.jpg',
   originalPoster: '/assets/aistudio/image_8a951ee1.png',
 } as const;
@@ -105,6 +107,7 @@ export const PRODUCT_IMAGES: Record<ProductItem['imageKey'], string> = {
   silage: ASSET_PATHS.silage,
   road_grass: ASSET_PATHS.roadGrass,
   fresh_grass: ASSET_PATHS.freshGrass,
+  maize_grass: ASSET_PATHS.maizeGrass,
 };
 
 export const BRANCHES: BranchInfo[] = [
@@ -142,10 +145,10 @@ export const SEED_PRODUCTS: ProductItem[] = [
     category: 'silage',
     nameEn: 'Silage Bundle',
     nameUr: 'سائیلیج بنڈل',
-    summaryEn: 'A-quality silage available — finest quality airtight silage in the best packaging at Rs. 24/kg. Choose 60 kg, 80 kg, or 90 kg bundle below.',
-    summaryUr: 'ہمارے پاس اے کوالٹی اور بہترین قسم کا سائیلیج بہترین پیکیجنگ میں دستیاب ہے (24 روپے/کلو) — نیچے سے 60، 80 یا 90 کلو بنڈل منتخب کریں۔',
-    unitEn: 'Per Bundle (Rs. 24/kg)',
-    unitUr: 'فی بنڈل (24 روپے/کلو)',
+    summaryEn: 'A-quality silage available — finest quality airtight silage in the best packaging at Rs. 24/kg. Available in 60 kg, 80 kg, 90 kg bundles and also in Bori.',
+    summaryUr: 'ہمارے پاس اے کوالٹی اور بہترین قسم کا سائیلیج بہترین پیکیجنگ میں دستیاب ہے (24 روپے/کلو)۔ 60، 80، 90 کلو بنڈل اور بوری میں بھی دستیاب ہے۔',
+    unitEn: 'Per Bundle / Bori (Rs. 24/kg)',
+    unitUr: 'فی بنڈل / بوری (24 روپے/کلو)',
     weightKg: 60,
     pricePkr: 1440,
     inStock: true,
@@ -155,6 +158,7 @@ export const SEED_PRODUCTS: ProductItem[] = [
       { weightKg: 60, labelEn: '60 kg Bundle', labelUr: '60 کلو بنڈل', pricePkr: 1440 },
       { weightKg: 80, labelEn: '80 kg Bundle', labelUr: '80 کلو بنڈل', pricePkr: 1920 },
       { weightKg: 90, labelEn: '90 kg Bundle', labelUr: '90 کلو بنڈل', pricePkr: 2160 },
+      { weightKg: 1, labelEn: 'Also available in Bori', labelUr: 'بوری میں بھی دستیاب ہے', pricePkr: 24, isBori: true },
     ],
     nutrition: {
       dryMatterPct: 32,
@@ -203,10 +207,10 @@ export const SEED_PRODUCTS: ProductItem[] = [
   {
     id: 'fresh-green-grass',
     category: 'green_grass',
-    nameEn: 'Napier Grass / Corn Grass',
-    nameUr: 'نیپیئر گھاس',
-    summaryEn: 'Daily harvested Napier & corn grass (makai) packed at 36 kg mun per bag.',
-    summaryUr: 'روزانہ کٹی ہوئی تازہ نیپیئر گھاس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
+    nameEn: 'Mix Grass',
+    nameUr: 'مکس کتر',
+    summaryEn: 'Fresh daily mix of Napier and Maize grass packed at 36 kg mun per bag.',
+    summaryUr: 'روزانہ کٹا ہوا تازہ نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
     unitEn: 'Per Bag / Mun (36kg)',
     unitUr: 'فی بیگ / من (36 کلو)',
     weightKg: 36,
@@ -232,16 +236,16 @@ export const SEED_PRODUCTS: ProductItem[] = [
   {
     id: 'alfalfa-green-mix',
     category: 'green_grass',
-    nameEn: 'Corn Grass (Makai)',
-    nameUr: 'مکئی گھاس',
-    summaryEn: 'High-energy fresh cut corn grass (makai ghass) packed at 36 kg mun per bag.',
-    summaryUr: 'زیادہ توانائی والی تازہ مکئی گھاس (36 کلو من فی بیگ) جو دودھ کی پیداوار بڑھاتی ہے۔',
+    nameEn: 'Maize Grass (Makai)',
+    nameUr: 'مکئی کتر',
+    summaryEn: 'High-energy fresh cut maize grass (makai) packed at 36 kg mun per bag.',
+    summaryUr: 'زیادہ توانائی والا تازہ مکئی کتر (36 کلو من فی بیگ) جو دودھ کی پیداوار بڑھاتا ہے۔',
     unitEn: 'Per Bag / Mun (36kg)',
     unitUr: 'فی بیگ / من (36 کلو)',
     weightKg: 36,
     pricePkr: 920,
     inStock: true,
-    imageKey: 'fresh_grass',
+    imageKey: 'maize_grass',
     sortOrder: 6,
     nutrition: {
       dryMatterPct: 24,
@@ -258,35 +262,6 @@ export const SEED_PRODUCTS: ProductItem[] = [
       bestForUr: 'دودھ کی چکنائی اور توانائی بڑھانے کے لیے',
     },
   },
-  {
-    id: 'mix-grass-mun',
-    category: 'green_grass',
-    nameEn: 'Mix Grass',
-    nameUr: 'مکس گھاس',
-    summaryEn: 'Balanced blend of fresh fodder grasses packed at 36 kg mun per bag.',
-    summaryUr: 'روزانہ دودھ دینے والے جانوروں کے لیے تازہ مکس گھاس (36 کلو من فی بیگ)۔',
-    unitEn: 'Per Bag / Mun (36kg)',
-    unitUr: 'فی بیگ / من (36 کلو)',
-    weightKg: 36,
-    pricePkr: 750,
-    inStock: true,
-    imageKey: 'fresh_grass',
-    sortOrder: 7,
-    nutrition: {
-      dryMatterPct: 23,
-      crudeProteinPct: 9.1,
-      tdnPct: 61,
-      ndfFiberPct: 56,
-      moisturePct: 77,
-      calciumPct: 0.38,
-      phosphorusPct: 0.25,
-      meMjPerKgDm: 9.4,
-      dailyIntakeEn: '15–24 kg/head/day',
-      dailyIntakeUr: '15 تا 24 کلو فی جانور روزانہ',
-      bestForEn: 'Balanced daily fiber & protein for dairy herds',
-      bestForUr: 'ڈیری فارمز کے لیے متوازن ریشہ اور پروٹین',
-    },
-  },
 ];
 
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -294,8 +269,8 @@ const TODAY = new Date().toISOString().slice(0, 10);
 export const SEED_MANDI_RATES: MandiRateItem[] = [
   {
     id: 'mandi-green-grass',
-    nameEn: 'Napier / Corn Grass Mandi Rate',
-    nameUr: 'نیپیئر گھاس منڈی ریٹ',
+    nameEn: 'Mix Grass Mandi Rate',
+    nameUr: 'مکس کتر منڈی ریٹ',
     unitEn: 'Per Load / Mandi Rate (36kg Bag/Mun)',
     unitUr: 'فی لوڈ / منڈی ریٹ (36 کلو فی بیگ)',
     marketLocationEn: 'Cattle Colony & Memon Goth Mandi',
@@ -303,8 +278,8 @@ export const SEED_MANDI_RATES: MandiRateItem[] = [
     ratePkr: 12112,
     previousRatePkr: 11950,
     isFeatured: true,
-    notesEn: 'Morning arrival benchmark rate for Napier & Corn Grass (36 kg mun per bag) updated by A-H Grass & Silage.',
-    notesUr: 'صبح کی آمد کا نیپیئر گھاس کا بنیادی ریٹ (36 کلو من فی بیگ)۔ روزانہ اپ ڈیٹ ہوتا ہے۔',
+    notesEn: 'Morning arrival benchmark rate for Mix Grass (mix of Napier and Maize grass, 36 kg mun per bag) updated by A-H Grass & Silage.',
+    notesUr: 'صبح کی آمد کا مکس کتر (نیپیئر اور مکئی کتر کا مکس، 36 کلو من فی بیگ) کا بنیادی ریٹ۔ روزانہ اپ ڈیٹ ہوتا ہے۔',
     effectiveDate: TODAY,
     sortOrder: 1,
     updatedAt: new Date().toISOString(),
@@ -328,25 +303,25 @@ export const SEED_MANDI_RATES: MandiRateItem[] = [
   },
   {
     id: 'mandi-corn-silage',
-    nameEn: 'Silage Bundle (80kg)',
-    nameUr: 'سائیلیج بنڈل (80 کلو)',
-    unitEn: 'Rs. 24/kg (60/80/90kg Bundles)',
-    unitUr: '24 روپے/کلو (60/80/90 کلو بنڈل)',
+    nameEn: 'Silage (Bundle / Bori)',
+    nameUr: 'سائیلیج (بنڈل / بوری)',
+    unitEn: 'Rs. 24/kg (60/80/90kg & Bori)',
+    unitUr: '24 روپے/کلو (60/80/90 کلو اور بوری)',
     marketLocationEn: 'Karachi Direct Supply',
     marketLocationUr: 'کراچی ڈائریکٹ سپلائی',
     ratePkr: 1920,
     previousRatePkr: 1920,
     isFeatured: false,
-    notesEn: '60 kg = Rs. 1,440 · 80 kg = Rs. 1,920 · 90 kg = Rs. 2,160 (Rs. 24/kg).',
-    notesUr: '60 کلو = 1,440 · 80 کلو = 1,920 · 90 کلو = 2,160 روپے (24 روپے/کلو)۔',
+    notesEn: 'A-quality silage in best packaging: 60 kg = Rs. 1,440 · 80 kg = Rs. 1,920 · 90 kg = Rs. 2,160 · Also available in Bori (Rs. 24/kg).',
+    notesUr: 'اے کوالٹی سائیلیج بہترین پیکیجنگ میں: 60 کلو = 1,440 · 80 کلو = 1,920 · 90 کلو = 2,160 روپے · بوری میں بھی دستیاب (24 روپے/کلو)۔',
     effectiveDate: TODAY,
     sortOrder: 3,
     updatedAt: new Date().toISOString(),
   },
   {
     id: 'mandi-fresh-maund',
-    nameEn: 'Corn Grass / Napier Grass (36kg Bag)',
-    nameUr: 'نیپیئر گھاس (36 کلو بیگ)',
+    nameEn: 'Mix Grass (36kg Bag)',
+    nameUr: 'مکس کتر (36 کلو بیگ)',
     unitEn: 'Per Bag / Mun (36kg)',
     unitUr: 'فی بیگ / من (36 کلو)',
     marketLocationEn: 'Memon Goth Highway',
@@ -354,27 +329,10 @@ export const SEED_MANDI_RATES: MandiRateItem[] = [
     ratePkr: 720,
     previousRatePkr: 700,
     isFeatured: false,
-    notesEn: 'Morning harvested Napier grass & corn grass (makai ghass) — 36 kg mun per bag.',
-    notesUr: 'صبح کی تازہ نیپیئر گھاس (36 کلو من فی بیگ)۔',
+    notesEn: 'Morning harvested mix of Napier and Maize grass — 36 kg mun per bag.',
+    notesUr: 'صبح کا تازہ نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)۔',
     effectiveDate: TODAY,
     sortOrder: 4,
-    updatedAt: new Date().toISOString(),
-  },
-  {
-    id: 'mandi-mix-grass',
-    nameEn: 'Mix Grass (36kg Bag)',
-    nameUr: 'مکس گھاس (36 کلو بیگ)',
-    unitEn: 'Per Bag / Mun (36kg)',
-    unitUr: 'فی بیگ / من (36 کلو)',
-    marketLocationEn: 'Cattle Colony Mandi',
-    marketLocationUr: 'کیٹل کالونی منڈی',
-    ratePkr: 750,
-    previousRatePkr: 750,
-    isFeatured: false,
-    notesEn: 'Fresh daily mixed green fodder packed at 36 kg mun per bag.',
-    notesUr: 'تازہ مکس چارہ 36 کلو من فی بیگ۔',
-    effectiveDate: TODAY,
-    sortOrder: 5,
     updatedAt: new Date().toISOString(),
   },
 ];
@@ -384,7 +342,7 @@ export const KEY_BENEFITS = [
     en: 'Higher Milk Production',
     ur: 'دودھ کی پیداوار میں اضافہ',
     detailEn: 'Energy-dense silage & fresh green fiber support steady daily milk yield.',
-    detailUr: 'توانائی سے بھرپور سائیلیج اور نیپیئر گھاس روزانہ دودھ کی پیداوار بڑھاتی ہے۔',
+    detailUr: 'توانائی سے بھرپور سائیلیج اور مکس کتر (نیپیئر اور مکئی کتر کا مکس) روزانہ دودھ کی پیداوار بڑھاتا ہے۔',
   },
   {
     en: 'Better Animal Health & Immunity',
@@ -420,27 +378,27 @@ export const KEY_BENEFITS = [
 
 export const PAGE_SEO: Record<PageId, { title: string; description: string; path: string }> = {
   home: {
-    title: 'A-H Grass & Silage Karachi – Rhodes Grass, Napier & Silage',
+    title: 'A-H Grass & Silage Karachi – Rhodes Grass, Mix Grass & Silage',
     description:
-      'Sun-cured Rhodes grass (روڈس گراس), Napier grass (نیپیئر گھاس), corn grass, silage bundles & daily Karachi mandi rates in Cattle Colony and Memon Goth.',
+      'Sun-cured Rhodes grass (روڈس گراس), Mix grass (مکس کتر — mix of Napier and Maize grass), maize grass, silage bundles & daily Karachi mandi rates in Cattle Colony and Memon Goth.',
     path: '/',
   },
   mandi: {
-    title: 'Napier, Corn & Rhodes Grass Mandi Rate Karachi – A-H Grass & Silage',
+    title: 'Mix, Maize & Rhodes Grass Mandi Rate Karachi – A-H Grass & Silage',
     description:
-      'Check today’s live Napier & corn grass mandi rate, Rhodes grass hay bundle price (Rs. 18/kg), and silage bundle rates (Rs. 24/kg) in Karachi.',
+      'Check today’s live Mix Grass (Napier & Maize mix) mandi rate, Rhodes grass hay bundle price (Rs. 18/kg), and silage bundle rates (Rs. 24/kg) in Karachi.',
     path: '/mandi-rate',
   },
   products: {
     title: 'Fodder Products & Nutrition – A-H Grass & Silage Karachi',
     description:
-      'Browse silage bundles (60/80/90kg), Rhodes grass hay (80kg), Napier grass, corn grass, and mix grass (36kg/mun) with nutrition specs.',
+      'Browse silage bundles (60/80/90kg & Bori), Rhodes grass hay (80kg), Mix grass (mix of Napier and Maize grass), and maize grass (36kg/mun) with nutrition specs.',
     path: '/products',
   },
   order: {
-    title: 'Order Rhodes Grass, Napier, Corn Grass & Silage – Karachi',
+    title: 'Order Rhodes Grass, Mix Grass, Maize Grass & Silage – Karachi',
     description:
-      'Place farm delivery or pickup orders for Rhodes grass hay bundles, Napier grass, corn grass, mix grass, and silage bundles in Karachi.',
+      'Place farm delivery or pickup orders for Rhodes grass hay bundles, Mix grass (Napier & Maize mix), maize grass, and silage bundles in Karachi.',
     path: '/order',
   },
   bill: {
@@ -489,6 +447,19 @@ export function resolveProductVariant(product: ProductItem, weightKg?: number): 
   if (sizes.length === 0) return product;
   const chosen = sizes.find((s) => s.weightKg === weightKg) || sizes[0];
   const perKg = Math.round(chosen.pricePkr / chosen.weightKg);
+  if (chosen.isBori) {
+    return {
+      ...product,
+      id: `${product.id}-bori`,
+      nameEn: `${product.nameEn} (Bori)`,
+      nameUr: `${product.nameUr} (بوری)`,
+      unitEn: `Per kg · Also Available in Bori (Rs. ${perKg}/kg)`,
+      unitUr: `فی کلو · بوری میں بھی دستیاب ہے (${perKg} روپے/کلو)`,
+      weightKg: 1,
+      pricePkr: perKg,
+      bundleSizes: undefined,
+    };
+  }
   return {
     ...product,
     id: `${product.id}-${chosen.weightKg}kg`,

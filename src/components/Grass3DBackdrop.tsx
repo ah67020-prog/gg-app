@@ -322,7 +322,7 @@ export function Grass3DBackdrop() {
 
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-40 lg:h-48 overflow-hidden select-none z-20"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24 lg:h-28 overflow-hidden select-none z-20"
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="w-full h-full block" />

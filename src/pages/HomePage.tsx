@@ -55,8 +55,8 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
       subtitle: COPY.flagshipSilageDesc[lang],
       image: ASSET_PATHS.silage,
       alt: 'Wrapped silage bales with nutritious golden-green feed',
-      noteEn: 'A-quality silage · Best airtight packaging · High milk yield',
-      noteUr: 'اے کوالٹی سائیلیج · بہترین پیکیجنگ · بھرپور دودھ کی پیداوار',
+      noteEn: 'A-quality silage · Best packaging · Bundles & Bori available',
+      noteUr: 'اے کوالٹی سائلیج · بہترین پیکیجنگ · بنڈل اور بوری میں دستیاب',
     },
     {
       key: 'green_grass' as const,
@@ -78,17 +78,19 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
           alt="Holstein dairy cow grazing in a vibrant emerald green grass pasture"
           loading="eager"
           fallbackLabel={COPY.brandName[lang]}
-          className="pasture-breeze absolute inset-0 w-full h-full object-cover object-center sm:object-[70%_center]"
+          className={`pasture-breeze absolute inset-0 w-full h-full object-cover object-[76%_68%] sm:object-[74%_68%] brightness-[1.06] contrast-[1.05] saturate-[1.08] ${
+            isUr ? '-scale-x-100' : ''
+          }`}
         />
         <div
           className={`absolute inset-0 ${
             isUr
-              ? 'bg-gradient-to-l from-[#06210c]/92 via-[#093212]/72 to-[#093212]/25'
-              : 'bg-gradient-to-r from-[#06210c]/92 via-[#093212]/72 to-[#093212]/25'
+              ? 'bg-gradient-to-l from-[#06210c]/88 via-[#093212]/52 via-42% to-transparent to-72%'
+              : 'bg-gradient-to-r from-[#06210c]/88 via-[#093212]/52 via-42% to-transparent to-72%'
           }`}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 pb-40 sm:pt-16 sm:pb-48 lg:pb-52">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 pb-32 sm:pt-16 sm:pb-36 lg:pb-40">
           <div className="max-w-2xl space-y-5">
             <p className="text-sm font-semibold text-[#ffe05a]">
               {COPY.brandName[lang]} · Karachi · ahgrassandsilage.com
@@ -145,7 +147,7 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
               </p>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h2 className="text-lg sm:text-2xl font-bold text-white">
-                  {isUr ? 'آج کا نیپیئر گھاس منڈی ریٹ =' : 'Mandi Rate Napier / Corn Grass ='}
+                  {isUr ? 'آج کا مکس کتر منڈی ریٹ =' : 'Mandi Rate Mix Grass ='}
                 </h2>
                 <span className="text-3xl sm:text-4xl font-extrabold font-mono tabular-nums text-[#ffe05a]">
                   {formatPkr(featuredMandi.ratePkr)}

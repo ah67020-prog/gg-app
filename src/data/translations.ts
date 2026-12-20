@@ -16,7 +16,7 @@ export const CATEGORY_LABELS: Record<ProductCategory, Record<Lang, string>> = {
   all: { en: 'All Fodder', ur: 'تمام چارہ' },
   silage: { en: 'Silage', ur: 'سائیلیج' },
   road_grass: { en: 'Rhodes Grass', ur: 'روڈس گراس' },
-  green_grass: { en: 'Napier / Corn Grass', ur: 'نیپیئر گھاس' },
+  green_grass: { en: 'Mix Grass', ur: 'مکس کتر' },
   dry_fodder: { en: 'Dry Fodder', ur: 'خشک چارہ' },
 };
 
@@ -29,12 +29,12 @@ export const COPY = {
     ur: 'بہتر چارہ اور صحتمند جانور، زیادہ پیداوار',
   },
   heroTitle: {
-    en: 'Fresh Napier Grass, Corn Grass & Silage in Karachi',
-    ur: 'کراچی میں تازہ نیپیئر گھاس اور سائیلیج',
+    en: 'Fresh Mix Grass, Maize Grass & Silage in Karachi',
+    ur: 'کراچی میں تازہ مکس کتر، مکئی کتر اور سائیلیج',
   },
   heroSubtitle: {
-    en: 'Sun-cured Rhodes grass hay (80kg bundles), sealed silage bundles (60/80/90kg), and fresh Napier & corn grass (36kg/mun) delivered across Cattle Colony and Memon Goth.',
-    ur: 'کیٹل کالونی اور میمن گوٹھ کے ڈیری فارمز کے لیے معیاری روڈس گراس (80 کلو بنڈل)، سائیلیج بنڈل (60/80/90 کلو) اور نیپیئر گھاس (36 کلو فی بیگ)۔',
+    en: 'Sun-cured Rhodes grass hay (80kg bundles), A-quality silage (60/80/90kg bundles & Bori), and fresh Mix grass (mix of Napier and Maize grass, 36kg/mun) delivered across Cattle Colony and Memon Goth.',
+    ur: 'کیٹل کالونی اور میمن گوٹھ کے ڈیری فارمز کے لیے معیاری روڈس گراس (80 کلو بنڈل)، اے کوالٹی سائلیج (60/80/90 کلو بنڈل اور بوری) اور تازہ مکس کتر (نیپیئر اور مکئی کتر کا مکس، 36 کلو فی بیگ)۔',
   },
   ctaOrder: { en: 'Order Online', ur: 'آن لائن آرڈر' },
   ctaBill: { en: 'Create Bill', ur: 'بل بنائیں' },
@@ -43,10 +43,10 @@ export const COPY = {
   ctaCallNow: { en: 'Call Now', ur: 'کال کریں' },
   ctaDirections: { en: 'Directions', ur: 'لوکیشن' },
 
-  mandiRateHeading: { en: 'Napier & Corn Grass Mandi Rate', ur: 'نیپیئر گھاس منڈی ریٹ' },
+  mandiRateHeading: { en: 'Mix Grass Mandi Rate', ur: 'مکس کتر منڈی ریٹ' },
   mandiRateSub: {
-    en: 'Daily Karachi market benchmark rates for Napier grass, corn grass, mix grass, Rhodes grass (Rs. 18/kg), and silage (Rs. 24/kg) updated directly by our owners.',
-    ur: 'کراچی کیٹل کالونی اور میمن گوٹھ منڈی کے روزانہ تازہ نیپیئر گھاس، روڈس گراس (18 روپے/کلو) اور سائیلیج (24 روپے/کلو) ریٹس۔',
+    en: 'Daily Karachi market benchmark rates for Mix grass (mix of Napier and Maize grass), maize grass, Rhodes grass (Rs. 18/kg), and silage (Rs. 24/kg) updated directly by our owners.',
+    ur: 'کراچی کیٹل کالونی اور میمن گوٹھ منڈی کے روزانہ تازہ مکس کتر (نیپیئر اور مکئی کتر کا مکس)، مکئی کتر، روڈس گراس (18 روپے/کلو) اور سائیلیج (24 روپے/کلو) ریٹس۔',
   },
   mandiViewAll: { en: 'Full Mandi Board', ur: 'مکمل منڈی ریٹس' },
   mandiUpdated: { en: 'Effective Date', ur: 'تاریخ' },
@@ -65,11 +65,11 @@ export const COPY = {
   flagshipRoadDesc: { en: 'Sun-Cured Low Moisture Hay (<12%)', ur: 'کم نمی والا بہترین روڈس گراس' },
   flagshipSilageTitle: { en: 'Silage', ur: 'سائیلیج' },
   flagshipSilageDesc: {
-    en: 'A-Quality Silage · Best Packaging',
-    ur: 'اے کوالٹی اور بہترین قسم کا سائیلیج، بہترین پیکیجنگ میں دستیاب',
+    en: 'A-Quality Silage · Bundles & Bori',
+    ur: 'اے کوالٹی سائلیج، بہترین پیکیجنگ اور بوری میں بھی دستیاب',
   },
-  flagshipGrassTitle: { en: 'Napier / Corn Grass', ur: 'نیپیئر گھاس' },
-  flagshipGrassDesc: { en: 'Fresh Napier & Corn Grass (Makai Ghass)', ur: 'تازہ نیپیئر گھاس دستیاب ہے' },
+  flagshipGrassTitle: { en: 'Mix Grass', ur: 'مکس کتر' },
+  flagshipGrassDesc: { en: 'Fresh Mix of Napier & Maize Grass', ur: 'نیپیئر اور مکئی کتر کا تازہ مکس' },
 
   benefitsHeading: { en: 'Key Benefits', ur: 'اہم فوائد' },
   benefitsSub: {
@@ -97,8 +97,8 @@ export const COPY = {
 
   orderHeading: { en: 'Online Order System', ur: 'آن لائن آرڈر سسٹم' },
   orderSub: {
-    en: 'Order Rhodes grass hay bundles (80kg), Napier grass, corn grass, mix grass (36kg/mun), or silage bundles (60/80/90kg) and track your order number.',
-    ur: 'روڈس گراس بنڈل (80 کلو)، نیپیئر گھاس، مکس گھاس (36 کلو فی بیگ) یا سائیلیج بنڈل آن لائن آرڈر کریں اور اپنا آرڈر نمبر ٹریک کریں۔',
+    en: 'Order Rhodes grass hay bundles (80kg), Mix grass (mix of Napier and Maize grass, 36kg/mun), maize grass, or silage (60/80/90kg bundles & Bori) and track your order number.',
+    ur: 'روڈس گراس بنڈل (80 کلو)، مکس کتر (نیپیئر اور مکئی کتر کا مکس، 36 کلو فی بیگ)، مکئی کتر یا سائلیج بنڈل اور بوری آن لائن آرڈر کریں اور اپنا آرڈر نمبر ٹریک کریں۔',
   },
   placeOrder: { en: 'Place Order', ur: 'آرڈر کنفرم کریں' },
   trackOrder: { en: 'Track Order', ur: 'آرڈر ٹریک کریں' },
@@ -167,8 +167,8 @@ export const COPY = {
     ur: 'کراچی بھر کے ڈیری فارمز کے لیے قابل اعتماد روزانہ چارہ اور سائیلیج سپلائی۔',
   },
   aboutStory1: {
-    en: 'A-H Grass & Silage specializes in sun-cured Rhodes grass (Chloris gayana), sealed silage bundles (60/80/90kg), and fresh morning Napier, corn & mix grass (36kg/mun). Every load is selected for moisture balance, aroma, and easy digestion so dairy animals stay healthy and milk output stays consistent.',
-    ur: 'اے ایچ گھاس اینڈ سائیلیج کم نمی والے معیاری روڈس گراس (Chloris gayana)، محفوظ سائیلیج بنڈلز اور صبح کی تازہ نیپیئر گھاس و مکس گھاس کی سپلائی کرتا ہے۔ ہر لوڈ جانوروں کی صحت اور مستقل دودھ کی پیداوار کو مدنظر رکھ کر تیار کیا جاتا ہے۔',
+    en: 'A-H Grass & Silage specializes in sun-cured Rhodes grass (Chloris gayana), A-quality silage (60/80/90kg bundles & Bori), and fresh morning Mix grass (mix of Napier and Maize grass, 36kg/mun) & Maize grass. Every load is selected for moisture balance, aroma, and easy digestion so dairy animals stay healthy and milk output stays consistent.',
+    ur: 'اے ایچ گھاس اینڈ سائیلیج کم نمی والے معیاری روڈس گراس (Chloris gayana)، اے کوالٹی سائلیج (بنڈل اور بوری) اور صبح کا تازہ مکس کتر (نیپیئر اور مکئی کتر کا مکس) و مکئی کتر کی سپلائی کرتا ہے۔ ہر لوڈ جانوروں کی صحت اور مستقل دودھ کی پیداوار کو مدنظر رکھ کر تیار کیا جاتا ہے۔',
   },
   aboutStory2: {
     en: 'Operating from two strategic Karachi branches — Road No. 7 Cattle Colony near Gujar Chowk and Major Fasih on Memon Goth Highway near Sulangi Stop — we support both small cattle sheds and large commercial dairy farms with timely loading and transparent billing.',
@@ -177,7 +177,7 @@ export const COPY = {
   originalPosterTitle: { en: 'Official Rate & Info Banner', ur: 'آفیشل برانچ اور معلومات بینر' },
   adminHeading: { en: 'Owner Admin Panel', ur: 'مالک ایڈمن پینل' },
   adminSub: {
-    en: 'Sign in with your saved Owner ID and password to update daily Napier / Corn Grass Mandi Rates, product prices, and customer orders.',
+    en: 'Sign in with your saved Owner ID and password to update daily Mix Grass Mandi Rates, product prices, and customer orders.',
     ur: 'منڈی ریٹس، پروڈکٹ قیمتیں اور آن لائن آرڈرز اپ ڈیٹ کرنے کے لیے اپنے ایڈمن آئی ڈی اور پاس ورڈ سے سائن ان کریں۔',
   },
   footerRights: { en: 'All rights reserved.', ur: 'تمام حقوق محفوظ ہیں۔' },

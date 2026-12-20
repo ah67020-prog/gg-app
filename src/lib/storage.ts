@@ -63,9 +63,9 @@ export interface CustomerOrder {
   createdAt: string;
 }
 
-const PRODUCTS_KEY = 'ah_grass_products_v6';
-const MANDI_KEY = 'ah_grass_mandi_rates_v5';
-const MANDI_HISTORY_KEY = 'ah_grass_mandi_history_v1';
+const PRODUCTS_KEY = 'ah_grass_products_v10';
+const MANDI_KEY = 'ah_grass_mandi_rates_v8';
+const MANDI_HISTORY_KEY = 'ah_grass_mandi_history_v2';
 const BILLS_KEY = 'ah_grass_bills_v1';
 const ORDERS_KEY = 'ah_grass_orders_v1';
 const INVOICE_SEQ_KEY = 'ah_grass_invoice_seq_v1';
@@ -231,7 +231,7 @@ export async function loadMandiHistory(): Promise<MandiHistoryEntry[]> {
     {
       id: 'seed-hist-1',
       rateId: 'mandi-green-grass',
-      itemNameEn: 'Napier / Corn Grass Mandi Rate',
+      itemNameEn: 'Mix Grass Mandi Rate',
       ratePkr: 11950,
       effectiveDate: new Date(Date.now() - 86400000).toISOString().slice(0, 10),
       recordedAt: new Date(Date.now() - 86400000).toISOString(),
@@ -239,7 +239,7 @@ export async function loadMandiHistory(): Promise<MandiHistoryEntry[]> {
     {
       id: 'seed-hist-2',
       rateId: 'mandi-green-grass',
-      itemNameEn: 'Napier / Corn Grass Mandi Rate',
+      itemNameEn: 'Mix Grass Mandi Rate',
       ratePkr: 12112,
       effectiveDate: new Date().toISOString().slice(0, 10),
       recordedAt: new Date().toISOString(),

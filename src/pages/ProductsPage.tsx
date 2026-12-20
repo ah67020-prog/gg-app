@@ -216,7 +216,10 @@ export function ProductsPage({
                       >
                         {bundleSizes.map((size) => (
                           <option key={size.weightKg} value={size.weightKg}>
-                            {isUr ? size.labelUr : size.labelEn} — {formatPkr(size.pricePkr)}
+                            {isUr ? size.labelUr : size.labelEn} —{' '}
+                            {size.isBori
+                              ? `${formatPkr(size.pricePkr)}/kg`
+                              : formatPkr(size.pricePkr)}
                           </option>
                         ))}
                       </select>
@@ -365,6 +368,69 @@ export function ProductsPage({
         </div>
       )}
 
+      {/* Silage Quality & Packing Details — shown under All Fodder & Silage */}
+      {(category === 'all' || category === 'silage') && (
+        <section className="card-3d rounded-3xl p-5 sm:p-8 space-y-6">
+          <div className="space-y-1.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+              {isUr ? 'اے کوالٹی سائلیج · پیکیجنگ تفصیلات' : 'A-Quality Silage · Packing Details'}
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0b3a15]">
+              {isUr ? 'بہترین سائلیج اور پیکیجنگ دستیاب ہے' : 'Silage Quality, Bundles & Bori Availability'}
+            </h2>
+            <p className="text-sm text-[#436449] max-w-2xl">
+              {isUr
+                ? 'ہمارے پاس اے کوالٹی اور بہترین قسم کا سائلیج بہترین پیکیجنگ میں دستیاب ہے۔ 60 کلو، 80 کلو، 90 کلو بنڈل اور بوری میں بھی دستیاب ہے۔'
+                : 'A-quality, finest-grade silage in the best airtight packaging at Rs. 24/kg — available in 60 kg, 80 kg, and 90 kg bundles, and also available in Bori.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                icon: Sparkles,
+                title: isUr ? 'اے کوالٹی سائلیج' : 'A-Quality Silage Available',
+                detail: isUr
+                  ? 'بہترین قسم کا تازہ اور غذائیت سے بھرپور سائلیج'
+                  : 'Finest quality feed for high daily milk yield',
+              },
+              {
+                icon: Shield,
+                title: isUr ? 'بہترین پیکیجنگ' : 'Best Airtight Packaging',
+                detail: isUr
+                  ? 'نمی اور پھپھوندی سے مکمل محفوظ پیکنگ'
+                  : 'Clean sealed wrapping that keeps feed fresh',
+              },
+              {
+                icon: Package,
+                title: isUr ? '60، 80 اور 90 کلو بنڈل' : '60, 80 & 90 kg Bundles',
+                detail: isUr
+                  ? '60 کلو: 1,440 · 80 کلو: 1,920 · 90 کلو: 2,160 روپے'
+                  : 'Rs. 1,440 · Rs. 1,920 · Rs. 2,160 (Rs. 24/kg)',
+              },
+              {
+                icon: Truck,
+                title: isUr ? 'بوری میں بھی دستیاب ہے' : 'Also Available in Bori',
+                detail: isUr
+                  ? 'آسان ڈلیوری اور روزانہ استعمال کے لیے بوری پیکنگ (24 روپے/کلو)'
+                  : 'Convenient Bori packing on demand at Rs. 24/kg',
+              },
+            ].map(({ icon: Icon, title, detail }) => (
+              <div
+                key={title}
+                className="rounded-2xl bg-[#f4faf1] border border-[#d8eccf] p-4 space-y-2"
+              >
+                <div className="w-9 h-9 rounded-xl bg-white border border-[#cde4c0] text-[#147425] flex items-center justify-center">
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <h3 className="text-sm font-bold text-[#0b3a15] leading-snug">{title}</h3>
+                <p className="text-xs text-[#4b6a51] leading-relaxed">{detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Rhodes Grass (Chloris gayana) Specifications — shown under All Fodder & Rhodes Grass */}
       {(category === 'all' || category === 'road_grass') && (
         <section className="card-3d rounded-3xl p-5 sm:p-8 space-y-6">
@@ -388,7 +454,7 @@ export function ProductsPage({
             {[
               {
                 icon: Leaf,
-                title: isUr ? 'تازہ، سبز اور نرم گھاس' : 'Fresh, Green & Soft Grass',
+                title: isUr ? 'تازہ، سبز اور نرم روڈس گراس' : 'Fresh, Green & Soft Grass',
                 detail: isUr ? 'ہضم کرنے میں آسان، بہترین رنگ اور خوشبو' : 'Clean, palatable texture for cattle & dairy herds',
               },
               {

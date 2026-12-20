@@ -1,4 +1,15 @@
-import { MapPin, Phone, MessageCircle, Globe, ShieldCheck, Truck, Sprout } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  MessageCircle,
+  Globe,
+  ShieldCheck,
+  Truck,
+  Sprout,
+  CheckCircle2,
+  ClipboardList,
+  Package,
+} from 'lucide-react';
 import { ASSET_PATHS, BRANCHES, KEY_BENEFITS, buildWhatsAppUrl, type Lang } from '../data/catalog.ts';
 import { COPY } from '../data/translations.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
@@ -22,8 +33,8 @@ export function AboutPage({ lang }: AboutPageProps) {
       icon: ShieldCheck,
       titleEn: 'Sealed Silage Quality',
       titleUr: 'محفوظ سائیلیج معیار',
-      descEn: 'A-quality silage available in the best airtight packaging to preserve nutrients with minimal waste.',
-      descUr: 'ہمارے پاس اے کوالٹی اور بہترین قسم کا سائیلیج بہترین پیکیجنگ میں دستیاب ہے تاکہ غذائیت محفوظ رہے اور چارہ ضائع نہ ہو۔',
+      descEn: 'A-quality silage available in the best airtight packaging (60/80/90 kg bundles and also in Bori) to preserve nutrients with minimal waste.',
+      descUr: 'ہمارے پاس اے کوالٹی اور بہترین قسم کا سائلیج بہترین پیکیجنگ (60، 80، 90 کلو بنڈل اور بوری) میں دستیاب ہے تاکہ غذائیت محفوظ رہے اور چارہ ضائع نہ ہو۔',
     },
     {
       icon: Truck,
@@ -115,6 +126,139 @@ export function AboutPage({ lang }: AboutPageProps) {
           </div>
         ))}
       </div>
+
+      {/* What We Do & What We Sell */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* What We Do */}
+        <div className="lg:col-span-5 card-3d rounded-3xl p-6 sm:p-8 space-y-5">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-[#ebf7e4] text-[#147425] flex items-center justify-center shrink-0">
+              <ClipboardList className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+                {isUr ? 'ہم کیا کرتے ہیں' : 'What We Do'}
+              </p>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0b3a15]">
+                {isUr ? 'ہماری سروسز اور کام' : 'Complete Dairy Fodder Supply'}
+              </h2>
+            </div>
+          </div>
+
+          <ul className="space-y-3 text-sm text-[#2f4f35] leading-relaxed">
+            {[
+              {
+                en: 'Daily fresh fodder supply for small dairy sheds and large commercial farms across Karachi.',
+                ur: 'کراچی بھر کے چھوٹے اور بڑے ڈیری فارمز کے لیے روزانہ تازہ چارے اور سائیلیج کی سپلائی۔',
+              },
+              {
+                en: 'Fixed, transparent weight packing (36 kg mun bags, 60/80/90 kg bundles, Bori & custom bales).',
+                ur: 'درست وزن کے ساتھ صاف پیکنگ (36 کلو من فی بیگ، 60/80/90 کلو بنڈل، بوری اور کسٹم بیلز)۔',
+              },
+              {
+                en: 'Daily updated Karachi Mandi Rates published online with instant WhatsApp confirmation.',
+                ur: 'کراچی منڈی کے روزانہ تازہ ریٹس آن لائن اور واٹس ایپ پر فوری تصدیق۔',
+              },
+              {
+                en: 'Trolley/vehicle loading, pickup & farm delivery from Cattle Colony and Memon Goth.',
+                ur: 'کیٹل کالونی اور میمن گوٹھ دونوں برانچز سے پک اپ، گاڑی لوڈنگ اور فارم ڈلیوری۔',
+              },
+              {
+                en: 'Digital online ordering, order tracking, printable PDF bills, and dairy ration tools.',
+                ur: 'آن لائن آرڈر، ٹریکنگ، پرنٹ شدہ PDF بل میکر اور ڈیری راشن کیلکولیٹر سہولت۔',
+              },
+              {
+                en: 'Regular monthly contract supply & bulk orders (EX-FARM and CNF terms for Rhodes grass).',
+                ur: 'باقاعدہ ماہانہ فارم سپلائی اور بلک آرڈرز (روڈس گراس کے لیے EX-FARM اور CNF شرائط)۔',
+              },
+            ].map((item) => (
+              <li key={item.en} className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#147425] shrink-0 mt-1" aria-hidden="true" />
+                <span>{isUr ? item.ur : item.en}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* What We Sell */}
+        <div className="lg:col-span-7 card-3d rounded-3xl p-6 sm:p-8 space-y-5">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-[#ebf7e4] text-[#147425] flex items-center justify-center shrink-0">
+              <Package className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+                {isUr ? 'ہم کیا بیچتے ہیں' : 'What We Sell'}
+              </p>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0b3a15]">
+                {isUr ? 'ہماری تمام مصنوعات اور پیکنگ' : 'Our Fodder Products & Rates'}
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              {
+                titleEn: 'A-Quality Silage',
+                titleUr: 'اے کوالٹی سائیلیج',
+                rateEn: 'Rs. 24 / kg',
+                rateUr: '24 روپے / کلو',
+                descEn: 'Finest quality airtight silage in the best packaging — 60 kg (Rs. 1,440), 80 kg (Rs. 1,920), 90 kg (Rs. 2,160) bundles & also available in Bori.',
+                descUr: 'بہترین قسم کا سائیلیج بہترین پیکیجنگ میں — 60 کلو (1,440)، 80 کلو (1,920)، 90 کلو (2,160 روپے) بنڈل اور بوری میں بھی دستیاب۔',
+              },
+              {
+                titleEn: 'Rhodes Grass Hay (Chloris gayana)',
+                titleUr: 'روڈس گراس (Chloris gayana)',
+                rateEn: 'Rs. 18 / kg',
+                rateUr: '18 روپے / کلو',
+                descEn: 'Sun-cured low-moisture (<12%) hay in 80 kg bundles (Rs. 1,440). Custom bales 20–500 kg, 1,500 MT/month capacity.',
+                descUr: 'دھوپ میں خشک، کم نمی (<12%) والا 80 کلو بنڈل (1,440 روپے)۔ ڈیمانڈ پر 20 تا 500 کلو بیل دستیاب۔',
+              },
+              {
+                titleEn: 'Mix Grass',
+                titleUr: 'مکس کتر',
+                rateEn: '36 kg Mun / Bag',
+                rateUr: '36 کلو من / بیگ',
+                descEn: 'Fresh daily mix of Napier and Maize grass packed at 36 kg mun per bag for steady milk yield.',
+                descUr: 'صبح کا تازہ نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
+              },
+              {
+                titleEn: 'Maize Grass (Makai)',
+                titleUr: 'مکئی کتر',
+                rateEn: '36 kg Mun / Bag',
+                rateUr: '36 کلو من / بیگ',
+                descEn: 'High-energy fresh cut maize grass (makai) packed at 36 kg mun per bag to support milk fat and energy.',
+                descUr: 'زیادہ توانائی والا تازہ مکئی کتر (36 کلو من فی بیگ) دودھ کی چکنائی اور پیداوار کے لیے۔',
+              },
+              {
+                titleEn: 'Daily Karachi Mandi Supply',
+                titleUr: 'روزانہ منڈی سپلائی',
+                rateEn: 'Live Daily Rates',
+                rateUr: 'روزانہ تازہ ریٹ',
+                descEn: 'Direct farm-to-bara supply serving Cattle Colony, Landhi, Malir, Memon Goth & Gadap Town.',
+                descUr: 'کیٹل کالونی، لانڈھی، ملیر، میمن گوٹھ اور گڈاپ ٹاؤن میں روزانہ تیز سپلائی۔',
+              },
+            ].map((item) => (
+              <div
+                key={item.titleEn}
+                className="rounded-2xl bg-[#f4faf1] border border-[#d8eccf] p-4 space-y-1.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-sm font-bold text-[#0b3a15] leading-snug">
+                    {isUr ? item.titleUr : item.titleEn}
+                  </h3>
+                  <span className="text-[11px] font-bold font-mono tabular-nums text-[#147425] bg-white border border-[#cde4c0] px-2 py-0.5 rounded-lg whitespace-nowrap shrink-0">
+                    {isUr ? item.rateUr : item.rateEn}
+                  </span>
+                </div>
+                <p className="text-xs text-[#4b6a51] leading-relaxed">
+                  {isUr ? item.descUr : item.descEn}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Both branch cards */}
       <div className="space-y-5">
