@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
+import {generateStaticSeoRoutes} from './scripts/seo-prerender.ts';
 
 export default defineConfig(() => {
   return {
@@ -15,7 +16,15 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml'],
+        includeAssets: [
+          'icon.svg',
+          'apple-touch-icon.png',
+          'robots.txt',
+          'sitemap.xml',
+          'llms.txt',
+          'llms-full.txt',
+          '8f4e2a9c1b7d4e6f9a3c5b8d2e1f4a7c.txt',
+        ],
         manifest: {
           id: '/',
           name: 'A-H Grass & Silage Karachi',
@@ -53,7 +62,13 @@ export default defineConfig(() => {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['**/assets/aistudio/**'],
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [
+            /^\/api\//,
+            /^\/sitemap\.xml$/,
+            /^\/robots\.txt$/,
+            /^\/llms(-full)?\.txt$/,
+            /^\/[a-f0-9]{32}\.txt$/,
+          ],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -105,6 +120,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          generateStaticSeoRoutes(distDir);
         },
       },
     ],

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import {
   Home,
   TrendingUp,
@@ -14,6 +14,7 @@ import {
 import {
   BRANCHES,
   OFFICIAL_WHATSAPP_URL,
+  PAGE_SEO,
   getBranchMapsUrl,
   type Lang,
   type PageId,
@@ -55,22 +56,30 @@ export function Layout({
 }: LayoutProps) {
   const isUr = lang === 'ur';
 
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, target: PageId) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate(target);
+  };
+
   return (
     <div className="min-h-screen flex flex-col meadow-canvas-bg overflow-x-clip">
       {/* Top navigation bar — strict 3-zone single row, compact on mobile (52px) */}
       <header className="no-print sticky top-0 z-40 h-[52px] lg:h-16 bg-white/94 backdrop-blur-md border-b border-[#d5ecc9]">
         <div className="max-w-7xl mx-auto h-full px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-4 lg:gap-6">
           {/* Zone 1: Single wordmark */}
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
+          <a
+            href={PAGE_SEO.home.path}
+            onClick={(e) => handleNavClick(e, 'home')}
             className="flex items-center gap-1.5 sm:gap-2.5 text-start min-w-0 flex-1 lg:flex-initial min-h-[40px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425] rounded-lg"
           >
             <BrandMark size={30} className="shrink-0 sm:w-8 sm:h-8" />
             <span className="font-bold text-[13px] sm:text-[17px] tracking-tight text-[#0b3a15] truncate">
               {COPY.brandName[lang]}
             </span>
-          </button>
+          </a>
 
           {/* Zone 2: Clean single-line text nav on desktop */}
           <nav className="hidden lg:flex items-center gap-5" aria-label="Main navigation">
@@ -79,10 +88,11 @@ export function Layout({
               const badgeCount =
                 item === 'bill' ? billItemCount : item === 'order' ? orderItemCount : 0;
               return (
-                <button
+                <a
                   key={item}
-                  type="button"
-                  onClick={() => onNavigate(item)}
+                  href={PAGE_SEO[item].path}
+                  onClick={(e) => handleNavClick(e, item)}
+                  aria-current={active ? 'page' : undefined}
                   className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     active
                       ? 'text-[#0e521b] font-semibold'
@@ -98,16 +108,16 @@ export function Layout({
                   {active && (
                     <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#147425]" />
                   )}
-                </button>
+                </a>
               );
             })}
           </nav>
 
           {/* Zone 3: Top-right Export button + Install App (PWA) + Language toggle */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('export')}
+            <a
+              href={PAGE_SEO.export.path}
+              onClick={(e) => handleNavClick(e, 'export')}
               aria-current={page === 'export' ? 'page' : undefined}
               className={`flex items-center gap-1 sm:gap-1.5 h-8 sm:h-9 px-2 sm:px-3.5 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425] ${
                 page === 'export'
@@ -117,7 +127,7 @@ export function Layout({
             >
               <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{NAV_LABELS.export[lang]}</span>
-            </button>
+            </a>
             <PWAInstallButton lang={lang} />
             <button
               type="button"
@@ -151,15 +161,16 @@ export function Layout({
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/85">
                 {FOOTER_LINKS.map((item) => (
-                  <button
+                  <a
                     key={item}
-                    type="button"
-                    onClick={() => onNavigate(item)}
+                    href={PAGE_SEO[item].path}
+                    rel={item === 'admin' ? 'nofollow' : undefined}
+                    onClick={(e) => handleNavClick(e, item)}
                     className="hover:text-[#ffe05a] transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1"
                   >
                     {item === 'admin' && <Shield className="w-3.5 h-3.5 text-[#ffe05a]" aria-hidden="true" />}
                     <span>{NAV_LABELS[item][lang]}</span>
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
@@ -225,10 +236,11 @@ export function Layout({
             const badgeCount =
               id === 'bill' ? billItemCount : id === 'order' ? orderItemCount : 0;
             return (
-              <button
+              <a
                 key={id}
-                type="button"
-                onClick={() => onNavigate(id)}
+                href={PAGE_SEO[id].path}
+                onClick={(e) => handleNavClick(e, id)}
+                aria-current={active ? 'page' : undefined}
                 className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[48px] transition-colors cursor-pointer ${
                   active ? 'text-[#0e521b]' : 'text-[#58725d]'
                 }`}
@@ -251,7 +263,7 @@ export function Layout({
                 {active && (
                   <span className="absolute top-0 inset-x-4 h-0.5 rounded-b-full bg-[#147425]" />
                 )}
-              </button>
+              </a>
             );
           })}
         </div>

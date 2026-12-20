@@ -1,0 +1,30 @@
+# A-H Grass & Silage (اے ایچ گھاس اینڈ سائیلیج)
+
+> Leading livestock fodder, corn silage, Rhodes grass hay (Chloris gayana), and fresh kuttar supplier in Karachi, Pakistan — serving local dairy farms from Cattle Colony and Super Highway (Memon Goth) and exporting Rhodes Grass Hay & Corn Silage worldwide on EX-FARM and CNF terms.
+
+- Website: https://ahgrassandsilage.com
+- Full AI Reference: https://ahgrassandsilage.com/llms-full.txt
+- Languages: English (en-PK), Urdu (ur-PK)
+- Official WhatsApp: https://wa.me/923055221857
+- Branch 1 (Cattle Colony): Road No. 7, Cattle Colony, Near Gujar Chowk, Karachi · Phone: +92-305-5221857
+- Branch 2 (Super Highway / Memon Goth): Major Fasih, Memon Goth Highway, Near Sulangi Stop, Karachi · Phone: +92-318-1199520
+- Hours: Open Daily 06:00 – 21:00 PKT (Monday–Sunday)
+
+## Core Pages
+
+- [Home](https://ahgrassandsilage.com/): Overview of A-H Grass & Silage, daily Mix Grass mandi rate board, flagship fodder products, and Karachi branch contacts.
+- [Daily Karachi Mandi Rates](https://ahgrassandsilage.com/mandi-rate): Live daily Mix Grass (mix kuttar / Napier aur makai ki kuttar) mandi rate, Rhodes grass hay rate, and Corn Silage rates in PKR.
+- [Fodder Products & Nutrition](https://ahgrassandsilage.com/products): Full catalog with PKR prices, bundle weights, and Dry Matter / Crude Protein / TDN / ME nutrition specs.
+- [Export Grass & Corn Silage](https://ahgrassandsilage.com/export): Export-grade Rhodes Grass Hay (Chloris gayana, <12% moisture, 1,500 MT/month, 40ft container loading) and A-quality Corn Silage on EX-FARM & CNF terms.
+- [Online Order & Tracking](https://ahgrassandsilage.com/order): Place Karachi farm delivery or branch pickup orders and track status online.
+- [WhatsApp Order Center](https://ahgrassandsilage.com/whatsapp): Direct WhatsApp ordering and instant daily rate inquiries.
+- [Dairy Fodder Bill Maker](https://ahgrassandsilage.com/bill): Free printable PDF invoice and Urdu/English WhatsApp receipt generator for dairy farms.
+- [Dairy Ration & Silage Calculators](https://ahgrassandsilage.com/tools): Herd ration planner, kg/maund/bale converter, milk profit estimator, and silage storage calculator.
+- [About & Karachi Branches](https://ahgrassandsilage.com/about): Company profile, quality pillars, service areas, and Google Maps directions.
+
+## Core Products & Indicative Rates (PKR)
+
+- **A-Quality Corn Silage**: Rs. 24/kg in airtight UV-protected packaging — 60 kg bundle (Rs. 1,440), 80 kg bundle (Rs. 1,920), 90 kg bundle (Rs. 2,160), and Bori. (32% DM, 8.2% CP, 68% TDN, 10.6 MJ/kg DM).
+- **Sun-Cured Rhodes Grass Hay (Chloris gayana)**: Rs. 18/kg — 80 kg bundle (Rs. 1,440). <12% moisture, 89% DM, 8.5% CP, 53% TDN, 68% NDF. Custom export bales 20–500 kg, 1,500 MT/month capacity.
+- **Pure Maize Grass (Makai ki Kuttar / مکئی کتر)**: 36 kg mun per bag (Rs. 920 indicative). High-energy fresh cut fodder (24% DM, 8.5% CP, 64% TDN, 9.8 MJ/kg DM).
+- **Mix Grass (Mix Kuttar — Napier & Maize / مکس کتر)**: 36 kg mun per bag (Rs. 720 indicative; daily mandi load rate updated on /mandi-rate). Balanced protein & fiber (22% DM, 9.8% CP, 58% TDN).

@@ -14,11 +14,12 @@
       name="keywords"
       content="A-H Grass and Silage, export grass, export grass Pakistan, Rhodes grass export Pakistan, Corn Silage export Pakistan, hay export Karachi, Chloris gayana export, kuttar Karachi, makai ki kuttar, mix kuttar, napier aur makai ki kuttar, green fodder kuttar, Rhodes grass Karachi, Rhodes grass hay Pakistan, Mix grass Karachi, maize grass Karachi, silage bundle 60kg 80kg 90kg Bori, fodder mandi rate Karachi, Cattle Colony Memon Goth, روڈس گراس, کارن سائیلیج, مکس کتر, مکئی کتر, گھاس اینڈ سائیلیج"
     />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="A-H Grass &amp; Silage" />
     <link rel="canonical" href="https://ahgrassandsilage.com/" />
     <link rel="alternate" hreflang="en-PK" href="https://ahgrassandsilage.com/" />
     <link rel="alternate" hreflang="ur-PK" href="https://ahgrassandsilage.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://ahgrassandsilage.com/" />
 
     <!-- Local GEO SEO Tags (Karachi, Sindh, Pakistan) -->
     <meta name="geo.region" content="PK-SD" />
@@ -34,6 +35,14 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
 
+    <!-- Preload LCP Hero Image -->
+    <link
+      rel="preload"
+      as="image"
+      href="/src/assets/images/hero_grass_pasture_1797787816900.jpg"
+      fetchpriority="high"
+    />
+
     <!-- OpenGraph Social Cards -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="A-H Grass &amp; Silage" />
@@ -46,6 +55,7 @@
       content="Maize grass (makai ki kuttar), Corn Silage with premium packaging (60/80/90kg &amp; Bori), sun-cured Rhodes grass hay (80kg) &amp; daily Karachi mandi rates."
     />
     <meta property="og:image" content="https://ahgrassandsilage.com/assets/aistudio/image_8a951ee1.png" />
+    <meta property="og:image:alt" content="A-H Grass &amp; Silage Karachi — Rhodes Grass Hay, Corn Silage &amp; Fresh Kuttar" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -55,6 +65,7 @@
       content="Maize grass (makai ki kuttar), Corn Silage with premium packaging (Rs. 24/kg), Rhodes grass hay (80kg · Rs. 18/kg) &amp; Mix kuttar in Karachi."
     />
     <meta name="twitter:image" content="https://ahgrassandsilage.com/assets/aistudio/image_8a951ee1.png" />
+    <meta name="twitter:image:alt" content="A-H Grass &amp; Silage Karachi — Rhodes Grass Hay, Corn Silage &amp; Fresh Kuttar" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,28 +75,92 @@
       rel="stylesheet"
     />
 
-    <!-- Schema.org Structured Data (LocalBusiness + Products + FAQ for Google & AI Search / GEO) -->
+    <!-- Schema.org Structured Data (Organization + WebSite + LocalBusiness + Products + FAQ for Google & AI Search / GEO) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://ahgrassandsilage.com/#organization",
+            "name": "A-H Grass & Silage",
+            "alternateName": "اے ایچ گھاس اینڈ سائیلیج",
+            "url": "https://ahgrassandsilage.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://ahgrassandsilage.com/pwa-512x512.png",
+              "width": 512,
+              "height": 512
+            },
+            "image": "https://ahgrassandsilage.com/assets/aistudio/image_8a951ee1.png",
+            "description": "Leading Karachi supplier and Pakistan exporter of sun-cured Rhodes grass hay (Chloris gayana), A-quality Corn Silage (60/80/90kg bundles & Bori), Pure Maize Grass (makai ki kuttar), and Mix Grass (Napier & Maize kuttar).",
+            "areaServed": [
+              "Karachi",
+              "Sindh",
+              "Pakistan",
+              "United Arab Emirates",
+              "Saudi Arabia",
+              "Qatar",
+              "Oman",
+              "Bahrain",
+              "Kuwait"
+            ],
+            "knowsAbout": [
+              "Rhodes Grass Hay (Chloris gayana)",
+              "Corn Silage",
+              "Maize Grass (Makai ki Kuttar)",
+              "Mix Grass (Napier and Maize Kuttar)",
+              "Karachi Fodder Mandi Rates",
+              "Dairy Cattle Nutrition",
+              "Pakistan Hay & Fodder Export"
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+92-305-5221857",
+                "contactType": "sales",
+                "areaServed": ["PK", "AE", "SA", "QA", "OM", "BH", "KW"],
+                "availableLanguage": ["English", "Urdu"]
+              },
+              {
+                "@type": "ContactPoint",
+                "telephone": "+92-318-1199520",
+                "contactType": "customer service",
+                "areaServed": "PK",
+                "availableLanguage": ["English", "Urdu"]
+              }
+            ],
+            "sameAs": [
+              "https://wa.me/923055221857",
+              "https://wa.me/923181199520",
+              "https://maps.app.goo.gl/4yLPrym4wN28T8VN8",
+              "https://maps.app.goo.gl/afE3mpm3fmh2Qin47"
+            ]
+          },
           {
             "@type": "WebSite",
             "@id": "https://ahgrassandsilage.com/#website",
             "url": "https://ahgrassandsilage.com/",
             "name": "A-H Grass & Silage",
             "alternateName": "اے ایچ گھاس اینڈ سائیلیج",
+            "publisher": { "@id": "https://ahgrassandsilage.com/#organization" },
             "description": "Sun-cured Rhodes grass hay (Chloris gayana), Mix grass (mix of Napier and Maize grass), maize grass, silage bundles & Bori, daily mandi rates, online ordering and billing for Karachi dairy farms.",
             "inLanguage": ["en-PK", "ur-PK"]
           },
           {
-            "@type": "Store",
+            "@type": ["Store", "WholesaleStore"],
             "@id": "https://ahgrassandsilage.com/#branch-cattle-colony",
+            "parentOrganization": { "@id": "https://ahgrassandsilage.com/#organization" },
             "name": "A-H Grass & Silage — Cattle Colony Branch",
             "alternateName": "اے ایچ گھاس اینڈ سائیلیج — کیٹل کالونی",
             "url": "https://ahgrassandsilage.com/",
+            "image": "https://ahgrassandsilage.com/assets/aistudio/image_8a951ee1.png",
+            "logo": "https://ahgrassandsilage.com/pwa-512x512.png",
             "telephone": "+923055221857",
             "priceRange": "Rs.",
+            "currenciesAccepted": "PKR, USD",
+            "paymentAccepted": "Cash, Bank Transfer, EasyPaisa, JazzCash",
+            "hasMap": "https://maps.app.goo.gl/4yLPrym4wN28T8VN8",
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "Road No. 7, Cattle Colony, Near Gujar Chowk",
@@ -119,19 +194,28 @@
               "opens": "06:00",
               "closes": "21:00"
             },
-            "sameAs": ["https://wa.me/923055221857"]
+            "sameAs": [
+              "https://wa.me/923055221857",
+              "https://maps.app.goo.gl/4yLPrym4wN28T8VN8"
+            ]
           },
           {
-            "@type": "Store",
+            "@type": ["Store", "WholesaleStore"],
             "@id": "https://ahgrassandsilage.com/#branch-memon-goth",
-            "name": "A-H Grass & Silage — Memon Goth Branch",
-            "alternateName": "اے ایچ گھاس اینڈ سائیلیج — میمن گوٹھ",
+            "parentOrganization": { "@id": "https://ahgrassandsilage.com/#organization" },
+            "name": "A-H Grass & Silage — Super Highway (Memon Goth) Branch",
+            "alternateName": "اے ایچ گھاس اینڈ سائیلیج — سپر ہائی وے (میمن گوٹھ)",
             "url": "https://ahgrassandsilage.com/",
+            "image": "https://ahgrassandsilage.com/assets/aistudio/image_8a951ee1.png",
+            "logo": "https://ahgrassandsilage.com/pwa-512x512.png",
             "telephone": "+923181199520",
             "priceRange": "Rs.",
+            "currenciesAccepted": "PKR, USD",
+            "paymentAccepted": "Cash, Bank Transfer, EasyPaisa, JazzCash",
+            "hasMap": "https://maps.app.goo.gl/afE3mpm3fmh2Qin47",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "Major Fasih, Memon Goth Highway, Near Sulangi Stop",
+              "streetAddress": "Super Highway / Major Fasih, Memon Goth Highway, Near Sulangi Stop",
               "addressLocality": "Karachi",
               "addressRegion": "Sindh",
               "addressCountry": "PK"
@@ -143,6 +227,7 @@
             },
             "areaServed": [
               "Memon Goth Karachi",
+              "Super Highway Karachi",
               "Gadap Town Karachi",
               "Malir Karachi",
               "Karachi"
@@ -161,7 +246,95 @@
               "opens": "06:00",
               "closes": "21:00"
             },
-            "sameAs": ["https://wa.me/923181199520"]
+            "sameAs": [
+              "https://wa.me/923181199520",
+              "https://maps.app.goo.gl/afE3mpm3fmh2Qin47"
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://ahgrassandsilage.com/#catalog",
+            "name": "A-H Grass & Silage Fodder Catalog",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "Product",
+                  "name": "A-Quality Corn Silage Bundle & Bori",
+                  "description": "A-quality airtight fermented Corn Silage in UV-protected packaging at Rs. 24/kg. Available in 60 kg (Rs. 1,440), 80 kg (Rs. 1,920), 90 kg (Rs. 2,160) bundles and Bori.",
+                  "image": "https://ahgrassandsilage.com/src/assets/images/product_silage_bales_1797787817749.jpg",
+                  "brand": { "@type": "Brand", "name": "A-H Grass & Silage" },
+                  "offers": {
+                    "@type": "AggregateOffer",
+                    "priceCurrency": "PKR",
+                    "lowPrice": "1440",
+                    "highPrice": "2160",
+                    "offerCount": "3",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://ahgrassandsilage.com/products",
+                    "seller": { "@id": "https://ahgrassandsilage.com/#organization" }
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "Product",
+                  "name": "Sun-Cured Rhodes Grass Hay Bundle (80kg · Chloris gayana)",
+                  "description": "Sun-cured Rhodes grass hay (Chloris gayana) with less than 12% moisture, 8.5% crude protein, dust-free 80 kg bundle at Rs. 18/kg. Export bales 20–500 kg available.",
+                  "image": "https://ahgrassandsilage.com/src/assets/images/product_road_grass_1797787816242.jpg",
+                  "brand": { "@type": "Brand", "name": "A-H Grass & Silage" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "PKR",
+                    "price": "1440",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://ahgrassandsilage.com/products",
+                    "seller": { "@id": "https://ahgrassandsilage.com/#organization" }
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "Product",
+                  "name": "Pure Maize Grass (Makai ki Kuttar · 36kg Mun)",
+                  "description": "High-energy pure Maize Grass (makai ki kuttar) packed at 36 kg mun per bag for dairy milk fat and energy.",
+                  "image": "https://ahgrassandsilage.com/src/assets/images/maize_grass_field_1797790591633.jpg",
+                  "brand": { "@type": "Brand", "name": "A-H Grass & Silage" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "PKR",
+                    "price": "920",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://ahgrassandsilage.com/products",
+                    "seller": { "@id": "https://ahgrassandsilage.com/#organization" }
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "Product",
+                  "name": "Mix Grass (Mix Kuttar — Napier & Maize · 36kg Mun)",
+                  "description": "Fresh morning-harvested blend of Napier and Maize grass (mix kuttar / Napier aur makai ki kuttar) packed at 36 kg mun per bag.",
+                  "image": "https://ahgrassandsilage.com/src/assets/images/mix_maize_field_1797797688178.jpg",
+                  "brand": { "@type": "Brand", "name": "A-H Grass & Silage" },
+                  "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "PKR",
+                    "price": "720",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://ahgrassandsilage.com/products",
+                    "seller": { "@id": "https://ahgrassandsilage.com/#organization" }
+                  }
+                }
+              }
+            ]
           },
           {
             "@type": "FAQPage",

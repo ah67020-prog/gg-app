@@ -394,65 +394,104 @@ export const KEY_BENEFITS = [
   },
 ] as const;
 
-export const PAGE_SEO: Record<PageId, { title: string; description: string; path: string }> = {
+export interface PageSeoMeta {
+  title: string;
+  description: string;
+  path: string;
+  breadcrumb: string;
+  keywords: string;
+  robots?: string;
+}
+
+export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   home: {
     title: 'A-H Grass & Silage Karachi – Maize Grass, Corn Silage & Rhodes Grass',
     description:
       'Maize grass (makai ki kuttar), Corn Silage with premium packaging (60/80/90kg & Bori), sun-cured Rhodes grass hay (80kg) & Mix kuttar in Karachi.',
     path: '/',
+    breadcrumb: 'Home',
+    keywords:
+      'A-H Grass and Silage, Karachi fodder supplier, Corn Silage Karachi, Rhodes grass hay Pakistan, makai ki kuttar, mix kuttar, Cattle Colony fodder, Memon Goth grass',
   },
   mandi: {
     title: 'Mix Kuttar, Makai ki Kuttar & Rhodes Grass Mandi Rate Karachi',
     description:
       'Check today’s live Mix Grass (mix kuttar / Napier aur makai ki kuttar) mandi rate, Rhodes grass hay bundle price (Rs. 18/kg), and silage bundle rates (Rs. 24/kg) in Karachi.',
     path: '/mandi-rate',
+    breadcrumb: 'Mandi Rate',
+    keywords:
+      'Karachi fodder mandi rate today, mix kuttar rate Karachi, makai ki kuttar rate, Cattle Colony mandi rate, green grass rate Karachi, silage price Pakistan',
   },
   products: {
     title: 'Fodder Products, Kuttar & Nutrition – A-H Grass & Silage Karachi',
     description:
       'Browse silage bundles (60/80/90kg & Bori), Rhodes grass hay (80kg), Mix grass (mix kuttar / Napier aur makai ki kuttar), and maize grass (makai ki kuttar, 36kg/mun) with nutrition specs.',
     path: '/products',
+    breadcrumb: 'Products',
+    keywords:
+      'corn silage bundle 60kg 80kg 90kg Bori, Rhodes grass hay 80kg, pure maize grass kuttar 36kg mun, mix grass napier maize, dairy cattle fodder nutrition',
   },
   order: {
     title: 'Order Rhodes Grass, Mix Kuttar, Makai ki Kuttar & Silage – Karachi',
     description:
       'Place farm delivery or pickup orders for Rhodes grass hay bundles, Mix grass (mix kuttar), maize grass (makai ki kuttar), and silage bundles in Karachi.',
     path: '/order',
+    breadcrumb: 'Order Online',
+    keywords:
+      'order fodder online Karachi, dairy farm grass delivery Karachi, buy corn silage Karachi, buy Rhodes grass Cattle Colony',
   },
   bill: {
     title: 'Dairy Fodder Bill Maker & PDF Invoice – A-H Grass & Silage',
     description:
       'Create printable PDF dairy fodder bills, track balances, and share clean Urdu or English receipts directly on WhatsApp.',
     path: '/bill',
+    breadcrumb: 'Bill Maker',
+    keywords:
+      'dairy fodder bill maker, farm invoice PDF generator, Urdu WhatsApp receipt, cattle feed billing tool Karachi',
   },
   whatsapp: {
     title: 'WhatsApp Order Center – A-H Grass & Silage Karachi',
     description:
       'Send instant fodder orders and daily rate inquiries to A-H Grass & Silage branches in Cattle Colony (03055221857) and Memon Goth (03181199520).',
     path: '/whatsapp',
+    breadcrumb: 'WhatsApp Order',
+    keywords:
+      'A-H Grass and Silage WhatsApp, 03055221857, 03181199520, Cattle Colony grass WhatsApp order, Memon Goth fodder contact',
   },
   tools: {
     title: 'Dairy Farm Ration & Silage Calculators – A-H Grass & Silage',
     description:
       'Free herd ration planner, kg/maund/bale converter, milk profit estimator, and silage storage capacity calculator for dairy farms.',
     path: '/tools',
+    breadcrumb: 'Farm Tools',
+    keywords:
+      'dairy ration calculator Pakistan, silage storage calculator, kg to maund fodder converter, milk profit calculator dairy farm',
   },
   about: {
     title: 'About Us & Karachi Branches – A-H Grass & Silage',
     description:
       'Learn about A-H Grass & Silage serving Karachi dairy farms from Cattle Colony Road No. 7 and Major Fasih, Memon Goth Highway.',
     path: '/about',
+    breadcrumb: 'About Us',
+    keywords:
+      'A-H Grass and Silage branches, Cattle Colony Road 7 Gujar Chowk, Super Highway Memon Goth Sulangi Stop, Karachi dairy fodder supplier',
   },
   export: {
     title: 'Export Grass: Rhodes Grass & Corn Silage – A-H Pakistan',
     description:
       'Export grass from Pakistan: A-grade Rhodes grass hay (Chloris gayana, <12% moisture) & Corn Silage in compressed bales, 40ft container loading, EX-FARM & CNF.',
     path: '/export',
+    breadcrumb: 'Export Grass',
+    keywords:
+      'export grass Pakistan, Rhodes grass hay export Pakistan, Chloris gayana exporter Karachi, corn silage export Pakistan, 40ft container hay loading, EX-FARM CNF Rhodes grass',
   },
   admin: {
     title: 'Owner Admin Panel – A-H Grass & Silage',
     description: 'Manage daily mandi rates, product prices, customer orders, and bills.',
     path: '/admin',
+    breadcrumb: 'Admin',
+    keywords: 'admin',
+    robots: 'noindex, nofollow',
   },
 };
 

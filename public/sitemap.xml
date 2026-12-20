@@ -1,57 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ahgrassandsilage.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/src/assets/images/hero_grass_pasture_1797787816900.jpg</image:loc>
+      <image:title>A-H Grass &amp; Silage Karachi — Dairy Cattle Fodder &amp; Pasture</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/assets/aistudio/image_8a951ee1.png</image:loc>
+      <image:title>A-H Grass &amp; Silage Official Banner — Cattle Colony &amp; Memon Goth Karachi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ahgrassandsilage.com/mandi-rate</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://ahgrassandsilage.com/products</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ahgrassandsilage.com/export</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/src/assets/images/product_road_grass_1797787816242.jpg</image:loc>
+      <image:title>Export-Grade Sun-Cured Rhodes Grass Hay (Chloris gayana) from Pakistan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/src/assets/images/product_silage_bales_1797787817749.jpg</image:loc>
+      <image:title>Export-Grade A-Quality Corn Silage Bales from Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ahgrassandsilage.com/products</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/src/assets/images/product_silage_bales_1797787817749.jpg</image:loc>
+      <image:title>A-Quality Corn Silage Bundles (60kg, 80kg, 90kg &amp; Bori) in Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/src/assets/images/product_road_grass_1797787816242.jpg</image:loc>
+      <image:title>Sun-Cured Rhodes Grass Hay Bundle (80kg) in Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/src/assets/images/maize_grass_field_1797790591633.jpg</image:loc>
+      <image:title>Pure Maize Grass (Makai ki Kuttar) 36kg Mun Bag in Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/src/assets/images/mix_maize_field_1797797688178.jpg</image:loc>
+      <image:title>Mix Grass (Mix Kuttar — Napier and Maize Grass) 36kg Mun Bag in Karachi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ahgrassandsilage.com/order</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://ahgrassandsilage.com/whatsapp</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ahgrassandsilage.com/about</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/assets/aistudio/image_8a951ee1.png</image:loc>
+      <image:title>A-H Grass &amp; Silage Official Branch Information Banner</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ahgrassandsilage.com/bill</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://ahgrassandsilage.com/tools</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://ahgrassandsilage.com/about</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>

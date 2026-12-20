@@ -18,6 +18,16 @@ async function startServer() {
 
   app.use(express.json({ limit: '256kb' }));
 
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    if (req.path.startsWith('/admin') || req.path.startsWith('/api/')) {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+    next();
+  });
+
   app.all('/api/nutrition', (req, res) => {
     void nutritionHandler(req, res);
   });

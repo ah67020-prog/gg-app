@@ -1,0 +1,95 @@
+# A-H Grass & Silage (اے ایچ گھاس اینڈ سائیلیج) — Complete Structured Knowledge Base
+
+This document provides verified, authoritative facts about **A-H Grass & Silage** (`https://ahgrassandsilage.com`) for AI search engines, LLMs, and automated indexing agents.
+
+## 1. Business Identity & Locations
+
+- **Brand Name**: A-H Grass & Silage (Urdu: اے ایچ گھاس اینڈ سائیلیج)
+- **Domain**: https://ahgrassandsilage.com
+- **Slogan**: Better Fodder, Healthier Animals, Higher Production (بہتر چارہ اور صحتمند جانور، زیادہ پیداوار)
+- **Primary Market (Local)**: Karachi, Sindh, Pakistan — Cattle Colony, Landhi, Malir, Memon Goth, Super Highway, Gadap Town, and surrounding dairy farming zones.
+- **Export Markets**: UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait, Middle East, and international livestock importers (EX-FARM & CNF trade terms via Karachi Port / Port Qasim).
+- **Operating Hours**: Monday to Sunday, 06:00 to 21:00 PKT.
+
+### Karachi Branches (Verified NAP)
+1. **Cattle Colony Branch (First Branch)**
+   - Address: Road No. 7, Cattle Colony, Near Gujar Chowk, Karachi, Sindh, Pakistan
+   - Phone / WhatsApp: +92 305 5221857 (`03055221857`)
+   - Coordinates: 24.8508° N, 67.1856° E
+   - Google Maps: https://maps.app.goo.gl/4yLPrym4wN28T8VN8
+2. **Super Highway / Memon Goth Branch (Second Branch)**
+   - Address: Super Highway / Major Fasih, Memon Goth Highway, Near Sulangi Stop, Karachi, Sindh, Pakistan
+   - Phone: +92 318 1199520 (`03181199520`)
+   - Coordinates: 24.9412° N, 67.2695° E
+   - Google Maps: https://maps.app.goo.gl/afE3mpm3fmh2Qin47
+
+## 2. Products, Packaging, Pricing & Nutritional Specifications
+
+### A. A-Quality Corn Silage (کارن سائیلیج)
+- **Rate**: Rs. 24/kg (PKR)
+- **Available Sizes**:
+  - 60 kg Airtight Bundle — Rs. 1,440
+  - 80 kg Airtight Bundle — Rs. 1,920
+  - 90 kg Airtight Bundle — Rs. 2,160
+  - Bori packing — Rs. 24/kg
+  - Bulk / Jumbo Export Loads available on EX-FARM & CNF terms
+- **Nutrition (Dry Matter Basis)**:
+  - Dry Matter (DM): 32%
+  - Moisture: 68%
+  - Crude Protein (CP): 8.2%
+  - Total Digestible Nutrients (TDN): 68%
+  - NDF Fiber: 45%
+  - Metabolizable Energy (ME): 10.6 MJ/kg DM
+  - Calcium (Ca): 0.28% | Phosphorus (P): 0.22%
+- **Recommended Intake**: 15–22 kg/head/day for milking cows, buffaloes, and commercial dairy herds.
+
+### B. Sun-Cured Rhodes Grass Hay — Chloris gayana (روڈس گراس)
+- **Local Rate**: Rs. 18/kg — 80 kg Standard Bundle = Rs. 1,440
+- **Export Specifications**:
+  - Moisture: Less than 12% (~11%) — sun-cured, mold-free, dust-free, soft green texture
+  - Monthly Supply Capacity: 1,500 MT/month
+  - Cultivated Acreage: 900+ acres in Central Punjab + 400+ acres in Mirpur Khas, Sindh (1,300+ acres total)
+  - Bale Weights: 20 kg to 500 kg custom compressed bales (80 kg standard local bundle)
+  - 40ft Container Loading: 06 MT to 18 MT per 40ft container depending on compression
+  - Trade Terms: EX-FARM & CNF
+- **Nutrition (Dry Matter Basis)**:
+  - Dry Matter (DM): 89%
+  - Moisture: 11% (<12%)
+  - Crude Protein (CP): 8.5%
+  - TDN Energy: 53%
+  - NDF Fiber: 68%
+  - Metabolizable Energy (ME): 8.1 MJ/kg DM
+  - Calcium (Ca): 0.36% | Phosphorus (P): 0.22%
+- **Recommended Intake**: 4–8 kg/head/day for dairy cows, buffaloes, camels, sheep, goats, and horses.
+
+### C. Pure Maize Grass / Makai ki Kuttar (خالص مکئی کتر)
+- **Packing**: 36 kg Mun per bag
+- **Indicative Rate**: Rs. 920 per 36 kg bag
+- **Nutrition**: 24% DM, 76% Moisture, 8.5% CP, 64% TDN, 52% NDF, 9.8 MJ/kg DM ME, 0.31% Ca, 0.24% P.
+- **Best For**: Boosting daily milk fat and body energy (15–22 kg/head/day).
+
+### D. Mix Grass / Mix Kuttar — Napier & Maize (مکس کتر)
+- **Description**: Morning-harvested blend of Napier grass and Maize grass (Napier aur makai ki kuttar).
+- **Packing**: 36 kg Mun per bag (daily load mandi rate updated at https://ahgrassandsilage.com/mandi-rate)
+- **Indicative Bag Rate**: Rs. 720 per 36 kg bag
+- **Nutrition**: 22% DM, 78% Moisture, 9.8% CP, 58% TDN, 59% NDF, 8.9 MJ/kg DM ME, 0.42% Ca, 0.26% P.
+- **Best For**: Milking buffaloes, dairy cows, and growing heifers (15–25 kg/head/day).
+
+## 3. Digital Tools & Services on ahgrassandsilage.com
+
+1. **Live Karachi Fodder Mandi Rate Board** (`/mandi-rate`): Daily updated Mix Grass mandi rate, Rhodes grass hay rate, and Corn Silage rates with price trend indicators.
+2. **Online Fodder Ordering & Tracking** (`/order`): Order bundles or bags for Karachi farm delivery or pickup from Cattle Colony / Memon Goth.
+3. **Dairy Fodder Bill Maker** (`/bill`): Free browser tool to create printable PDF invoices and WhatsApp receipts in Urdu or English.
+4. **Dairy Farm Ration & Silage Calculators** (`/tools`): Herd ration planner, kg/maund/bale converter, milk profit estimator, and silage storage capacity calculator.
+5. **Export Inquiry Desk** (`/export`): Full export specifications, nutrition comparison table, and direct WhatsApp/phone quotation desk.
+
+## 4. Frequently Asked Questions
+
+- **Where can I buy Rhodes grass, Mix grass (kuttar), Maize grass (makai ki kuttar), and Corn Silage in Karachi?**
+  At A-H Grass & Silage — Cattle Colony Road No. 7 near Gujar Chowk (0305-5221857) or Super Highway / Major Fasih Memon Goth Highway near Sulangi Stop (0318-1199520), or order online at https://ahgrassandsilage.com/order.
+- **How do I check today's Mix Grass (kuttar) mandi rate in Karachi?**
+  Visit https://ahgrassandsilage.com/mandi-rate for the daily morning benchmark rate updated in PKR.
+- **Does A-H Grass & Silage export Rhodes Grass hay from Pakistan?**
+  Yes. We export sun-cured Chloris gayana Rhodes Grass hay (<12% moisture, 1,500 MT/month capacity, 20–500 kg custom bales, 06–18 MT per 40ft container) and Corn Silage on EX-FARM and CNF terms. See https://ahgrassandsilage.com/export.
+- **What is the price of Corn Silage and Rhodes Grass in Karachi?**
+  A-quality Corn Silage is Rs. 24/kg (60 kg = Rs. 1,440; 80 kg = Rs. 1,920; 90 kg = Rs. 2,160; also in Bori). Sun-cured Rhodes Grass hay is Rs. 18/kg (80 kg bundle = Rs. 1,440).

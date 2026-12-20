@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import {
   FileText,
   MessageCircle,
@@ -9,11 +10,13 @@ import {
   TrendingUp,
   TrendingDown,
   ShoppingCart,
+  HelpCircle,
 } from 'lucide-react';
 import {
   ASSET_PATHS,
   BRANCHES,
   OFFICIAL_WHATSAPP_URL,
+  PAGE_SEO,
   getBranchMapsUrl,
   formatPkr,
   type Lang,
@@ -37,6 +40,45 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
   const ArrowIcon = isUr ? ArrowLeft : ArrowRight;
   const featuredMandi = mandiRates.find((r) => r.isFeatured) || mandiRates[0];
   const mandiDiff = featuredMandi ? featuredMandi.ratePkr - featuredMandi.previousRatePkr : 0;
+
+  const handleLinkNav = (
+    event: MouseEvent<HTMLAnchorElement>,
+    target: PageId,
+    category?: ProductCategory
+  ) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onNavigate(target, category);
+  };
+
+  const homeFaqs = [
+    {
+      qEn: 'Where can I buy Rhodes grass, Mix grass (kuttar), Maize grass (makai ki kuttar), and silage in Karachi?',
+      qUr: 'کراچی میں روڈس گراس، مکس کتر، مکئی کتر اور سائیلیج کہاں سے خریدیں؟',
+      aEn: 'A-H Grass & Silage supplies sun-cured Rhodes grass hay (80 kg bundle, Rs. 18/kg), Mix grass (Napier & Maize kuttar, 36 kg mun/bag), Pure Maize grass (makai ki kuttar), and A-quality Corn Silage (60/80/90 kg bundles & Bori, Rs. 24/kg) from Cattle Colony Road No. 7 (03055221857) and Super Highway / Major Fasih Memon Goth Highway (03181199520).',
+      aUr: 'اے ایچ گھاس اینڈ سائیلیج کیٹل کالونی روڈ نمبر 7 (03055221857) اور سپر ہائی وے / میجر فصیح میمن گوٹھ ہائی وے (03181199520) سے روڈس گراس (80 کلو بنڈل، 18 روپے/کلو)، مکس کتر، خالص مکئی کتر (36 کلو من فی بیگ) اور اے کوالٹی سائیلیج (60/80/90 کلو بنڈل اور بوری، 24 روپے/کلو) فراہم کرتا ہے۔',
+    },
+    {
+      qEn: "How do I check today's Mix Grass (kuttar) mandi rate in Karachi?",
+      qUr: 'کراچی میں آج کا مکس کتر منڈی ریٹ کیسے چیک کریں؟',
+      aEn: 'Visit our live Mandi Rate page at ahgrassandsilage.com/mandi-rate to see the daily morning Mix Grass (mix kuttar) benchmark rate, Rhodes grass hay price, and silage bundle rates in PKR.',
+      aUr: 'روزانہ صبح کا تازہ مکس کتر منڈی ریٹ، روڈس گراس اور سائیلیج ریٹ جاننے کے لیے ahgrassandsilage.com/mandi-rate دیکھیں یا واٹس ایپ پر میسج کریں۔',
+    },
+    {
+      qEn: 'Can I order fodder online or get a printed dairy farm bill?',
+      qUr: 'کیا آن لائن چارہ آرڈر اور ڈیری فارم بل بنایا جا سکتا ہے؟',
+      aEn: 'Yes. Place farm delivery or branch pickup orders on ahgrassandsilage.com/order, and use our free Bill Maker at ahgrassandsilage.com/bill for printable PDF invoices and WhatsApp receipts.',
+      aUr: 'جی ہاں۔ آپ ahgrassandsilage.com/order سے آن لائن آرڈر کر سکتے ہیں اور ahgrassandsilage.com/bill پر مفت PDF بل اور واٹس ایپ رسید بنا سکتے ہیں۔',
+    },
+    {
+      qEn: 'Does A-H Grass & Silage export Rhodes Grass hay and Corn Silage from Pakistan?',
+      qUr: 'کیا اے ایچ گھاس اینڈ سائیلیج پاکستان سے روڈس گراس اور کارن سائیلیج ایکسپورٹ کرتا ہے؟',
+      aEn: 'Yes. We export sun-cured Rhodes Grass hay (Chloris gayana, <12% moisture, 1,500 MT/month capacity, 06–18 MT per 40ft container) and A-quality Corn Silage on EX-FARM and CNF terms. See ahgrassandsilage.com/export.',
+      aUr: 'جی ہاں۔ ہم 12% سے کم نمی والا روڈس گراس (1,500 ٹن ماہانہ صلاحیت، 06 تا 18 ٹن فی 40 فٹ کنٹینر) اور اے کوالٹی کارن سائیلیج EX-FARM اور CNF شرائط پر ایکسپورٹ کرتے ہیں۔ تفصیلات ahgrassandsilage.com/export پر دیکھیں۔',
+    },
+  ];
 
   const flagship = [
     {
@@ -76,6 +118,7 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
           src={ASSET_PATHS.heroPasture}
           alt="Holstein dairy cow grazing in a vibrant emerald green grass pasture"
           loading="eager"
+          fetchPriority="high"
           fallbackLabel={COPY.brandName[lang]}
           className={`pasture-breeze absolute inset-0 w-full h-full object-cover object-[76%_68%] sm:object-[74%_68%] brightness-[1.06] contrast-[1.05] saturate-[1.08] ${
             isUr ? '-scale-x-100' : ''
@@ -102,23 +145,23 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => onNavigate('order')}
+              <a
+                href={PAGE_SEO.order.path}
+                onClick={(e) => handleLinkNav(e, 'order')}
                 className="btn-3d-gold min-h-[48px] px-6 py-3 rounded-xl font-bold text-sm sm:text-base inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <ShoppingCart className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{COPY.ctaOrder[lang]}</span>
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('bill')}
+              <a
+                href={PAGE_SEO.bill.path}
+                onClick={(e) => handleLinkNav(e, 'bill')}
                 className="btn-3d-green min-h-[48px] px-5 py-3 rounded-xl font-bold text-sm sm:text-base text-white inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{COPY.ctaBill[lang]}</span>
-              </button>
+              </a>
 
               <a
                 href={OFFICIAL_WHATSAPP_URL}
@@ -173,21 +216,21 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('mandi')}
+              <a
+                href={PAGE_SEO.mandi.path}
+                onClick={(e) => handleLinkNav(e, 'mandi')}
                 className="btn-3d-gold min-h-[44px] px-5 rounded-xl font-bold text-sm inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <span>{COPY.mandiViewAll[lang]}</span>
                 <ArrowIcon className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('order')}
-                className="min-h-[44px] px-4 rounded-xl bg-white/14 hover:bg-white/24 border border-white/25 text-white text-sm font-semibold whitespace-nowrap cursor-pointer"
+              </a>
+              <a
+                href={PAGE_SEO.order.path}
+                onClick={(e) => handleLinkNav(e, 'order')}
+                className="min-h-[44px] px-4 rounded-xl bg-white/14 hover:bg-white/24 border border-white/25 text-white text-sm font-semibold inline-flex items-center whitespace-nowrap cursor-pointer"
               >
                 {COPY.ctaOrder[lang]}
-              </button>
+              </a>
             </div>
           </div>
         </section>
@@ -202,22 +245,22 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
             </h2>
             <p className="text-sm sm:text-base text-[#3b5e42]">{COPY.flagshipSub[lang]}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('products')}
+          <a
+            href={PAGE_SEO.products.path}
+            onClick={(e) => handleLinkNav(e, 'products')}
             className="text-sm font-semibold text-[#147425] hover:text-[#0b3a15] inline-flex items-center gap-1 self-start sm:self-auto whitespace-nowrap cursor-pointer"
           >
             <span>{COPY.ctaExploreProducts[lang]}</span>
             <ArrowIcon className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
           {flagship.map((item) => (
-            <button
+            <a
               key={item.key}
-              type="button"
-              onClick={() => onNavigate('products', item.key)}
+              href={PAGE_SEO.products.path}
+              onClick={(e) => handleLinkNav(e, 'products', item.key)}
               className="card-3d rounded-3xl overflow-hidden text-start flex flex-col cursor-pointer group"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ebf7e4]">
@@ -241,7 +284,7 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
                   {isUr ? item.noteUr : item.noteEn}
                 </p>
               </div>
-            </button>
+            </a>
           ))}
         </div>
       </section>
@@ -292,14 +335,14 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
             </h2>
             <p className="text-sm sm:text-base text-[#3b5e42]">{COPY.branchesSub[lang]}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('about')}
+          <a
+            href={PAGE_SEO.about.path}
+            onClick={(e) => handleLinkNav(e, 'about')}
             className="text-sm font-semibold text-[#147425] hover:text-[#0b3a15] inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap cursor-pointer"
           >
             <Info className="w-4 h-4" aria-hidden="true" />
             <span>{isUr ? 'ہمارے بارے میں' : 'About & Poster'}</span>
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -348,6 +391,28 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
                 </a>
               </div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SEO & GEO FAQ Section (matches FAQPage Schema.org structured data) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="flex items-center gap-2.5">
+          <HelpCircle className="w-6 h-6 text-[#147425]" aria-hidden="true" />
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0b3a15]">
+            {isUr ? 'عام سوالات (کراچی چارہ و سائیلیج)' : 'Frequently Asked Questions'}
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {homeFaqs.map((faq) => (
+            <article key={faq.qEn} className="card-3d rounded-2xl p-5 space-y-2">
+              <h3 className="text-sm sm:text-base font-bold text-[#0b3a15]">
+                {isUr ? faq.qUr : faq.qEn}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#436449] leading-relaxed">
+                {isUr ? faq.aUr : faq.aEn}
+              </p>
+            </article>
           ))}
         </div>
       </section>

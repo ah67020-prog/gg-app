@@ -109,20 +109,63 @@ export default function App() {
     }
   }, [lang]);
 
-  // Dynamic per-page SEO title & meta description for Google / social sharing
+  // Dynamic per-page SEO metadata, hreflang, robots & BreadcrumbList JSON-LD for Google / AI Search / social sharing
   useEffect(() => {
     const seo = PAGE_SEO[page];
+    const fullUrl = `https://ahgrassandsilage.com${seo.path}`;
     document.title = seo.title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', seo.description);
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', seo.title);
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', seo.description);
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', `https://ahgrassandsilage.com${seo.path}`);
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', seo.description);
+    setMeta('meta[name="keywords"]', seo.keywords);
+    setMeta(
+      'meta[name="robots"]',
+      seo.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
+    setMeta('meta[property="og:title"]', seo.title);
+    setMeta('meta[property="og:description"]', seo.description);
+    setMeta('meta[property="og:url"]', fullUrl);
+    setMeta('meta[name="twitter:title"]', seo.title);
+    setMeta('meta[name="twitter:description"]', seo.description);
+
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', `https://ahgrassandsilage.com${seo.path}`);
+    if (canonical) canonical.setAttribute('href', fullUrl);
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => {
+      el.setAttribute('href', fullUrl);
+    });
+
+    const breadcrumbId = 'ah-route-breadcrumb-jsonld';
+    const existingBreadcrumb = document.getElementById(breadcrumbId);
+    if (existingBreadcrumb) existingBreadcrumb.remove();
+
+    if (page !== 'home' && page !== 'admin') {
+      const script = document.createElement('script');
+      script.id = breadcrumbId;
+      script.type = 'application/ld+json';
+      script.text = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://ahgrassandsilage.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: seo.breadcrumb,
+            item: fullUrl,
+          },
+        ],
+      });
+      document.head.appendChild(script);
+    }
   }, [page]);
 
   useEffect(() => {

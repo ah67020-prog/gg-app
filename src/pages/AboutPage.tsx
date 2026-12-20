@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Package,
+  Clock,
 } from 'lucide-react';
 import {
   ASSET_PATHS,
@@ -301,6 +302,52 @@ export function AboutPage({ lang }: AboutPageProps) {
           ))}
         </div>
       </div>
+
+      {/* Service Areas, Export Reach & Business Hours (GBP / Local SEO Alignment) */}
+      <section className="card-3d rounded-3xl p-6 sm:p-8 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+              {isUr ? 'بزنس پروفائل اور سروس ایریاز' : 'Verified Business Profile & Service Areas'}
+            </p>
+            <h2 className="text-2xl font-bold text-[#0b3a15]">
+              {isUr
+                ? 'کراچی ڈلیوری ایریاز، ایکسپورٹ ممالک اور اوقات کار'
+                : 'Karachi Supply Zones, Export Destinations & Hours'}
+            </h2>
+          </div>
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#ebf7e4] border border-[#cde4c0] text-xs font-bold text-[#0b3a15] self-start sm:self-auto">
+            <Clock className="w-4 h-4 text-[#147425] shrink-0" aria-hidden="true" />
+            <span>
+              {isUr ? 'روزانہ صبح 6:00 تا رات 9:00 بجے' : 'Open Daily · 6:00 AM – 9:00 PM PKT'}
+            </span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-2xl bg-[#f4faf1] border border-[#d8eccf] p-5 space-y-2.5">
+            <h3 className="text-sm font-bold text-[#0b3a15]">
+              {isUr ? 'کراچی لوکل ڈلیوری اور پک اپ ایریاز' : 'Karachi Local Delivery & Pickup Zones'}
+            </h3>
+            <p className="text-xs text-[#436449] leading-relaxed">
+              {isUr
+                ? 'کیٹل کالونی (لانڈھی)، میمن گوٹھ، سپر ہائی وے، ملیر، گڈاپ ٹاؤن، بن قاسم، شاہ لطیف ٹاؤن اور کورنگی کے تمام ڈیری فارمز کے لیے روزانہ تازہ چارہ، مکس کتر، مکئی کتر، روڈس گراس اور کارن سائیلیج کی سپلائی۔'
+                : 'Daily fresh fodder, Mix Grass (kuttar), Pure Maize Grass (makai ki kuttar), Rhodes Grass hay, and Corn Silage supply across Cattle Colony (Landhi), Memon Goth, Super Highway, Malir, Gadap Town, Bin Qasim, Shah Latif Town, and Korangi.'}
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-[#f4faf1] border border-[#d8eccf] p-5 space-y-2.5">
+            <h3 className="text-sm font-bold text-[#0b3a15]">
+              {isUr ? 'بین الاقوامی ایکسپورٹ (EX-FARM اور CNF)' : 'International Export Markets (EX-FARM & CNF)'}
+            </h3>
+            <p className="text-xs text-[#436449] leading-relaxed">
+              {isUr
+                ? 'کراچی پورٹ اور پورٹ قاسم کے ذریعے متحدہ عرب امارات (UAE)، سعودی عرب، قطر، عمان، بحرین اور کویت کے لیے 40 فٹ کنٹینر میں روڈس گراس (نمی 12% سے کم) اور کارن سائیلیج کی برآمد۔'
+                : 'Containerized 40ft shipments of sun-cured Rhodes Grass Hay (<12% moisture, 1,500 MT/month) and Corn Silage via Karachi Port & Port Qasim to UAE, Saudi Arabia, Qatar, Oman, Bahrain, and Kuwait.'}
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Benefits summary */}
       <div className="card-3d rounded-3xl p-6 sm:p-8 space-y-5">
