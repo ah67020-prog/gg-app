@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import {
   Droplets,
   Gauge,
@@ -16,26 +16,113 @@ import {
   CheckCircle2,
   FileText,
   HelpCircle,
+  Send,
 } from 'lucide-react';
 import {
   ASSET_PATHS,
   BRANCHES,
   OFFICIAL_WHATSAPP_URL,
+  buildOfficialWhatsAppUrl,
   formatPkr,
   type Lang,
   type PageId,
 } from '../data/catalog.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
 
+export type ExportFocus = 'all' | 'corn-silage' | 'rhodes-grass';
+
 interface ExportPageProps {
   lang: Lang;
+  focus?: ExportFocus;
+  onSelectFocus?: (next: ExportFocus) => void;
   onNavigate: (page: PageId) => void;
 }
 
 const EXPORT_SCHEMA_ID = 'ah-export-page-jsonld';
 
-export function ExportPage({ lang, onNavigate }: ExportPageProps) {
+export function ExportPage({
+  lang,
+  focus = 'all',
+  onSelectFocus,
+  onNavigate,
+}: ExportPageProps) {
   const isUr = lang === 'ur';
+
+  // B2B Export RFQ (Request for Quote) state
+  const [rfqName, setRfqName] = useState('');
+  const [rfqCompany, setRfqCompany] = useState('');
+  const [rfqPort, setRfqPort] = useState('');
+  const [rfqProduct, setRfqProduct] = useState<'Corn Silage Export' | 'Rhodes Grass Hay Export' | 'Both Corn Silage & Rhodes Grass'>(
+    focus === 'corn-silage'
+      ? 'Corn Silage Export'
+      : focus === 'rhodes-grass'
+        ? 'Rhodes Grass Hay Export'
+        : 'Both Corn Silage & Rhodes Grass'
+  );
+  const [rfqContainers, setRfqContainers] = useState('1 × 40ft HQ Container');
+  const [rfqTerms, setRfqTerms] = useState<'CNF' | 'FOB Karachi' | 'EX-FARM' | 'CIF'>('CNF');
+  const [rfqContact, setRfqContact] = useState('');
+  const [rfqNotes, setRfqNotes] = useState('');
+  const [rfqSubmitted, setRfqSubmitted] = useState(false);
+
+  const handleFocusLink = (event: MouseEvent<HTMLAnchorElement>, next: ExportFocus) => {
+    if (!onSelectFocus || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onSelectFocus(next);
+  };
+
+  const handleRfqSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!rfqName.trim() || !rfqContact.trim()) return;
+
+    const waLines = [
+      '🌍 *B2B Export Quote Request (RFQ) — A-H Grass & Silage*',
+      `Buyer Name: ${rfqName.trim()}`,
+      rfqCompany.trim() ? `Company / Country: ${rfqCompany.trim()}` : '',
+      `Contact (WhatsApp / Email): ${rfqContact.trim()}`,
+      `Product: ${rfqProduct}`,
+      `Quantity: ${rfqContainers}`,
+      `Trade Terms: ${rfqTerms}`,
+      rfqPort.trim() ? `Destination Port: ${rfqPort.trim()}` : '',
+      rfqNotes.trim() ? `Notes: ${rfqNotes.trim()}` : '',
+    ].filter(Boolean);
+
+    const waText = waLines.join('\n');
+    window.open(buildOfficialWhatsAppUrl(waText), '_blank', 'noreferrer');
+
+    try {
+      await fetch('/api/order-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderNo: `RFQ-${Date.now().toString().slice(-6)}`,
+          branchId: 'branch2',
+          branchLabel: 'AH Export Grass — International Export Desk',
+          deliveryType: 'delivery',
+          customerName: `${rfqName.trim()}${rfqCompany.trim() ? ` (${rfqCompany.trim()})` : ''}`,
+          customerPhone: rfqContact.trim(),
+          customerAddress: rfqPort.trim() || 'International Export Inquiry',
+          paymentMethod: rfqTerms,
+          items: [
+            {
+              name: `${rfqProduct} — ${rfqContainers}`,
+              unit: `${rfqTerms} · Export RFQ`,
+              quantity: 1,
+              rate: 0,
+            },
+          ],
+          totalAmount: 0,
+          notes: rfqNotes.trim(),
+          source: 'whatsapp_order',
+        }),
+      });
+    } catch {
+      // Non-blocking
+    }
+    setRfqSubmitted(true);
+  };
 
   // Inject dynamic Schema.org Product + FAQPage structured data for Export Grass ranking
   useEffect(() => {
@@ -351,10 +438,54 @@ export function ExportPage({ lang, onNavigate }: ExportPageProps) {
             </p>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight">
-              {isUr
-                ? 'ایکسپورٹ روڈس گراس اور کارن سائیلیج'
-                : 'Export Rhodes Grass Hay & Corn Silage from Pakistan'}
+              {focus === 'corn-silage'
+                ? isUr
+                  ? 'پاکستان سے کارن سائیلیج ایکسپورٹ (40 فٹ HQ کنٹینر)'
+                  : 'Corn Silage Export from Pakistan — Bulk 40ft HQ Containers'
+                : focus === 'rhodes-grass'
+                  ? isUr
+                    ? 'پاکستان سے روڈس گراس ایکسپورٹ (Chloris gayana · کم نمی)'
+                    : 'Rhodes Grass Hay Export from Pakistan (Chloris gayana)'
+                  : isUr
+                    ? 'ایکسپورٹ روڈس گراس اور کارن سائیلیج'
+                    : 'Export Rhodes Grass Hay & Corn Silage from Pakistan'}
             </h1>
+
+            <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs font-bold">
+              <a
+                href="/export"
+                onClick={(e) => handleFocusLink(e, 'all')}
+                className={`px-3 py-1.5 rounded-lg border transition-colors ${
+                  focus === 'all'
+                    ? 'bg-[#ffe05a] text-[#0b2e10] border-[#ffe05a]'
+                    : 'bg-white/10 text-white border-white/25 hover:bg-white/20'
+                }`}
+              >
+                {isUr ? 'تمام ایکسپورٹ' : 'All Export'}
+              </a>
+              <a
+                href="/corn-silage-export"
+                onClick={(e) => handleFocusLink(e, 'corn-silage')}
+                className={`px-3 py-1.5 rounded-lg border transition-colors ${
+                  focus === 'corn-silage'
+                    ? 'bg-[#ffe05a] text-[#0b2e10] border-[#ffe05a]'
+                    : 'bg-white/10 text-white border-white/25 hover:bg-white/20'
+                }`}
+              >
+                {isUr ? 'کارن سائیلیج ایکسپورٹ' : 'Corn Silage Export (HS 2308)'}
+              </a>
+              <a
+                href="/rhodes-grass-export"
+                onClick={(e) => handleFocusLink(e, 'rhodes-grass')}
+                className={`px-3 py-1.5 rounded-lg border transition-colors ${
+                  focus === 'rhodes-grass'
+                    ? 'bg-[#ffe05a] text-[#0b2e10] border-[#ffe05a]'
+                    : 'bg-white/10 text-white border-white/25 hover:bg-white/20'
+                }`}
+              >
+                {isUr ? 'روڈس گراس ایکسپورٹ' : 'Rhodes Grass Export (HS 1214)'}
+              </a>
+            </div>
 
             <p className="text-sm sm:text-base text-white/90 max-w-2xl leading-relaxed">
               {isUr
@@ -702,6 +833,243 @@ export function ExportPage({ lang, onNavigate }: ExportPageProps) {
             </tbody>
           </table>
         </div>
+      </section>
+
+      {/* B2B Commercial Export Specifications (HS Codes, 40ft HQ Container, MOQ, LC/TT, GCC Ports) */}
+      <section className="card-3d rounded-3xl p-6 sm:p-8 space-y-5">
+        <div className="space-y-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+            {isUr
+              ? 'بین الاقوامی تجارتی تفصیلات (HS کوڈ، کنٹینر اور شرائط)'
+              : 'B2B Commercial Export Specifications · GCC & Global Ports'}
+          </p>
+          <h2 className="text-2xl font-extrabold text-[#0b3a15]">
+            {isUr
+              ? 'ایکسپورٹ کنٹینر لوڈنگ، HS کوڈ اور تجارتی شرائط'
+              : 'Container Loading, HS Codes, Shelf Life & Trade Terms'}
+          </h2>
+        </div>
+
+        <div className="overflow-x-auto scroll-touch">
+          <table className="w-full text-sm border-collapse min-w-[600px]">
+            <thead>
+              <tr className="border-b-2 border-[#cde4c0] text-[#0b3a15]">
+                <th className="py-3 px-4 text-start font-bold">
+                  {isUr ? 'تجارتی پیرامیٹر' : 'Export Parameter'}
+                </th>
+                <th className="py-3 px-4 text-start font-bold">
+                  {isUr ? 'کارن سائیلیج ایکسپورٹ' : 'Corn Silage Export'}
+                </th>
+                <th className="py-3 px-4 text-start font-bold">
+                  {isUr ? 'روڈس گراس ایکسپورٹ' : 'Rhodes Grass Hay Export'}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#e4f0dc] text-[#2f4f35]">
+              {[
+                {
+                  param: isUr ? 'HS کوڈ (کسٹمز)' : 'HS Code (Customs)',
+                  silage: '2308.00 / 2308.90',
+                  rhodes: '1214.90 (Chloris gayana)',
+                },
+                {
+                  param: isUr ? 'کنٹینر اور MOQ' : 'Container & MOQ',
+                  silage: '40ft High Cube (HQ) · 22–24 MT (FCL)',
+                  rhodes: '40ft High Cube (HQ) · 06–18 MT (FCL)',
+                },
+                {
+                  param: isUr ? 'ایکسپورٹ بیل / پیکنگ' : 'Export Bale Packing',
+                  silage: '750–850 kg Jumbo Wrapped Bales & 60/80/90 kg Bundles',
+                  rhodes: '20 kg – 500 kg High-Density Compressed Bales',
+                },
+                {
+                  param: isUr ? 'محفوظ مدت (Shelf Life)' : 'Airtight Shelf Life',
+                  silage: 'Up to 24–36 Months (Multi-layer UV Seal)',
+                  rhodes: '12–24 Months (Dry <12% Moisture)',
+                },
+                {
+                  param: isUr ? 'تجارتی و ادائیگی شرائط' : 'Incoterms & Payment',
+                  silage: 'EX-FARM · FOB Karachi · CNF / CIF (L/C & T/T)',
+                  rhodes: 'EX-FARM · FOB Karachi · CNF / CIF (L/C & T/T)',
+                },
+                {
+                  param: isUr ? 'لیب و سرٹیفکیٹس' : 'Compliance & Docs',
+                  silage: 'DPP Phytosanitary · ISPM-15 · SGS Lab Option · Certificate of Origin · B/L',
+                  rhodes: 'DPP Phytosanitary · ISPM-15 · SGS Lab Option · Certificate of Origin · B/L',
+                },
+                {
+                  param: isUr ? 'پورٹ اور GCC مارکیٹس' : 'Dispatch & GCC Ports',
+                  silage: 'Karachi Port / Port Qasim → UAE (Jebel Ali), KSA (Dammam/Jeddah), Qatar, Oman, Kuwait, Bahrain',
+                  rhodes: 'Karachi Port / Port Qasim → UAE (Jebel Ali), KSA (Dammam/Jeddah), Qatar, Oman, Kuwait, Bahrain',
+                },
+              ].map((row) => (
+                <tr key={row.param}>
+                  <td className="py-3 px-4 font-semibold text-[#0b3a15]">{row.param}</td>
+                  <td className="py-3 px-4">{row.silage}</td>
+                  <td className="py-3 px-4">{row.rhodes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Inline B2B Export RFQ (Request for Quote) Form */}
+      <section id="export-rfq" className="card-3d rounded-3xl p-6 sm:p-8 space-y-5 scroll-mt-24">
+        <div className="space-y-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+            {isUr ? 'فوری ایکسپورٹ کوٹیشن فارم (RFQ)' : 'Direct B2B Export Quote (RFQ)'}
+          </p>
+          <h2 className="text-2xl font-extrabold text-[#0b3a15]">
+            {isUr
+              ? 'کنٹینر ریٹ (FOB / CNF / EX-FARM) حاصل کریں'
+              : 'Request Container Pricing (FOB Karachi / CNF / EX-FARM)'}
+          </h2>
+        </div>
+
+        <form onSubmit={handleRfqSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <label className="space-y-1">
+            <span className="text-xs font-semibold text-[#35573c]">
+              {isUr ? 'آپ کا نام *' : 'Your Name *'}
+            </span>
+            <input
+              type="text"
+              required
+              value={rfqName}
+              onChange={(e) => setRfqName(e.target.value)}
+              placeholder={isUr ? 'خریدار کا نام' : 'Buyer / Procurement Manager'}
+              className="w-full h-11 px-3.5 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+            />
+          </label>
+
+          <label className="space-y-1">
+            <span className="text-xs font-semibold text-[#35573c]">
+              {isUr ? 'کمپنی اور ملک' : 'Company & Country'}
+            </span>
+            <input
+              type="text"
+              value={rfqCompany}
+              onChange={(e) => setRfqCompany(e.target.value)}
+              placeholder="e.g. Al-Noor Dairy, UAE"
+              className="w-full h-11 px-3.5 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+            />
+          </label>
+
+          <label className="space-y-1">
+            <span className="text-xs font-semibold text-[#35573c]">
+              {isUr ? 'واٹس ایپ / فون / ای میل *' : 'WhatsApp / Phone / Email *'}
+            </span>
+            <input
+              type="text"
+              required
+              dir="ltr"
+              value={rfqContact}
+              onChange={(e) => setRfqContact(e.target.value)}
+              placeholder="+971... or email@company.com"
+              className="w-full h-11 px-3.5 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+            />
+          </label>
+
+          <label className="space-y-1">
+            <span className="text-xs font-semibold text-[#35573c]">
+              {isUr ? 'پروڈکٹ منتخب کریں' : 'Export Product'}
+            </span>
+            <select
+              value={rfqProduct}
+              onChange={(e) =>
+                setRfqProduct(
+                  e.target.value as
+                    | 'Corn Silage Export'
+                    | 'Rhodes Grass Hay Export'
+                    | 'Both Corn Silage & Rhodes Grass'
+                )
+              }
+              className="w-full h-11 px-3 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+            >
+              <option value="Corn Silage Export">Corn Silage Export (HS 2308)</option>
+              <option value="Rhodes Grass Hay Export">Rhodes Grass Hay Export (HS 1214)</option>
+              <option value="Both Corn Silage & Rhodes Grass">Both Corn Silage &amp; Rhodes Grass</option>
+            </select>
+          </label>
+
+          <label className="space-y-1">
+            <span className="text-xs font-semibold text-[#35573c]">
+              {isUr ? 'کنٹینر تعداد / وزن' : 'Container Quantity / Volume'}
+            </span>
+            <input
+              type="text"
+              value={rfqContainers}
+              onChange={(e) => setRfqContainers(e.target.value)}
+              placeholder="e.g. 2 × 40ft HQ Containers"
+              className="w-full h-11 px-3.5 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+            />
+          </label>
+
+          <label className="space-y-1">
+            <span className="text-xs font-semibold text-[#35573c]">
+              {isUr ? 'تجارتی شرائط' : 'Trade Terms (Incoterms)'}
+            </span>
+            <select
+              value={rfqTerms}
+              onChange={(e) =>
+                setRfqTerms(e.target.value as 'CNF' | 'FOB Karachi' | 'EX-FARM' | 'CIF')
+              }
+              className="w-full h-11 px-3 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+            >
+              <option value="CNF">CNF / CFR (Destination Port)</option>
+              <option value="FOB Karachi">FOB Karachi / Port Qasim</option>
+              <option value="CIF">CIF (Cost, Insurance &amp; Freight)</option>
+              <option value="EX-FARM">EX-FARM Pakistan</option>
+            </select>
+          </label>
+
+          <label className="space-y-1">
+            <span className="text-xs font-semibold text-[#35573c]">
+              {isUr ? 'منزل بندرگاہ (Port)' : 'Destination Port'}
+            </span>
+            <input
+              type="text"
+              value={rfqPort}
+              onChange={(e) => setRfqPort(e.target.value)}
+              placeholder="e.g. Jebel Ali / Dammam / Hamad Port"
+              className="w-full h-11 px-3.5 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+            />
+          </label>
+
+          <label className="sm:col-span-2 space-y-1">
+            <span className="text-xs font-semibold text-[#35573c]">
+              {isUr ? 'بیل وزن یا اضافی تفصیل' : 'Bale Size / Additional Requirements'}
+            </span>
+            <input
+              type="text"
+              value={rfqNotes}
+              onChange={(e) => setRfqNotes(e.target.value)}
+              placeholder="e.g. 750kg jumbo silage bales, SGS test report, monthly contract..."
+              className="w-full h-11 px-3.5 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
+            />
+          </label>
+
+          <div className="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button
+              type="submit"
+              className="btn-3d-green min-h-[48px] px-6 rounded-xl text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>
+                {isUr
+                  ? 'ایکسپورٹ کوٹیشن بھیجیں (واٹس ایپ + ای میل)'
+                  : 'Submit Export Quote (WhatsApp + Email)'}
+              </span>
+            </button>
+            {rfqSubmitted && (
+              <span className="text-xs font-bold text-[#147425]">
+                {isUr
+                  ? '✓ آپ کی ایکسپورٹ انکوائری ای میل اور واٹس ایپ پر بھیج دی گئی ہے'
+                  : '✓ Export RFQ emailed to A-H Grass & Silage & opened in WhatsApp'}
+              </span>
+            )}
+          </div>
+        </form>
       </section>
 
       {/* Export Documentation, Lab Analysis & Port Dispatch */}

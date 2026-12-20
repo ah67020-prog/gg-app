@@ -160,6 +160,73 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
     },
   },
   {
+    route: '/corn-silage-export',
+    title: 'Corn Silage Export from Pakistan (HS 2308 · 40ft HQ Container) – A-H Grass & Silage',
+    description:
+      'Bulk A-quality Corn Silage export from Pakistan: HS Code 2308, 40ft HQ container (22–24 MT MOQ), 750–850 kg jumbo wrapped bales & 60/80/90 kg bundles, FOB Karachi, CNF & EX-FARM (L/C & T/T).',
+    keywords:
+      'corn silage export Pakistan, bulk corn silage exporter Karachi, maize silage export Pakistan HS 2308, 40ft HQ container corn silage, jumbo silage bales 750kg 850kg, corn silage export UAE Saudi Arabia Qatar',
+    breadcrumb: 'Corn Silage Export',
+    heading: 'Corn Silage Export from Pakistan — Bulk 40ft HQ Containers (HS 2308)',
+    summary:
+      'Export-grade A-quality fermented Corn Silage from Pakistan (whole-crop hybrid maize at milk-line stage, pH 3.8–4.2, 68% TDN, 10.6 MJ/kg DM) packed in 750–850 kg jumbo UV-wrapped bales and 60/80/90 kg bundles for 40ft High Cube (22–24 MT) shipments to GCC & global ports.',
+    bullets: [
+      'HS Code 2308.00 / 2308.90 · 40ft HQ Container (22–24 MT FCL MOQ) · Shelf life up to 24–36 months airtight.',
+      'Trade & Payment Terms: EX-FARM, FOB Karachi / Port Qasim, CNF / CIF · L/C & T/T.',
+      'Full Export Docs: DPP Phytosanitary Certificate, ISPM-15 Fumigation, SGS Lab Option, Certificate of Origin & B/L.',
+      'GCC Destination Ports: UAE (Jebel Ali), Saudi Arabia (Dammam/Jeddah), Qatar (Hamad), Oman, Kuwait & Bahrain.',
+    ],
+    extraJsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: 'Export-Grade Corn Silage from Pakistan (HS Code 2308)',
+      description:
+        'A-quality hybrid whole-crop Corn Silage for export in 750–850 kg jumbo UV-wrapped bales & 60/80/90 kg bundles, 40ft HQ container loading (22–24 MT), FOB Karachi / CNF / EX-FARM.',
+      image: `${SITE_URL}/src/assets/images/product_silage_bales_1797787817749.jpg`,
+      brand: { '@type': 'Brand', name: 'A-H Grass & Silage' },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'PKR',
+        price: '1920',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE_URL}/corn-silage-export`,
+      },
+    },
+  },
+  {
+    route: '/rhodes-grass-export',
+    title: 'Rhodes Grass Hay Export from Pakistan (Chloris gayana · HS 1214) – A-H Grass & Silage',
+    description:
+      'Export-grade sun-cured Rhodes Grass Hay (Chloris gayana) from Pakistan: HS 1214.90, <12% moisture, 1,500 MT/month, 20–500 kg compressed bales, 40ft HQ container (06–18 MT), FOB Karachi & CNF.',
+    keywords:
+      'Rhodes grass export Pakistan, Chloris gayana exporter Karachi, sun-cured Rhodes grass hay bales Pakistan, HS 1214.90 hay export, Rhodes grass export UAE Saudi Arabia Qatar Oman',
+    breadcrumb: 'Rhodes Grass Export',
+    heading: 'Rhodes Grass Hay Export from Pakistan (Chloris gayana · HS 1214.90)',
+    summary:
+      'Sun-cured, dust-free green Rhodes Grass Hay cultivated across 1,300+ acres (900+ acres Central Punjab & 400+ acres Mirpur Khas), under 12% moisture, 1,500 MT/month capacity, compressed into 20–500 kg export bales for 40ft HQ container shipping to GCC & global buyers.',
+    bullets: [
+      'HS Code 1214.90 · Moisture <12% (~11%) · 89% Dry Matter · 8.5% Crude Protein · 68% NDF Fiber.',
+      '40ft High Cube Container Loading: 06 MT to 18 MT in 20–500 kg high-density compressed bales.',
+      'DPP Phytosanitary Certificate, ISPM-15 Fumigation, SGS Lab Testing option, EX-FARM / FOB Karachi / CNF / CIF.',
+    ],
+    extraJsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: 'Export-Grade Sun-Cured Rhodes Grass Hay (Chloris gayana · HS 1214.90)',
+      description:
+        'Sun-cured Rhodes Grass Hay from Pakistan (<12% moisture, 1,500 MT/month, 20–500 kg compressed bales, 06–18 MT per 40ft HQ container) on EX-FARM, FOB Karachi & CNF terms.',
+      image: `${SITE_URL}/src/assets/images/product_road_grass_1797787816242.jpg`,
+      brand: { '@type': 'Brand', name: 'A-H Grass & Silage' },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'PKR',
+        price: '1440',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE_URL}/rhodes-grass-export`,
+      },
+    },
+  },
+  {
     route: '/order',
     title: 'Order Rhodes Grass, Mix Kuttar, Makai ki Kuttar & Silage – Karachi',
     description:

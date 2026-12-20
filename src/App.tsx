@@ -36,9 +36,16 @@ import { BillMakerPage } from './pages/BillMakerPage.tsx';
 import { WhatsAppPage } from './pages/WhatsAppPage.tsx';
 import { ToolsPage } from './pages/ToolsPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
-import { ExportPage } from './pages/ExportPage.tsx';
+import { ExportPage, type ExportFocus } from './pages/ExportPage.tsx';
 import { BlogPage } from './pages/BlogPage.tsx';
 import { AdminPage } from './pages/AdminPage.tsx';
+
+function readExportFocusFromPath(): ExportFocus {
+  const clean = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (clean === 'corn-silage-export' || clean === 'corn-silage') return 'corn-silage';
+  if (clean === 'rhodes-grass-export' || clean === 'rhodes-grass') return 'rhodes-grass';
+  return 'all';
+}
 
 function readBlogSlugFromPath(): string | null {
   const clean = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -83,6 +90,7 @@ export default function App() {
   });
   const [page, setPage] = useState<PageId>(() => readPageFromPath());
   const [blogSlug, setBlogSlug] = useState<string | null>(() => readBlogSlugFromPath());
+  const [exportFocus, setExportFocus] = useState<ExportFocus>(() => readExportFocusFromPath());
   const [productsCategory, setProductsCategory] = useState<ProductCategory>('all');
   const [products, setProducts] = useState<ProductItem[]>(SEED_PRODUCTS);
   const [mandiRates, setMandiRates] = useState<MandiRateItem[]>(SEED_MANDI_RATES);
@@ -183,6 +191,7 @@ export default function App() {
     const onPop = () => {
       setPage(readPageFromPath());
       setBlogSlug(readBlogSlugFromPath());
+      setExportFocus(readExportFocusFromPath());
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -199,8 +208,24 @@ export default function App() {
     if (category) setProductsCategory(category);
     else if (nextPage === 'products' && page !== 'products') setProductsCategory('all');
     if (nextPage === 'blog') setBlogSlug(null);
+    if (nextPage === 'export') setExportFocus('all');
     setPage(nextPage);
     const nextPath = PAGE_SEO[nextPage].path;
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToExportFocus = (nextFocus: ExportFocus) => {
+    setPage('export');
+    setExportFocus(nextFocus);
+    const nextPath =
+      nextFocus === 'corn-silage'
+        ? '/corn-silage-export'
+        : nextFocus === 'rhodes-grass'
+          ? '/rhodes-grass-export'
+          : '/export';
     if (window.location.pathname !== nextPath) {
       window.history.pushState({}, '', nextPath);
     }
@@ -334,7 +359,14 @@ export default function App() {
         />
       )}
       {page === 'about' && <AboutPage lang={lang} />}
-      {page === 'export' && <ExportPage lang={lang} onNavigate={(p) => navigate(p)} />}
+      {page === 'export' && (
+        <ExportPage
+          lang={lang}
+          focus={exportFocus}
+          onSelectFocus={navigateToExportFocus}
+          onNavigate={(p) => navigate(p)}
+        />
+      )}
       {page === 'blog' && (
         <BlogPage
           lang={lang}
