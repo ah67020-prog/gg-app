@@ -32,7 +32,7 @@ interface ProductsPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-const CATEGORIES: ProductCategory[] = ['all', 'silage', 'road_grass', 'green_grass', 'dry_fodder'];
+const CATEGORIES: ProductCategory[] = ['all', 'silage', 'road_grass', 'green_grass'];
 
 export function ProductsPage({
   lang,

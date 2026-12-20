@@ -26,7 +26,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
 
   // Weight converter state
   const [kgInput, setKgInput] = useState(400);
-  const [baleWeight, setBaleWeight] = useState(50);
+  const [baleWeight, setBaleWeight] = useState(60);
 
   // Profit calculator state
   const [milkCows, setMilkCows] = useState(10);
@@ -49,13 +49,13 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
   const totalGreenKg = herdSize * greenPerHead * days;
   const totalRoadKg = herdSize * roadPerHead * days;
 
-  const silageUnits = Math.ceil(totalSilageKg / (silageProduct?.weightKg || 50));
+  const silageUnits = Math.ceil(totalSilageKg / (silageProduct?.weightKg || 60));
   const greenUnits = Math.ceil(totalGreenKg / (greenProduct?.weightKg || 36));
-  const roadUnits = Math.ceil(totalRoadKg / (roadProduct?.weightKg || 40));
+  const roadUnits = Math.ceil(totalRoadKg / (roadProduct?.weightKg || 80));
   const estRationCost =
-    silageUnits * (silageProduct?.pricePkr || 1200) +
+    silageUnits * (silageProduct?.pricePkr || 1440) +
     greenUnits * (greenProduct?.pricePkr || 720) +
-    roadUnits * (roadProduct?.pricePkr || 720);
+    roadUnits * (roadProduct?.pricePkr || 1440);
 
   const handleSendRation = () => {
     const draft: BillLineItem[] = [];
@@ -305,12 +305,10 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
                   onChange={(e) => setBaleWeight(Number(e.target.value))}
                   className="w-full h-12 px-4 rounded-xl bg-white border border-[#cde4c0] font-mono tabular-nums text-base"
                 >
-                  <option value={36}>36 kg (Corn / Mix Grass Mun)</option>
-                  <option value={40}>40 kg</option>
-                  <option value={45}>45 kg</option>
-                  <option value={50}>50 kg (Silage Bale)</option>
-                  <option value={60}>60 kg</option>
-                  <option value={100}>100 kg</option>
+                  <option value={36}>36 kg (Corn / Mix Grass Bag · Mun)</option>
+                  <option value={60}>60 kg (Silage Bundle)</option>
+                  <option value={80}>80 kg (Silage / Road Grass Bundle)</option>
+                  <option value={90}>90 kg (Silage Bundle)</option>
                 </select>
               </label>
             </div>
