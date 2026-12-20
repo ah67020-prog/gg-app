@@ -64,7 +64,10 @@ export const COPY = {
   flagshipRoadTitle: { en: 'Rhodes Grass', ur: 'روڈس گراس' },
   flagshipRoadDesc: { en: 'Sun-Cured Low Moisture Hay (<12%)', ur: 'کم نمی والا بہترین روڈس گراس' },
   flagshipSilageTitle: { en: 'Silage', ur: 'سائیلیج' },
-  flagshipSilageDesc: { en: 'Best Silage Available', ur: 'بہترین سائیلیج دستیاب ہے' },
+  flagshipSilageDesc: {
+    en: 'A-Quality Silage · Best Packaging',
+    ur: 'اے کوالٹی اور بہترین قسم کا سائیلیج، بہترین پیکیجنگ میں دستیاب',
+  },
   flagshipGrassTitle: { en: 'Napier / Corn Grass', ur: 'نیپیئر گھاس' },
   flagshipGrassDesc: { en: 'Fresh Napier & Corn Grass (Makai Ghass)', ur: 'تازہ نیپیئر گھاس دستیاب ہے' },
 

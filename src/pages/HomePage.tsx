@@ -55,8 +55,8 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
       subtitle: COPY.flagshipSilageDesc[lang],
       image: ASSET_PATHS.silage,
       alt: 'Wrapped silage bales with nutritious golden-green feed',
-      noteEn: 'Airtight wrap · Balanced energy · High milk yield',
-      noteUr: 'ایئرٹائٹ پیکنگ · زیادہ توانائی · بھرپور دودھ',
+      noteEn: 'A-quality silage · Best airtight packaging · High milk yield',
+      noteUr: 'اے کوالٹی سائیلیج · بہترین پیکیجنگ · بھرپور دودھ کی پیداوار',
     },
     {
       key: 'green_grass' as const,

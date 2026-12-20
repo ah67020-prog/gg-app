@@ -22,8 +22,8 @@ export function AboutPage({ lang }: AboutPageProps) {
       icon: ShieldCheck,
       titleEn: 'Sealed Silage Quality',
       titleUr: 'محفوظ سائیلیج معیار',
-      descEn: 'Properly wrapped fermented silage helps preserve nutrients with minimal waste.',
-      descUr: 'محفوظ پیکنگ کی وجہ سے غذائیت برقرار رہتی ہے اور چارہ ضائع نہیں ہوتا۔',
+      descEn: 'A-quality silage available in the best airtight packaging to preserve nutrients with minimal waste.',
+      descUr: 'ہمارے پاس اے کوالٹی اور بہترین قسم کا سائیلیج بہترین پیکیجنگ میں دستیاب ہے تاکہ غذائیت محفوظ رہے اور چارہ ضائع نہ ہو۔',
     },
     {
       icon: Truck,
