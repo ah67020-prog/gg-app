@@ -395,6 +395,95 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
         </div>
       </section>
 
+      {/* SEO & GEO: Livestock Use-Cases, Lab-Grade Quality Assurance & Blog Links */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="space-y-1.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+            {isUr ? 'معیار، لیب ٹیسٹنگ اور جانوروں کی خوراک' : 'Quality Assurance & Livestock Nutrition'}
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0b3a15]">
+            {isUr
+              ? 'ڈیری گائے، بھینسوں، فربہ مویشیوں اور ایکسپورٹ کے لیے معیاری چارہ'
+              : 'Built for Dairy Farms, Beef Fattening & Export Standards'}
+          </h2>
+          <p className="text-sm sm:text-base text-[#3b5e42] max-w-3xl">
+            {isUr
+              ? 'دودھیا دانے کے مرحلے پر کاٹی گئی ہائبرڈ مکئی، ہوا بند UV پیکیجنگ (pH 3.8–4.2) اور 12% سے کم نمی والا روڈس گراس — کراچی کے تمام فارمز اور ایکسپورٹ معیار کے مطابق۔'
+              : 'Whole-crop hybrid maize harvested at the milk-line stage, sealed in multi-layer UV-protected anaerobic packaging (pH 3.8–4.2, mold-free), alongside sun-cured under-12% moisture Rhodes Grass Hay.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            {
+              titleEn: 'Dairy Cows & Buffaloes',
+              titleUr: 'دودھ دینے والی گائے اور بھینسیں',
+              descEn:
+                'High-energy Corn Silage (68% TDN, 10.6 MJ/kg DM) and Pure Maize Kuttar boost daily milk liters, butterfat, and lower expensive wanda cost.',
+              descUr:
+                'زیادہ توانائی والا کارن سائیلیج (68% TDN) اور خالص مکئی کتر روزانہ دودھ اور چکنائی بڑھاتا ہے اور ونڈے کا خرچ کم کرتا ہے۔',
+            },
+            {
+              titleEn: 'Beef & Qurbani Cattle Fattening',
+              titleUr: 'گوشت اور قربانی کے مویشی (فربہ کرنا)',
+              descEn:
+                'Clean digestible starch and balanced Mix Grass (Napier + Maize) support rapid daily weight gain, healthy rumen digestion, and strong muscle growth.',
+              descUr:
+                'صاف ہضم ہونے والی توانائی اور مکس کتر سے جانوروں کا وزن تیزی سے بڑھتا ہے اور ہاضمہ درست رہتا ہے۔',
+            },
+            {
+              titleEn: 'Camels, Horses, Sheep & Goats',
+              titleUr: 'اونٹ، گھوڑے، بھیڑ اور بکریاں',
+              descEn:
+                'Dust-free, soft green sun-cured Rhodes Grass Hay (Chloris gayana, 89% DM, <12% moisture) delivers safe long-stem fiber year-round.',
+              descUr:
+                'مٹی سے پاک، نرم اور ہرا سن کیورڈ روڈس گراس (12% سے کم نمی) سال بھر بہترین ریشہ فراہم کرتا ہے۔',
+            },
+            {
+              titleEn: 'Lab-Grade Quality & Export Ready',
+              titleUr: 'لیب معیار اور ایکسپورٹ دستاویزات',
+              descEn:
+                'Monitored for Dry Matter, Crude Protein, NDF/ADF fiber, and pH 3.8–4.2, with Phytosanitary, Certificate of Origin & Analysis support for export.',
+              descUr:
+                'خشک مادہ، پروٹین، NDF/ADF ریشہ اور پی ایچ معیار کی جانچ، اور ایکسپورٹ کے لیے فائیٹوسینیٹری اور سرٹیفکیٹ آف اوریجن سہولت۔',
+            },
+          ].map((card) => (
+            <div key={card.titleEn} className="card-3d rounded-2xl p-5 space-y-2">
+              <h3 className="text-base font-bold text-[#0b3a15]">
+                {isUr ? card.titleUr : card.titleEn}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#436449] leading-relaxed">
+                {isUr ? card.descUr : card.descEn}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Internal links to Silage Blog Guides for SEO & GEO */}
+        <div className="rounded-2xl bg-[#ebf7e4] border border-[#cde4c0] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <p className="text-sm font-bold text-[#0b3a15]">
+              {isUr
+                ? 'سائیلیج بنانے، معیار چیک کرنے اور منافع بڑھانے کی مکمل گائیڈز پڑھیں'
+                : 'Read Our Silage & Dairy Fodder Guides (English & Urdu)'}
+            </p>
+            <p className="text-xs text-[#436449]">
+              {isUr
+                ? 'سائیلیج بنانے کا مرحلہ وار طریقہ، خشک مادہ ٹیسٹ اور کراچی میں محفوظ ذخیرہ۔'
+                : 'Step-by-step silage making, dry matter & pH targets, and dairy return calculators.'}
+            </p>
+          </div>
+          <a
+            href={PAGE_SEO.blog.path}
+            onClick={(e) => handleLinkNav(e, 'blog')}
+            className="btn-3d-green min-h-[42px] px-4 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap self-start sm:self-auto"
+          >
+            <span>{isUr ? 'بلاگ گائیڈز دیکھیں' : 'Explore Silage Guides'}</span>
+            <ArrowIcon className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
       {/* SEO & GEO FAQ Section (matches FAQPage Schema.org structured data) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex items-center gap-2.5">

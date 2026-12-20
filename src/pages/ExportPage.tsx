@@ -704,6 +704,64 @@ export function ExportPage({ lang, onNavigate }: ExportPageProps) {
         </div>
       </section>
 
+      {/* Export Documentation, Lab Analysis & Port Dispatch */}
+      <section className="card-3d rounded-3xl p-6 sm:p-8 space-y-5">
+        <div className="space-y-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+            {isUr ? 'ایکسپورٹ دستاویزات اور کوالٹی کنٹرول' : 'Export Compliance, Lab Testing & Port Dispatch'}
+          </p>
+          <h2 className="text-2xl font-extrabold text-[#0b3a15]">
+            {isUr
+              ? 'سرٹیفکیٹس، لیب ٹیسٹنگ اور کراچی پورٹ لوڈنگ'
+              : 'Quality Certificates, Lab Analysis & Karachi Port Loading'}
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            {
+              titleEn: 'Phytosanitary & Fumigation',
+              titleUr: 'فائیٹوسینیٹری اور فیومیگیشن',
+              descEn:
+                'Export shipments prepared to meet Gulf and international plant quarantine & pest-free clearance standards.',
+              descUr: 'خلیجی اور بین الاقوامی قرنطینہ معیار کے مطابق صاف اور محفوظ ایکسپورٹ شپمنٹ۔',
+            },
+            {
+              titleEn: 'Certificate of Origin & Analysis',
+              titleUr: 'سرٹیفکیٹ آف اوریجن اور لیب رپورٹ',
+              descEn:
+                'Full batch nutrition documentation covering Dry Matter, Moisture (<12% hay), Crude Protein, NDF/ADF fiber, and pH.',
+              descUr: 'خشک مادہ، نمی، پروٹین، NDF/ADF ریشہ اور پی ایچ کی مکمل تفصیلات۔',
+            },
+            {
+              titleEn: 'Karachi Port & Port Qasim',
+              titleUr: 'کراچی پورٹ اور پورٹ قاسم ڈسپیچ',
+              descEn:
+                'Direct container stuffing and rapid dispatch from our Sindh & Punjab supply network under EX-FARM and CNF terms.',
+              descUr: 'پنجاب اور سندھ سے براہ راست 40 فٹ کنٹینر لوڈنگ (EX-FARM اور CNF)۔',
+            },
+            {
+              titleEn: 'Dairy, Beef & Equine Grade',
+              titleUr: 'ڈیری، گوشت اور گھوڑوں کے لیے موزوں',
+              descEn:
+                'Clean, mold-free Rhodes Grass Hay and hybrid milk-line Corn Silage suitable for dairy cows, beef fattening, camels & horses.',
+              descUr: 'گائے، بھینس، فربہ مویشی، اونٹ اور گھوڑوں کے لیے پھپھوندی سے پاک معیاری چارہ۔',
+            },
+          ].map((doc) => (
+            <div
+              key={doc.titleEn}
+              className="rounded-2xl bg-[#f4faf1] border border-[#d8eccf] p-4 space-y-1.5"
+            >
+              <h3 className="text-sm font-bold text-[#0b3a15]">
+                {isUr ? doc.titleUr : doc.titleEn}
+              </h3>
+              <p className="text-xs text-[#4b6a51] leading-relaxed">
+                {isUr ? doc.descUr : doc.descEn}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* SEO Export FAQ */}
       <section className="space-y-4">
         <div className="flex items-center gap-2.5">
