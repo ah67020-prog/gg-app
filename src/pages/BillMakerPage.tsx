@@ -14,6 +14,8 @@ import {
   BRANCHES,
   buildWhatsAppUrl,
   formatPkr,
+  getBundleSizes,
+  resolveProductVariant,
   type Lang,
   type ProductItem,
 } from '../data/catalog.ts';
@@ -429,20 +431,27 @@ export function BillMakerPage({
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {products.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => addCatalogProduct(p)}
-                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#f4faf1] hover:bg-[#e1f2d8] border border-[#cde4c0] text-xs font-semibold text-[#0b3a15] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                >
-                  <Plus className="w-3.5 h-3.5 text-[#147425]" aria-hidden="true" />
-                  <span>{isUr ? p.nameUr : p.nameEn}</span>
-                  <span className="font-mono tabular-nums text-[#147425]">
-                    {p.pricePkr}
-                  </span>
-                </button>
-              ))}
+              {products.flatMap((p) => {
+                const sizes = getBundleSizes(p);
+                const list =
+                  sizes.length > 0
+                    ? sizes.map((s) => resolveProductVariant(p, s.weightKg))
+                    : [p];
+                return list.map((variant) => (
+                  <button
+                    key={variant.id}
+                    type="button"
+                    onClick={() => addCatalogProduct(variant)}
+                    className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#f4faf1] hover:bg-[#e1f2d8] border border-[#cde4c0] text-xs font-semibold text-[#0b3a15] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5 text-[#147425]" aria-hidden="true" />
+                    <span>{isUr ? variant.nameUr : variant.nameEn}</span>
+                    <span className="font-mono tabular-nums text-[#147425]">
+                      {variant.pricePkr}
+                    </span>
+                  </button>
+                ));
+              })}
             </div>
 
             {/* Line items */}

@@ -15,14 +15,14 @@ export function AboutPage({ lang }: AboutPageProps) {
       icon: Sprout,
       titleEn: 'Fresh Morning Selection',
       titleUr: 'صبح سویرے تازہ انتخاب',
-      descEn: 'Road grass and green fodder sorted daily for rich green leaf and clean aroma.',
-      descUr: 'روڈ گراس اور ہرا چارہ روزانہ صاف خوشبو اور تازگی کے ساتھ تیار ہوتا ہے۔',
+      descEn: 'Low-moisture Rhodes grass hay and green fodder sorted daily for clean aroma and safe storage.',
+      descUr: 'کم نمی والا روڈس گراس اور تازہ چارہ روزانہ صاف خوشبو اور تازگی کے ساتھ تیار ہوتا ہے۔',
     },
     {
       icon: ShieldCheck,
       titleEn: 'Sealed Silage Quality',
       titleUr: 'محفوظ سائیلیج معیار',
-      descEn: 'Properly wrapped fermented corn silage helps preserve nutrients with minimal waste.',
+      descEn: 'Properly wrapped fermented silage helps preserve nutrients with minimal waste.',
       descUr: 'محفوظ پیکنگ کی وجہ سے غذائیت برقرار رہتی ہے اور چارہ ضائع نہیں ہوتا۔',
     },
     {

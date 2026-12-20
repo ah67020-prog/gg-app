@@ -63,8 +63,8 @@ export interface CustomerOrder {
   createdAt: string;
 }
 
-const PRODUCTS_KEY = 'ah_grass_products_v3';
-const MANDI_KEY = 'ah_grass_mandi_rates_v3';
+const PRODUCTS_KEY = 'ah_grass_products_v5';
+const MANDI_KEY = 'ah_grass_mandi_rates_v5';
 const MANDI_HISTORY_KEY = 'ah_grass_mandi_history_v1';
 const BILLS_KEY = 'ah_grass_bills_v1';
 const ORDERS_KEY = 'ah_grass_orders_v1';
@@ -126,7 +126,7 @@ export async function loadProducts(): Promise<ProductItem[]> {
     const seedById = new Map(SEED_PRODUCTS.map((p) => [p.id, p]));
     const mapped: ProductItem[] = data.map((row) => {
       const id = String(row.id);
-      const fallbackNutrition = seedById.get(id)?.nutrition;
+      const seed = seedById.get(id);
       return {
         id,
         category: row.category as ProductItem['category'],
@@ -141,7 +141,8 @@ export async function loadProducts(): Promise<ProductItem[]> {
         inStock: Boolean(row.in_stock),
         imageKey: (row.image_key as ProductItem['imageKey']) || 'fresh_grass',
         sortOrder: Number(row.sort_order) || 0,
-        nutrition: (row.nutrition as ProductItem['nutrition']) || fallbackNutrition,
+        nutrition: (row.nutrition as ProductItem['nutrition']) || seed?.nutrition,
+        bundleSizes: seed?.bundleSizes,
       };
     });
 

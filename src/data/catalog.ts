@@ -40,6 +40,13 @@ export interface ProductNutrition {
   bestForUr: string;
 }
 
+export interface ProductBundleSize {
+  weightKg: number;
+  labelEn: string;
+  labelUr: string;
+  pricePkr: number;
+}
+
 export interface ProductItem {
   id: string;
   category: Exclude<ProductCategory, 'all'>;
@@ -55,6 +62,7 @@ export interface ProductItem {
   imageKey: 'silage' | 'road_grass' | 'fresh_grass';
   sortOrder: number;
   nutrition?: ProductNutrition;
+  bundleSizes?: ProductBundleSize[];
 }
 
 export interface MandiRateItem {
@@ -130,19 +138,24 @@ export const BRANCHES: BranchInfo[] = [
 
 export const SEED_PRODUCTS: ProductItem[] = [
   {
-    id: 'corn-silage-60kg',
+    id: 'silage-bundle',
     category: 'silage',
-    nameEn: 'Corn Silage Bundle (60kg)',
-    nameUr: 'مکئی سائیلیج بنڈل (60 کلو)',
-    summaryEn: 'Wrapped fermented corn silage — 60 kg bundle at Rs. 24/kg for high milk yield.',
-    summaryUr: 'پلاسٹک میں محفوظ مکئی کا سائیلیج — 60 کلو بنڈل (24 روپے/کلو)۔',
-    unitEn: 'Per Bundle (60kg · Rs. 24/kg)',
-    unitUr: 'فی بنڈل (60 کلو · 24 روپے/کلو)',
+    nameEn: 'Silage Bundle',
+    nameUr: 'سائیلیج بنڈل',
+    summaryEn: 'Airtight wrapped fermented silage at Rs. 24/kg — choose 60 kg, 80 kg, or 90 kg bundle below.',
+    summaryUr: 'ایئرٹائٹ پیکنگ میں محفوظ بہترین سائیلیج (24 روپے/کلو) — نیچے سے 60، 80 یا 90 کلو بنڈل منتخب کریں۔',
+    unitEn: 'Per Bundle (Rs. 24/kg)',
+    unitUr: 'فی بنڈل (24 روپے/کلو)',
     weightKg: 60,
     pricePkr: 1440,
     inStock: true,
     imageKey: 'silage',
     sortOrder: 1,
+    bundleSizes: [
+      { weightKg: 60, labelEn: '60 kg Bundle', labelUr: '60 کلو بنڈل', pricePkr: 1440 },
+      { weightKg: 80, labelEn: '80 kg Bundle', labelUr: '80 کلو بنڈل', pricePkr: 1920 },
+      { weightKg: 90, labelEn: '90 kg Bundle', labelUr: '90 کلو بنڈل', pricePkr: 2160 },
+    ],
     nutrition: {
       dryMatterPct: 32,
       crudeProteinPct: 8.2,
@@ -154,75 +167,17 @@ export const SEED_PRODUCTS: ProductItem[] = [
       meMjPerKgDm: 10.6,
       dailyIntakeEn: '15–22 kg/head/day',
       dailyIntakeUr: '15 تا 22 کلو فی جانور روزانہ',
-      bestForEn: 'Small to medium dairy sheds & high milk yield',
-      bestForUr: 'چھوٹے اور درمیانے فارمز کے لیے زیادہ دودھ کی پیداوار',
-    },
-  },
-  {
-    id: 'corn-silage-80kg',
-    category: 'silage',
-    nameEn: 'Corn Silage Bundle (80kg)',
-    nameUr: 'مکئی سائیلیج بنڈل (80 کلو)',
-    summaryEn: 'Airtight sealed corn silage — 80 kg bundle at Rs. 24/kg with rich energy.',
-    summaryUr: 'ایئرٹائٹ مکئی کا سائیلیج — 80 کلو بنڈل (24 روپے/کلو)۔',
-    unitEn: 'Per Bundle (80kg · Rs. 24/kg)',
-    unitUr: 'فی بنڈل (80 کلو · 24 روپے/کلو)',
-    weightKg: 80,
-    pricePkr: 1920,
-    inStock: true,
-    imageKey: 'silage',
-    sortOrder: 2,
-    nutrition: {
-      dryMatterPct: 32,
-      crudeProteinPct: 8.2,
-      tdnPct: 68,
-      ndfFiberPct: 45,
-      moisturePct: 68,
-      calciumPct: 0.28,
-      phosphorusPct: 0.22,
-      meMjPerKgDm: 10.6,
-      dailyIntakeEn: '15–22 kg/head/day',
-      dailyIntakeUr: '15 تا 22 کلو فی جانور روزانہ',
-      bestForEn: 'Daily milking cows & buffaloes',
-      bestForUr: 'روزانہ دودھ دینے والی گائے اور بھینسیں',
-    },
-  },
-  {
-    id: 'corn-silage-90kg',
-    category: 'silage',
-    nameEn: 'Corn Silage Bundle (90kg)',
-    nameUr: 'مکئی سائیلیج بنڈل (90 کلو)',
-    summaryEn: 'Heavy commercial corn silage — 90 kg bundle at Rs. 24/kg for larger herds.',
-    summaryUr: 'بڑے ڈیری فارمز کے لیے مکئی کا سائیلیج — 90 کلو بنڈل (24 روپے/کلو)۔',
-    unitEn: 'Per Bundle (90kg · Rs. 24/kg)',
-    unitUr: 'فی بنڈل (90 کلو · 24 روپے/کلو)',
-    weightKg: 90,
-    pricePkr: 2160,
-    inStock: true,
-    imageKey: 'silage',
-    sortOrder: 3,
-    nutrition: {
-      dryMatterPct: 33,
-      crudeProteinPct: 8.2,
-      tdnPct: 68,
-      ndfFiberPct: 45,
-      moisturePct: 67,
-      calciumPct: 0.28,
-      phosphorusPct: 0.22,
-      meMjPerKgDm: 10.6,
-      dailyIntakeEn: '15–22 kg/head/day',
-      dailyIntakeUr: '15 تا 22 کلو فی جانور روزانہ',
-      bestForEn: 'Large commercial dairy herds & bulk feeding',
-      bestForUr: 'بڑے کمرشل ڈیری فارمز اور زیادہ مقدار کی ضرورت',
+      bestForEn: 'Daily milking cows, buffaloes & commercial dairy herds',
+      bestForUr: 'روزانہ دودھ دینے والی گائے، بھینسیں اور ڈیری فارمز',
     },
   },
   {
     id: 'road-grass-80kg',
     category: 'road_grass',
-    nameEn: 'Cut Road Grass Bundle (80kg)',
-    nameUr: 'کٹا ہوا روڈ گراس بنڈل (80 کلو)',
-    summaryEn: 'Tightly rolled fresh cut road grass — 80 kg bundle at Rs. 18/kg ready for feeding.',
-    summaryUr: 'روزمرہ چارے کے لیے تازہ کٹا ہوا روڈ گراس — 80 کلو بنڈل (18 روپے/کلو)۔',
+    nameEn: 'Rhodes Grass Hay Bundle (80kg)',
+    nameUr: 'روڈس گراس بنڈل (80 کلو)',
+    summaryEn: 'Sun-cured Rhodes grass (Chloris gayana) — low moisture (<12%), dust-free 80 kg bundle at Rs. 18/kg.',
+    summaryUr: 'دھوپ میں خشک اور کم نمی والا معیاری روڈس گراس (Chloris gayana) — 80 کلو بنڈل (18 روپے/کلو)۔',
     unitEn: 'Per Bundle (80kg · Rs. 18/kg)',
     unitUr: 'فی بنڈل (80 کلو · 18 روپے/کلو)',
     weightKg: 80,
@@ -231,18 +186,18 @@ export const SEED_PRODUCTS: ProductItem[] = [
     imageKey: 'road_grass',
     sortOrder: 4,
     nutrition: {
-      dryMatterPct: 30,
-      crudeProteinPct: 7.6,
-      tdnPct: 54,
-      ndfFiberPct: 62,
-      moisturePct: 70,
+      dryMatterPct: 89,
+      crudeProteinPct: 8.5,
+      tdnPct: 53,
+      ndfFiberPct: 68,
+      moisturePct: 11,
       calciumPct: 0.36,
-      phosphorusPct: 0.20,
-      meMjPerKgDm: 8.4,
-      dailyIntakeEn: '8–14 kg/head/day',
-      dailyIntakeUr: '8 تا 14 کلو فی جانور روزانہ',
-      bestForEn: 'Daily rumination fiber & maintenance herds',
-      bestForUr: 'روزانہ ہاضمے کے ریشے اور متوازن خوراک',
+      phosphorusPct: 0.22,
+      meMjPerKgDm: 8.1,
+      dailyIntakeEn: '4–8 kg/head/day',
+      dailyIntakeUr: '4 تا 8 کلو فی جانور روزانہ',
+      bestForEn: 'Rumen health, fiber balance, dairy cows, heifers & fattening cattle',
+      bestForUr: 'ہاضمہ، ریشے کا توازن، ڈیری گائے، بھینس اور فربہ مویشی',
     },
   },
   {
@@ -356,8 +311,8 @@ export const SEED_MANDI_RATES: MandiRateItem[] = [
   },
   {
     id: 'mandi-road-grass',
-    nameEn: 'Cut Road Grass (80kg Bundle)',
-    nameUr: 'کٹا ہوا روڈ گراس (80 کلو بنڈل)',
+    nameEn: 'Rhodes Grass Hay (80kg Bundle)',
+    nameUr: 'روڈس گراس (80 کلو بنڈل)',
     unitEn: 'Rs. 18/kg (80kg Bundle = Rs. 1,440)',
     unitUr: '18 روپے/کلو (80 کلو بنڈل)',
     marketLocationEn: 'Cattle Colony Road No. 7',
@@ -365,16 +320,16 @@ export const SEED_MANDI_RATES: MandiRateItem[] = [
     ratePkr: 1440,
     previousRatePkr: 1440,
     isFeatured: false,
-    notesEn: 'Fresh cut road grass 80 kg bundle at Rs. 18 per kg.',
-    notesUr: 'تازہ کٹا ہوا روڈ گراس 80 کلو بنڈل (18 روپے فی کلو)۔',
+    notesEn: 'Sun-cured Rhodes grass (Chloris gayana), <12% moisture, 80 kg bundle at Rs. 18/kg.',
+    notesUr: 'دھوپ میں خشک روڈس گراس، کم نمی (<12%)، 80 کلو بنڈل (18 روپے/کلو)۔',
     effectiveDate: TODAY,
     sortOrder: 2,
     updatedAt: new Date().toISOString(),
   },
   {
     id: 'mandi-corn-silage',
-    nameEn: 'Corn Silage Bundle (80kg)',
-    nameUr: 'مکئی سائیلیج بنڈل (80 کلو)',
+    nameEn: 'Silage Bundle (80kg)',
+    nameUr: 'سائیلیج بنڈل (80 کلو)',
     unitEn: 'Rs. 24/kg (60/80/90kg Bundles)',
     unitUr: '24 روپے/کلو (60/80/90 کلو بنڈل)',
     marketLocationEn: 'Karachi Direct Supply',
@@ -465,27 +420,27 @@ export const KEY_BENEFITS = [
 
 export const PAGE_SEO: Record<PageId, { title: string; description: string; path: string }> = {
   home: {
-    title: 'A-H Grass & Silage Karachi – Napier, Corn Grass & Silage',
+    title: 'A-H Grass & Silage Karachi – Rhodes Grass, Napier & Silage',
     description:
-      'Fresh Napier grass (نیپیئر گھاس), corn grass (مکئی گھاس), silage bales, cut road grass & daily Karachi mandi rates in Cattle Colony and Memon Goth.',
+      'Sun-cured Rhodes grass (روڈس گراس), Napier grass (نیپیئر گھاس), corn grass, silage bundles & daily Karachi mandi rates in Cattle Colony and Memon Goth.',
     path: '/',
   },
   mandi: {
-    title: 'Napier & Corn Grass Mandi Rate Karachi – A-H Grass & Silage',
+    title: 'Napier, Corn & Rhodes Grass Mandi Rate Karachi – A-H Grass & Silage',
     description:
-      'Check today’s live Napier grass & corn grass (makai ghass) mandi rate, road grass roll price, and corn silage bale rates in Karachi.',
+      'Check today’s live Napier & corn grass mandi rate, Rhodes grass hay bundle price (Rs. 18/kg), and silage bundle rates (Rs. 24/kg) in Karachi.',
     path: '/mandi-rate',
   },
   products: {
-    title: 'Fodder Products & Daily Rates – A-H Grass & Silage Karachi',
+    title: 'Fodder Products & Nutrition – A-H Grass & Silage Karachi',
     description:
-      'Browse corn silage bales, Napier grass, corn grass (makai ghass), cut road grass rolls, and dry hay rates in PKR.',
+      'Browse silage bundles (60/80/90kg), Rhodes grass hay (80kg), Napier grass, corn grass, and mix grass (36kg/mun) with nutrition specs.',
     path: '/products',
   },
   order: {
-    title: 'Order Napier, Corn Grass & Silage Online – Karachi Delivery',
+    title: 'Order Rhodes Grass, Napier, Corn Grass & Silage – Karachi',
     description:
-      'Place farm delivery or branch pickup orders for Napier grass, corn grass (makai ghass), road grass, and corn silage in Karachi.',
+      'Place farm delivery or pickup orders for Rhodes grass hay bundles, Napier grass, corn grass, mix grass, and silage bundles in Karachi.',
     path: '/order',
   },
   bill: {
@@ -518,6 +473,34 @@ export const PAGE_SEO: Record<PageId, { title: string; description: string; path
     path: '/admin',
   },
 };
+
+export function getBundleSizes(product: ProductItem): ProductBundleSize[] {
+  if (!product.bundleSizes || product.bundleSizes.length === 0) return [];
+  const baseWeight = product.weightKg > 0 ? product.weightKg : product.bundleSizes[0].weightKg;
+  const perKg = product.pricePkr / baseWeight;
+  return product.bundleSizes.map((size) => ({
+    ...size,
+    pricePkr: Math.round(size.weightKg * perKg),
+  }));
+}
+
+export function resolveProductVariant(product: ProductItem, weightKg?: number): ProductItem {
+  const sizes = getBundleSizes(product);
+  if (sizes.length === 0) return product;
+  const chosen = sizes.find((s) => s.weightKg === weightKg) || sizes[0];
+  const perKg = Math.round(chosen.pricePkr / chosen.weightKg);
+  return {
+    ...product,
+    id: `${product.id}-${chosen.weightKg}kg`,
+    nameEn: `${product.nameEn} (${chosen.weightKg}kg)`,
+    nameUr: `${product.nameUr} (${chosen.weightKg} کلو)`,
+    unitEn: `Per Bundle (${chosen.weightKg}kg · Rs. ${perKg}/kg)`,
+    unitUr: `فی بنڈل (${chosen.weightKg} کلو · ${perKg} روپے/کلو)`,
+    weightKg: chosen.weightKg,
+    pricePkr: chosen.pricePkr,
+    bundleSizes: undefined,
+  };
+}
 
 export function formatPkr(amount: number): string {
   const safe = Number.isFinite(amount) ? Math.round(amount) : 0;

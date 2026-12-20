@@ -92,7 +92,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
     onSendRationToBill(draft);
   };
 
-  // Storage math: packed corn silage ~20 kg / cubic foot (~700 kg/m³)
+  // Storage math: packed silage ~20 kg / cubic foot (~700 kg/m³)
   const volumeCuFt = pitLength * pitWidth * pitHeight;
   const capacityKg = volumeCuFt * 20;
   const capacityTons = capacityKg / 1000;
@@ -204,7 +204,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
               </label>
               <label className="sm:col-span-2 space-y-1">
                 <span className="text-xs font-semibold text-[#35573c]">
-                  {isUr ? 'روڈ گراس فی جانور (کلو/دن)' : 'Road Grass / Animal (kg/day)'}
+                  {isUr ? 'روڈس گراس فی جانور (کلو/دن)' : 'Rhodes Grass / Animal (kg/day)'}
                 </span>
                 <input
                   type="number"
@@ -233,7 +233,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-[#f4faf1] border border-[#d8eccf]">
-                  <p className="text-xs text-[#4b6a51]">{isUr ? 'روڈ گراس' : 'Road Grass'}</p>
+                  <p className="text-xs text-[#4b6a51]">{isUr ? 'روڈس گراس' : 'Rhodes Grass'}</p>
                   <p className="text-2xl font-extrabold font-mono tabular-nums text-[#0b3a15] mt-1">
                     {roadUnits}
                   </p>
@@ -307,7 +307,7 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
                 >
                   <option value={36}>36 kg (Corn / Mix Grass Bag · Mun)</option>
                   <option value={60}>60 kg (Silage Bundle)</option>
-                  <option value={80}>80 kg (Silage / Road Grass Bundle)</option>
+                  <option value={80}>80 kg (Silage / Rhodes Grass Bundle)</option>
                   <option value={90}>90 kg (Silage Bundle)</option>
                 </select>
               </label>
@@ -535,8 +535,8 @@ export function ToolsPage({ lang, products, onSendRationToBill }: ToolsPageProps
             </div>
             <p className="text-xs text-[#4b6a51]">
               {isUr
-                ? 'اندازہ 20 کلو فی کیوبک فٹ دبی ہوئی مکئی سائیلیج کثافت کی بنیاد پر ہے۔'
-                : 'Based on standard packed corn silage density (~20 kg per cubic foot).'}
+                ? 'اندازہ 20 کلو فی کیوبک فٹ دبی ہوئی سائیلیج کثافت کی بنیاد پر ہے۔'
+                : 'Based on standard packed silage density (~20 kg per cubic foot).'}
             </p>
           </div>
         </div>

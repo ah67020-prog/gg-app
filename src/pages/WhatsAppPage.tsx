@@ -4,6 +4,8 @@ import {
   BRANCHES,
   buildWhatsAppUrl,
   formatPkr,
+  getBundleSizes,
+  resolveProductVariant,
   type Lang,
   type ProductItem,
 } from '../data/catalog.ts';
@@ -18,7 +20,8 @@ interface WhatsAppPageProps {
 export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
   const isUr = lang === 'ur';
   const [branchId, setBranchId] = useState<'branch1' | 'branch2'>('branch1');
-  const [productId, setProductId] = useState<string>(products[0]?.id || 'corn-silage-bale');
+  const [productId, setProductId] = useState<string>(products[0]?.id || 'silage-bundle');
+  const [selectedBundleWeight, setSelectedBundleWeight] = useState<number>(60);
   const [quantity, setQuantity] = useState<number>(20);
   const [deliveryType, setDeliveryType] = useState<'delivery' | 'pickup'>('delivery');
   const [customerName, setCustomerName] = useState('');
@@ -26,7 +29,17 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
   const [extraNote, setExtraNote] = useState('');
 
   const branch = BRANCHES.find((b) => b.id === branchId) || BRANCHES[0];
-  const product = products.find((p) => p.id === productId) || products[0];
+  const baseProduct = products.find((p) => p.id === productId) || products[0];
+  const bundleSizes = baseProduct ? getBundleSizes(baseProduct) : [];
+  const activeWeight =
+    bundleSizes.length > 0 && bundleSizes.some((s) => s.weightKg === selectedBundleWeight)
+      ? selectedBundleWeight
+      : bundleSizes[0]?.weightKg;
+  const product = baseProduct
+    ? bundleSizes.length > 0
+      ? resolveProductVariant(baseProduct, activeWeight)
+      : baseProduct
+    : undefined;
 
   const generatedMessage = useMemo(() => {
     const productName = product ? (isUr ? product.nameUr : product.nameEn) : '';
@@ -68,8 +81,8 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
     {
       titleEn: "Ask Today's Rates",
       titleUr: 'آج کے ریٹ پوچھیں',
-      msgEn: 'Assalam-o-Alaikum, please share today’s rates for Road Grass, Corn Silage Bales, and Napier / Corn Grass.',
-      msgUr: 'السلام علیکم، براہ کرم آج کے روڈ گراس، مکئی سائیلیج بیلز اور نیپیئر گھاس کے ریٹس بھیج دیں۔',
+      msgEn: 'Assalam-o-Alaikum, please share today’s rates for Rhodes Grass (80kg), Silage Bundles (60/80/90kg), and Napier / Corn Grass.',
+      msgUr: 'السلام علیکم، براہ کرم آج کے روڈس گراس (80 کلو)، سائیلیج بنڈلز اور نیپیئر گھاس کے ریٹس بھیج دیں۔',
     },
     {
       titleEn: 'Bulk Dairy Farm Supply',
@@ -185,7 +198,13 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
               </span>
               <select
                 value={productId}
-                onChange={(e) => setProductId(e.target.value)}
+                onChange={(e) => {
+                  const nextId = e.target.value;
+                  setProductId(nextId);
+                  const nextProduct = products.find((p) => p.id === nextId);
+                  const sizes = nextProduct ? getBundleSizes(nextProduct) : [];
+                  if (sizes.length > 0) setSelectedBundleWeight(sizes[0].weightKg);
+                }}
                 className="w-full h-11 px-3.5 rounded-xl bg-white border border-[#cde4c0] text-sm text-[#0b3a15]"
               >
                 {products.map((p) => (
@@ -195,6 +214,25 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
                 ))}
               </select>
             </label>
+
+            {bundleSizes.length > 0 && (
+              <label className="sm:col-span-2 space-y-1">
+                <span className="text-xs font-semibold text-[#35573c]">
+                  {isUr ? 'بنڈل سائز منتخب کریں' : 'Bundle Size'}
+                </span>
+                <select
+                  value={activeWeight}
+                  onChange={(e) => setSelectedBundleWeight(Number(e.target.value))}
+                  className="w-full h-11 px-3.5 rounded-xl bg-white border border-[#cde4c0] text-sm font-semibold text-[#0b3a15]"
+                >
+                  {bundleSizes.map((size) => (
+                    <option key={size.weightKg} value={size.weightKg}>
+                      {isUr ? size.labelUr : size.labelEn} — {formatPkr(size.pricePkr)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
 
             <label className="space-y-1">
               <span className="text-xs font-semibold text-[#35573c]">{COPY.itemQty[lang]}</span>

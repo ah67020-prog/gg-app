@@ -8,12 +8,21 @@ import {
   ChevronDown,
   ChevronUp,
   Sparkles,
+  Leaf,
+  Droplets,
+  Gauge,
+  Map,
+  Package,
+  Truck,
+  Globe,
 } from 'lucide-react';
 import {
   BRANCHES,
   PRODUCT_IMAGES,
   buildWhatsAppUrl,
   formatPkr,
+  getBundleSizes,
+  resolveProductVariant,
   type Lang,
   type PageId,
   type ProductCategory,
@@ -47,6 +56,7 @@ export function ProductsPage({
   const [search, setSearch] = useState('');
   const [expandedNutritionId, setExpandedNutritionId] = useState<string | null>(null);
   const [aiSelectedId, setAiSelectedId] = useState<string | undefined>(undefined);
+  const [selectedBundleWeights, setSelectedBundleWeights] = useState<Record<string, number>>({});
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -147,14 +157,23 @@ export function ProductsPage({
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((product) => {
+            const bundleSizes = getBundleSizes(product);
+            const selectedWeight =
+              bundleSizes.length > 0
+                ? selectedBundleWeights[product.id] ?? bundleSizes[0].weightKg
+                : product.weightKg;
+            const activeVariant =
+              bundleSizes.length > 0
+                ? resolveProductVariant(product, selectedWeight)
+                : product;
             const name = isUr ? product.nameUr : product.nameEn;
             const summary = isUr ? product.summaryUr : product.summaryEn;
-            const unit = isUr ? product.unitUr : product.unitEn;
+            const unit = isUr ? activeVariant.unitUr : activeVariant.unitEn;
             const nutrition = product.nutrition;
             const isExpanded = expandedNutritionId === product.id;
             const waText = isUr
-              ? `السلام علیکم، مجھے "${product.nameUr}" (${formatPkr(product.pricePkr)} ${product.unitUr}) آرڈر کرنا ہے۔`
-              : `Assalam-o-Alaikum, I would like to order "${product.nameEn}" (${formatPkr(product.pricePkr)} ${product.unitEn}).`;
+              ? `السلام علیکم، مجھے "${activeVariant.nameUr}" (${formatPkr(activeVariant.pricePkr)} ${activeVariant.unitUr}) آرڈر کرنا ہے۔`
+              : `Assalam-o-Alaikum, I would like to order "${activeVariant.nameEn}" (${formatPkr(activeVariant.pricePkr)} ${activeVariant.unitEn}).`;
 
             return (
               <article key={product.id} className="card-3d rounded-3xl overflow-hidden flex flex-col">
@@ -178,6 +197,31 @@ export function ProductsPage({
                     <h2 className="text-lg font-bold text-[#0b3a15] leading-snug">{name}</h2>
                     <p className="text-xs text-[#4b6a51] leading-relaxed">{summary}</p>
                   </div>
+
+                  {/* Bundle Size Dropdown (for multi-size bundles like Silage Bundle) */}
+                  {bundleSizes.length > 0 && (
+                    <label className="block space-y-1">
+                      <span className="text-[11px] font-semibold text-[#35573c]">
+                        {isUr ? 'بنڈل سائز منتخب کریں' : 'Bundle Size'}
+                      </span>
+                      <select
+                        value={selectedWeight}
+                        onChange={(e) =>
+                          setSelectedBundleWeights((prev) => ({
+                            ...prev,
+                            [product.id]: Number(e.target.value),
+                          }))
+                        }
+                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#cde4c0] text-sm font-semibold text-[#0b3a15] focus:outline-none focus:ring-2 focus:ring-[#26942a] cursor-pointer"
+                      >
+                        {bundleSizes.map((size) => (
+                          <option key={size.weightKg} value={size.weightKg}>
+                            {isUr ? size.labelUr : size.labelEn} — {formatPkr(size.pricePkr)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
 
                   {/* Compact Nutrition Summary Strip */}
                   {nutrition && (
@@ -279,7 +323,7 @@ export function ProductsPage({
                   <div className="pt-2 mt-auto border-t border-[#e1f0d9] space-y-3">
                     <div className="flex items-baseline justify-between gap-2">
                       <p className="text-xl font-extrabold font-mono tabular-nums text-[#0b3a15]">
-                        {formatPkr(product.pricePkr)}
+                        {formatPkr(activeVariant.pricePkr)}
                       </p>
                       <span className="text-xs text-[#4a6e51]">{unit}</span>
                     </div>
@@ -287,7 +331,7 @@ export function ProductsPage({
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
-                        onClick={() => onAddToOrder(product)}
+                        onClick={() => onAddToOrder(activeVariant)}
                         className="btn-3d-gold min-h-[42px] px-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                       >
                         <ShoppingCart className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -296,7 +340,7 @@ export function ProductsPage({
 
                       <button
                         type="button"
-                        onClick={() => onAddToBill(product)}
+                        onClick={() => onAddToBill(activeVariant)}
                         className="btn-3d-green min-h-[42px] px-2.5 rounded-xl text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -319,6 +363,83 @@ export function ProductsPage({
             );
           })}
         </div>
+      )}
+
+      {/* Rhodes Grass (Chloris gayana) Specifications — shown under All Fodder & Rhodes Grass */}
+      {(category === 'all' || category === 'road_grass') && (
+        <section className="card-3d rounded-3xl p-5 sm:p-8 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div className="space-y-1.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+                {isUr ? 'Chloris gayana · کوالٹی تفصیلات' : 'Chloris gayana · Supply Specifications'}
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0b3a15]">
+                {isUr ? 'روڈس گراس کی خصوصیات اور سپلائی' : 'Rhodes Grass Quality & Export-Grade Supply'}
+              </h2>
+              <p className="text-sm text-[#436449] max-w-2xl">
+                {isUr
+                  ? 'کراچی میں روزانہ 80 کلو بنڈل (18 روپے/کلو) اور فارم ڈیمانڈ کے مطابق 20 کلو سے 500 کلو بیل دستیاب۔'
+                  : 'Available locally in 80 kg bundles (Rs. 18/kg) and custom compressed bales from 20 kg up to 500 kg on demand.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                icon: Leaf,
+                title: isUr ? 'تازہ، سبز اور نرم گھاس' : 'Fresh, Green & Soft Grass',
+                detail: isUr ? 'ہضم کرنے میں آسان، بہترین رنگ اور خوشبو' : 'Clean, palatable texture for cattle & dairy herds',
+              },
+              {
+                icon: Droplets,
+                title: isUr ? 'نمی 12% سے کم' : 'Moisture Less Than 12%',
+                detail: isUr ? 'پھپھوندی سے پاک اور محفوظ ذخیرہ' : 'Safe long-term storage without mold growth',
+              },
+              {
+                icon: Gauge,
+                title: isUr ? '1,500 ٹن ماہانہ صلاحیت' : '1,500 MT / Month Capability',
+                detail: isUr ? 'سال بھر مسلسل بلک سپلائی' : 'Consistent commercial & farm-scale supply',
+              },
+              {
+                icon: Map,
+                title: isUr ? '900+ ایکڑ سنٹرل پنجاب' : 'Over 900 Acres Central Punjab',
+                detail: isUr ? 'وسیع رقبے پر معیاری کاشت' : 'Cultivated across prime irrigated farmland',
+              },
+              {
+                icon: Map,
+                title: isUr ? '400+ ایکڑ میرپور خاص' : 'Over 400 Acres Mirpur Khas',
+                detail: isUr ? 'سندھ سے کراچی تیز ترین ترسیل' : 'Direct Sindh harvest for fast Karachi supply',
+              },
+              {
+                icon: Package,
+                title: isUr ? 'ڈیمانڈ کے مطابق پیکنگ' : 'Custom Packing Weights',
+                detail: isUr ? '20 کلو سے 500 کلو بیل (اسٹینڈرڈ 80 کلو)' : '20 kg to 500 kg bales (standard 80 kg local bundle)',
+              },
+              {
+                icon: Truck,
+                title: isUr ? '6 تا 18 ٹن فی کنٹینر' : '06 MT to 18 MT / 40ft Container',
+                detail: isUr ? 'ہائی ڈینسٹی کمپریسڈ لوڈنگ' : 'High-density baled loading for bulk transport',
+              },
+              {
+                icon: Globe,
+                title: isUr ? 'ایکس فارم اور CNF سپلائی' : 'EX-FARM & CNF Supply',
+                detail: isUr ? 'مقامی ڈلیوری اور برآمدی شرائط' : 'Flexible delivery terms for farms & trade buyers',
+              },
+            ].map(({ icon: Icon, title, detail }) => (
+              <div
+                key={title}
+                className="rounded-2xl bg-[#f4faf1] border border-[#d8eccf] p-4 space-y-2"
+              >
+                <div className="w-9 h-9 rounded-xl bg-white border border-[#cde4c0] text-[#147425] flex items-center justify-center">
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <h3 className="text-sm font-bold text-[#0b3a15] leading-snug">{title}</h3>
+                <p className="text-xs text-[#4b6a51] leading-relaxed">{detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* AI Fodder Nutrition Calculator */}

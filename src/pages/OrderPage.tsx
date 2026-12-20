@@ -12,6 +12,8 @@ import {
   BRANCHES,
   buildWhatsAppUrl,
   formatPkr,
+  getBundleSizes,
+  resolveProductVariant,
   type Lang,
   type ProductItem,
 } from '../data/catalog.ts';
@@ -69,6 +71,7 @@ export function OrderPage({
   const [trackQuery, setTrackQuery] = useState('');
   const [trackLoading, setTrackLoading] = useState(false);
   const [trackedResult, setTrackedResult] = useState<Awaited<ReturnType<typeof trackOrderByNo>> | 'not_found' | null>(null);
+  const [selectedBundleWeights, setSelectedBundleWeights] = useState<Record<string, number>>({});
 
   const selectedBranch = BRANCHES.find((b) => b.id === branchId) || BRANCHES[0];
 
@@ -374,26 +377,58 @@ export function OrderPage({
                 {isUr ? '1. چارہ منتخب کریں' : '1. Choose Fodder Items'}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {products.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => addProduct(p)}
-                    className="p-3.5 rounded-2xl bg-[#f6fbf3] hover:bg-[#e7f4e0] border border-[#d5ecc9] text-start flex items-center justify-between gap-3 cursor-pointer transition-colors"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#0b3a15] truncate">
-                        {isUr ? p.nameUr : p.nameEn}
-                      </p>
-                      <p className="text-xs text-[#4b6a51]">
-                        {formatPkr(p.pricePkr)} · {isUr ? p.unitUr : p.unitEn}
-                      </p>
+                {products.map((p) => {
+                  const bundleSizes = getBundleSizes(p);
+                  const selectedWeight =
+                    bundleSizes.length > 0
+                      ? selectedBundleWeights[p.id] ?? bundleSizes[0].weightKg
+                      : p.weightKg;
+                  const activeVariant =
+                    bundleSizes.length > 0 ? resolveProductVariant(p, selectedWeight) : p;
+                  return (
+                    <div
+                      key={p.id}
+                      className="p-3.5 rounded-2xl bg-[#f6fbf3] border border-[#d5ecc9] space-y-2.5"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => addProduct(activeVariant)}
+                        className="w-full text-start flex items-center justify-between gap-3 cursor-pointer"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-[#0b3a15] truncate">
+                            {isUr ? p.nameUr : p.nameEn}
+                          </p>
+                          <p className="text-xs text-[#4b6a51]">
+                            {formatPkr(activeVariant.pricePkr)} · {isUr ? activeVariant.unitUr : activeVariant.unitEn}
+                          </p>
+                        </div>
+                        <span className="w-9 h-9 rounded-xl bg-[#147425] hover:bg-[#0e521b] text-white flex items-center justify-center shrink-0 transition-colors">
+                          <Plus className="w-4 h-4" aria-hidden="true" />
+                        </span>
+                      </button>
+                      {bundleSizes.length > 0 && (
+                        <select
+                          aria-label={isUr ? 'بنڈل سائز' : 'Bundle Size'}
+                          value={selectedWeight}
+                          onChange={(e) =>
+                            setSelectedBundleWeights((prev) => ({
+                              ...prev,
+                              [p.id]: Number(e.target.value),
+                            }))
+                          }
+                          className="w-full h-9 px-2.5 rounded-lg bg-white border border-[#cde4c0] text-xs font-semibold text-[#0b3a15] cursor-pointer"
+                        >
+                          {bundleSizes.map((size) => (
+                            <option key={size.weightKg} value={size.weightKg}>
+                              {isUr ? size.labelUr : size.labelEn} — {formatPkr(size.pricePkr)}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </div>
-                    <span className="w-9 h-9 rounded-xl bg-[#147425] text-white flex items-center justify-center shrink-0">
-                      <Plus className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                  </button>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
