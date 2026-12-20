@@ -21,7 +21,7 @@ export default defineConfig(() => {
           name: 'A-H Grass & Silage Karachi',
           short_name: 'AH Grass',
           description:
-            'Daily Napier & Corn Grass mandi rates, online ordering, nutrition calculator & dairy fodder bill maker in Karachi.',
+            'Daily Mix Grass & Corn Silage mandi rates, export grass (Rhodes & Corn Silage), online ordering, nutrition calculator & dairy fodder bill maker in Karachi.',
           theme_color: '#0e521b',
           background_color: '#f4faf1',
           display: 'standalone',
@@ -50,6 +50,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['**/assets/aistudio/**'],
           navigateFallbackDenylist: [/^\/api\//],

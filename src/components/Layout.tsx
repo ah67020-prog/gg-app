@@ -28,7 +28,7 @@ interface LayoutProps {
 
 const DESKTOP_NAV: PageId[] = ['home', 'mandi', 'products', 'order', 'bill', 'whatsapp', 'tools'];
 
-const FOOTER_LINKS: PageId[] = ['home', 'mandi', 'products', 'order', 'bill', 'whatsapp', 'tools', 'about', 'admin'];
+const FOOTER_LINKS: PageId[] = ['home', 'mandi', 'products', 'export', 'order', 'bill', 'whatsapp', 'tools', 'about', 'admin'];
 
 const MOBILE_TABS: Array<{ id: PageId; icon: typeof Home; shortEn: string; shortUr: string }> = [
   { id: 'home', icon: Home, shortEn: 'Home', shortUr: 'ہوم' },
@@ -97,8 +97,21 @@ export function Layout({
             })}
           </nav>
 
-          {/* Zone 3: Install App (PWA) + Language toggle */}
+          {/* Zone 3: Top-right Export button + Install App (PWA) + Language toggle */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('export')}
+              aria-current={page === 'export' ? 'page' : undefined}
+              className={`flex items-center gap-1.5 h-9 px-2.5 sm:px-3.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425] ${
+                page === 'export'
+                  ? 'bg-[#0e521b] text-[#ffe05a] shadow-sm'
+                  : 'bg-[#ffe05a] hover:bg-[#f4c41f] text-[#0b2e10]'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{NAV_LABELS.export[lang]}</span>
+            </button>
             <PWAInstallButton lang={lang} />
             <button
               type="button"
@@ -106,7 +119,6 @@ export function Layout({
               aria-label={isUr ? 'Switch language to English' : 'زبان اردو میں تبدیل کریں'}
               className="flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl bg-[#ebf7e4] hover:bg-[#daf0cf] border border-[#c5e3b6] text-[#0b3a15] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425]"
             >
-              <Globe className="w-3.5 h-3.5 text-[#147425] shrink-0" aria-hidden="true" />
               <span>{isUr ? 'English' : 'اردو'}</span>
             </button>
           </div>

@@ -36,6 +36,7 @@ import { BillMakerPage } from './pages/BillMakerPage.tsx';
 import { WhatsAppPage } from './pages/WhatsAppPage.tsx';
 import { ToolsPage } from './pages/ToolsPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
+import { ExportPage } from './pages/ExportPage.tsx';
 import { AdminPage } from './pages/AdminPage.tsx';
 
 function readPageFromPath(): PageId {
@@ -47,6 +48,16 @@ function readPageFromPath(): PageId {
   if (clean === 'whatsapp') return 'whatsapp';
   if (clean === 'tools') return 'tools';
   if (clean === 'about') return 'about';
+  if (
+    clean === 'export' ||
+    clean === 'export-grass' ||
+    clean === 'rhodes-grass' ||
+    clean === 'rhodes-grass-export' ||
+    clean === 'corn-silage' ||
+    clean === 'corn-silage-export'
+  ) {
+    return 'export';
+  }
   if (clean === 'admin') return 'admin';
   return 'home';
 }
@@ -253,6 +264,7 @@ export default function App() {
         />
       )}
       {page === 'about' && <AboutPage lang={lang} />}
+      {page === 'export' && <ExportPage lang={lang} onNavigate={(p) => navigate(p)} />}
       {page === 'admin' && (
         <AdminPage
           lang={lang}

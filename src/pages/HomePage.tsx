@@ -3,7 +3,6 @@ import {
   MessageCircle,
   Phone,
   MapPin,
-  CheckCircle2,
   ArrowRight,
   ArrowLeft,
   Info,
@@ -14,7 +13,6 @@ import {
 import {
   ASSET_PATHS,
   BRANCHES,
-  KEY_BENEFITS,
   buildWhatsAppUrl,
   formatPkr,
   type Lang,
@@ -24,7 +22,7 @@ import {
 } from '../data/catalog.ts';
 import { COPY } from '../data/translations.ts';
 import { Grass3DBackdrop } from '../components/Grass3DBackdrop.tsx';
-import { InteractiveMilkCan } from '../components/InteractiveMilkCan.tsx';
+import { ExportProcess3D } from '../components/ExportProcess3D.tsx';
 import { SafeImage } from '../components/SafeImage.tsx';
 
 interface HomePageProps {
@@ -246,44 +244,9 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Key Benefits + Interactive 3D Milk Splash */}
+      {/* Interactive 3D Three.js Easy Export Process Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="card-3d rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-5 relative bg-gradient-to-br from-[#0e521b] via-[#1c852c] to-[#46b52e] min-h-[340px] lg:min-h-full">
-            <InteractiveMilkCan lang={lang} />
-          </div>
-
-          <div className="lg:col-span-7 p-6 sm:p-9 lg:p-11 flex flex-col justify-center gap-6">
-            <div className="space-y-1.5">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0b3a15]">
-                {COPY.benefitsHeading[lang]}
-              </h2>
-              <p className="text-sm sm:text-base text-[#3b5e42]">{COPY.benefitsSub[lang]}</p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {KEY_BENEFITS.map((benefit) => (
-                <div
-                  key={benefit.en}
-                  className="p-4 rounded-2xl bg-[#f4faf1] border border-[#dcecd4] flex items-start gap-3"
-                >
-                  <CheckCircle2
-                    className="w-5 h-5 text-[#147425] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div className="space-y-0.5">
-                    <h3 className="text-sm font-bold text-[#0b3a15]">
-                      {isUr ? benefit.ur : benefit.en}
-                    </h3>
-                    <p className="text-xs text-[#4b6a51] leading-relaxed">
-                      {isUr ? benefit.detailUr : benefit.detailEn}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <ExportProcess3D lang={lang} onNavigate={(p) => onNavigate(p)} />
       </section>
 
       {/* Slogan Arch Band */}

@@ -8,6 +8,7 @@ export type PageId =
   | 'whatsapp'
   | 'tools'
   | 'about'
+  | 'export'
   | 'admin';
 export type ProductCategory = 'all' | 'silage' | 'road_grass' | 'green_grass' | 'dry_fodder';
 
@@ -209,8 +210,8 @@ export const SEED_PRODUCTS: ProductItem[] = [
     category: 'green_grass',
     nameEn: 'Mix Grass',
     nameUr: 'مکس کتر',
-    summaryEn: 'Fresh daily mix of Napier and Maize grass packed at 36 kg mun per bag.',
-    summaryUr: 'روزانہ کٹا ہوا تازہ نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
+    summaryEn: 'Daily mix of Napier and Maize grass (mix kuttar / Napier aur makai ki kuttar) packed at 36 kg mun per bag.',
+    summaryUr: 'روزانہ کٹا ہوا نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
     unitEn: 'Per Bag / Mun (36kg)',
     unitUr: 'فی بیگ / من (36 کلو)',
     weightKg: 36,
@@ -238,7 +239,7 @@ export const SEED_PRODUCTS: ProductItem[] = [
     category: 'green_grass',
     nameEn: 'Maize Grass (Makai)',
     nameUr: 'مکئی کتر',
-    summaryEn: 'High-energy fresh cut maize grass (makai) packed at 36 kg mun per bag.',
+    summaryEn: 'High-energy fresh cut maize grass (makai ki kuttar) packed at 36 kg mun per bag.',
     summaryUr: 'زیادہ توانائی والا تازہ مکئی کتر (36 کلو من فی بیگ) جو دودھ کی پیداوار بڑھاتا ہے۔',
     unitEn: 'Per Bag / Mun (36kg)',
     unitUr: 'فی بیگ / من (36 کلو)',
@@ -278,7 +279,7 @@ export const SEED_MANDI_RATES: MandiRateItem[] = [
     ratePkr: 12112,
     previousRatePkr: 11950,
     isFeatured: true,
-    notesEn: 'Morning arrival benchmark rate for Mix Grass (mix of Napier and Maize grass, 36 kg mun per bag) updated by A-H Grass & Silage.',
+    notesEn: 'Morning arrival benchmark rate for Mix Grass / mix kuttar (Napier aur makai ki kuttar, 36 kg mun per bag) updated by A-H Grass & Silage.',
     notesUr: 'صبح کی آمد کا مکس کتر (نیپیئر اور مکئی کتر کا مکس، 36 کلو من فی بیگ) کا بنیادی ریٹ۔ روزانہ اپ ڈیٹ ہوتا ہے۔',
     effectiveDate: TODAY,
     sortOrder: 1,
@@ -329,8 +330,8 @@ export const SEED_MANDI_RATES: MandiRateItem[] = [
     ratePkr: 720,
     previousRatePkr: 700,
     isFeatured: false,
-    notesEn: 'Morning harvested mix of Napier and Maize grass — 36 kg mun per bag.',
-    notesUr: 'صبح کا تازہ نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)۔',
+    notesEn: 'Morning harvested mix of Napier and Maize grass (mix kuttar / Napier aur makai ki kuttar) — 36 kg mun per bag.',
+    notesUr: 'صبح کا نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)۔',
     effectiveDate: TODAY,
     sortOrder: 4,
     updatedAt: new Date().toISOString(),
@@ -378,27 +379,27 @@ export const KEY_BENEFITS = [
 
 export const PAGE_SEO: Record<PageId, { title: string; description: string; path: string }> = {
   home: {
-    title: 'A-H Grass & Silage Karachi – Rhodes Grass, Mix Grass & Silage',
+    title: 'A-H Grass & Silage Karachi – Rhodes Grass, Mix Kuttar & Silage',
     description:
-      'Sun-cured Rhodes grass (روڈس گراس), Mix grass (مکس کتر — mix of Napier and Maize grass), maize grass, silage bundles & daily Karachi mandi rates in Cattle Colony and Memon Goth.',
+      'Sun-cured Rhodes grass (روڈس گراس), Mix grass (mix kuttar / Napier aur makai ki kuttar), maize grass (makai ki kuttar), silage bundles & daily Karachi mandi rates in Cattle Colony and Memon Goth.',
     path: '/',
   },
   mandi: {
-    title: 'Mix, Maize & Rhodes Grass Mandi Rate Karachi – A-H Grass & Silage',
+    title: 'Mix Kuttar, Makai ki Kuttar & Rhodes Grass Mandi Rate Karachi',
     description:
-      'Check today’s live Mix Grass (Napier & Maize mix) mandi rate, Rhodes grass hay bundle price (Rs. 18/kg), and silage bundle rates (Rs. 24/kg) in Karachi.',
+      'Check today’s live Mix Grass (mix kuttar / Napier aur makai ki kuttar) mandi rate, Rhodes grass hay bundle price (Rs. 18/kg), and silage bundle rates (Rs. 24/kg) in Karachi.',
     path: '/mandi-rate',
   },
   products: {
-    title: 'Fodder Products & Nutrition – A-H Grass & Silage Karachi',
+    title: 'Fodder Products, Kuttar & Nutrition – A-H Grass & Silage Karachi',
     description:
-      'Browse silage bundles (60/80/90kg & Bori), Rhodes grass hay (80kg), Mix grass (mix of Napier and Maize grass), and maize grass (36kg/mun) with nutrition specs.',
+      'Browse silage bundles (60/80/90kg & Bori), Rhodes grass hay (80kg), Mix grass (mix kuttar / Napier aur makai ki kuttar), and maize grass (makai ki kuttar, 36kg/mun) with nutrition specs.',
     path: '/products',
   },
   order: {
-    title: 'Order Rhodes Grass, Mix Grass, Maize Grass & Silage – Karachi',
+    title: 'Order Rhodes Grass, Mix Kuttar, Makai ki Kuttar & Silage – Karachi',
     description:
-      'Place farm delivery or pickup orders for Rhodes grass hay bundles, Mix grass (Napier & Maize mix), maize grass, and silage bundles in Karachi.',
+      'Place farm delivery or pickup orders for Rhodes grass hay bundles, Mix grass (mix kuttar), maize grass (makai ki kuttar), and silage bundles in Karachi.',
     path: '/order',
   },
   bill: {
@@ -424,6 +425,12 @@ export const PAGE_SEO: Record<PageId, { title: string; description: string; path
     description:
       'Learn about A-H Grass & Silage serving Karachi dairy farms from Cattle Colony Road No. 7 and Major Fasih, Memon Goth Highway.',
     path: '/about',
+  },
+  export: {
+    title: 'Export Grass: Rhodes Grass & Corn Silage – A-H Pakistan',
+    description:
+      'Export grass from Pakistan: A-grade Rhodes grass hay (Chloris gayana, <12% moisture) & Corn Silage in compressed bales, 40ft container loading, EX-FARM & CNF.',
+    path: '/export',
   },
   admin: {
     title: 'Owner Admin Panel – A-H Grass & Silage',

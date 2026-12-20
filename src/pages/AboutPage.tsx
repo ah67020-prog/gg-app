@@ -219,15 +219,15 @@ export function AboutPage({ lang }: AboutPageProps) {
                 titleUr: 'مکس کتر',
                 rateEn: '36 kg Mun / Bag',
                 rateUr: '36 کلو من / بیگ',
-                descEn: 'Fresh daily mix of Napier and Maize grass packed at 36 kg mun per bag for steady milk yield.',
-                descUr: 'صبح کا تازہ نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
+                descEn: 'Daily mix of Napier and Maize grass (mix kuttar / Napier aur makai ki kuttar) packed at 36 kg mun per bag for steady milk yield.',
+                descUr: 'صبح کا نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
               },
               {
                 titleEn: 'Maize Grass (Makai)',
                 titleUr: 'مکئی کتر',
                 rateEn: '36 kg Mun / Bag',
                 rateUr: '36 کلو من / بیگ',
-                descEn: 'High-energy fresh cut maize grass (makai) packed at 36 kg mun per bag to support milk fat and energy.',
+                descEn: 'High-energy fresh cut maize grass (makai ki kuttar) packed at 36 kg mun per bag to support milk fat and energy.',
                 descUr: 'زیادہ توانائی والا تازہ مکئی کتر (36 کلو من فی بیگ) دودھ کی چکنائی اور پیداوار کے لیے۔',
               },
               {
