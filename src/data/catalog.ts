@@ -24,6 +24,7 @@ export interface BranchInfo {
   phoneDisplay: string;
   whatsappDigits: string;
   mapsQuery: string;
+  mapsUrl?: string;
 }
 
 export interface ProductNutrition {
@@ -98,7 +99,7 @@ export const ASSET_PATHS = {
   heroPasture: '/src/assets/images/hero_grass_pasture_1797787816900.jpg',
   roadGrass: '/src/assets/images/product_road_grass_1797787816242.jpg',
   silage: '/src/assets/images/product_silage_bales_1797787817749.jpg',
-  freshGrass: '/src/assets/images/product_fresh_grass_1797787818280.jpg',
+  freshGrass: '/src/assets/images/mix_maize_field_1797797688178.jpg',
   maizeGrass: '/src/assets/images/maize_grass_field_1797790591633.jpg',
   milkCan: '/src/assets/images/benefits_milk_can_1797787818390.jpg',
   originalPoster: '/assets/aistudio/image_8a951ee1.png',
@@ -110,6 +111,20 @@ export const PRODUCT_IMAGES: Record<ProductItem['imageKey'], string> = {
   fresh_grass: ASSET_PATHS.freshGrass,
   maize_grass: ASSET_PATHS.maizeGrass,
 };
+
+export const OFFICIAL_WHATSAPP_URL = 'https://wa.me/923055221857';
+
+export function buildOfficialWhatsAppUrl(message?: string): string {
+  if (!message || !message.trim()) return OFFICIAL_WHATSAPP_URL;
+  return `${OFFICIAL_WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+}
+
+export function getBranchMapsUrl(branch: BranchInfo): string {
+  return (
+    branch.mapsUrl ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.mapsQuery)}`
+  );
+}
 
 export const BRANCHES: BranchInfo[] = [
   {
@@ -124,19 +139,21 @@ export const BRANCHES: BranchInfo[] = [
     phoneDisplay: '0305-5221857',
     whatsappDigits: '923055221857',
     mapsQuery: 'Road No 7 Cattle Colony Near Gujar Chowk Karachi',
+    mapsUrl: 'https://maps.app.goo.gl/4yLPrym4wN28T8VN8',
   },
   {
     id: 'branch2',
-    labelEn: 'Second Branch',
-    labelUr: 'دوسری برانچ',
-    nameEn: 'A-H Grass & Silage — Memon Goth',
-    nameUr: 'اے ایچ گھاس اینڈ سائیلیج — میمن گوٹھ',
-    addressEn: 'Major Fasih, Memon Goth Highway, Near Sulangi Stop.',
-    addressUr: 'میجر فصیح، میمن گوٹھ ہائی وے، نزد سولنگی اسٹاپ۔',
+    labelEn: 'Second Branch · Super Highway',
+    labelUr: 'دوسری برانچ · سپر ہائی وے',
+    nameEn: 'A-H Grass & Silage — Super Highway (Memon Goth)',
+    nameUr: 'اے ایچ گھاس اینڈ سائیلیج — سپر ہائی وے (میمن گوٹھ)',
+    addressEn: 'Super Highway / Major Fasih, Memon Goth Highway, Near Sulangi Stop.',
+    addressUr: 'سپر ہائی وے / میجر فصیح، میمن گوٹھ ہائی وے، نزد سولنگی اسٹاپ۔',
     phone: '03181199520',
     phoneDisplay: '0318-1199520',
     whatsappDigits: '923181199520',
     mapsQuery: 'Major Fasih Memon Goth Highway Near Sulangi Stop Karachi',
+    mapsUrl: 'https://maps.app.goo.gl/afE3mpm3fmh2Qin47',
   },
 ];
 
@@ -206,48 +223,19 @@ export const SEED_PRODUCTS: ProductItem[] = [
     },
   },
   {
-    id: 'fresh-green-grass',
-    category: 'green_grass',
-    nameEn: 'Mix Grass',
-    nameUr: 'مکس کتر',
-    summaryEn: 'Daily mix of Napier and Maize grass (mix kuttar / Napier aur makai ki kuttar) packed at 36 kg mun per bag.',
-    summaryUr: 'روزانہ کٹا ہوا نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
-    unitEn: 'Per Bag / Mun (36kg)',
-    unitUr: 'فی بیگ / من (36 کلو)',
-    weightKg: 36,
-    pricePkr: 720,
-    inStock: true,
-    imageKey: 'fresh_grass',
-    sortOrder: 5,
-    nutrition: {
-      dryMatterPct: 22,
-      crudeProteinPct: 9.8,
-      tdnPct: 58,
-      ndfFiberPct: 59,
-      moisturePct: 78,
-      calciumPct: 0.42,
-      phosphorusPct: 0.26,
-      meMjPerKgDm: 8.9,
-      dailyIntakeEn: '15–25 kg/head/day',
-      dailyIntakeUr: '15 تا 25 کلو فی جانور روزانہ',
-      bestForEn: 'Milking buffaloes, dairy cows & growing heifers',
-      bestForUr: 'دودھ دینے والی بھینسیں، گائے اور بڑھتی بچھڑیاں',
-    },
-  },
-  {
     id: 'alfalfa-green-mix',
     category: 'green_grass',
-    nameEn: 'Maize Grass (Makai)',
-    nameUr: 'مکئی کتر',
-    summaryEn: 'High-energy fresh cut maize grass (makai ki kuttar) packed at 36 kg mun per bag.',
-    summaryUr: 'زیادہ توانائی والا تازہ مکئی کتر (36 کلو من فی بیگ) جو دودھ کی پیداوار بڑھاتا ہے۔',
+    nameEn: 'Pure Maize Grass (Kuttar)',
+    nameUr: 'خالص مکئی کتر',
+    summaryEn: 'Pure Maize Grass (makai ki kuttar) — high-energy cut fodder packed at 36 kg mun per bag.',
+    summaryUr: 'زیادہ توانائی والا خالص مکئی کتر (36 کلو من فی بیگ) جو دودھ کی پیداوار بڑھاتا ہے۔',
     unitEn: 'Per Bag / Mun (36kg)',
     unitUr: 'فی بیگ / من (36 کلو)',
     weightKg: 36,
     pricePkr: 920,
     inStock: true,
     imageKey: 'maize_grass',
-    sortOrder: 6,
+    sortOrder: 5,
     nutrition: {
       dryMatterPct: 24,
       crudeProteinPct: 8.5,
@@ -261,6 +249,35 @@ export const SEED_PRODUCTS: ProductItem[] = [
       dailyIntakeUr: '15 تا 22 کلو فی جانور روزانہ',
       bestForEn: 'Boosting daily milk fat & body energy',
       bestForUr: 'دودھ کی چکنائی اور توانائی بڑھانے کے لیے',
+    },
+  },
+  {
+    id: 'fresh-green-grass',
+    category: 'green_grass',
+    nameEn: 'Mix Grass',
+    nameUr: 'مکس کتر',
+    summaryEn: 'Mix of Napier and Maize grass (mix kuttar / Napier aur makai ki kuttar) packed at 36 kg mun per bag.',
+    summaryUr: 'نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
+    unitEn: 'Per Bag / Mun (36kg)',
+    unitUr: 'فی بیگ / من (36 کلو)',
+    weightKg: 36,
+    pricePkr: 720,
+    inStock: true,
+    imageKey: 'fresh_grass',
+    sortOrder: 6,
+    nutrition: {
+      dryMatterPct: 22,
+      crudeProteinPct: 9.8,
+      tdnPct: 58,
+      ndfFiberPct: 59,
+      moisturePct: 78,
+      calciumPct: 0.42,
+      phosphorusPct: 0.26,
+      meMjPerKgDm: 8.9,
+      dailyIntakeEn: '15–25 kg/head/day',
+      dailyIntakeUr: '15 تا 25 کلو فی جانور روزانہ',
+      bestForEn: 'Milking buffaloes, dairy cows & growing heifers',
+      bestForUr: 'دودھ دینے والی بھینسیں، گائے اور بڑھتی بچھڑیاں',
     },
   },
 ];

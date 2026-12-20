@@ -13,7 +13,8 @@ import {
 import {
   ASSET_PATHS,
   BRANCHES,
-  buildWhatsAppUrl,
+  OFFICIAL_WHATSAPP_URL,
+  getBranchMapsUrl,
   formatPkr,
   type Lang,
   type MandiRateItem,
@@ -60,10 +61,10 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
       key: 'green_grass' as const,
       title: COPY.flagshipGrassTitle[lang],
       subtitle: COPY.flagshipGrassDesc[lang],
-      image: ASSET_PATHS.freshGrass,
-      alt: 'Tall fresh vibrant green fodder grass with morning dew',
-      noteEn: 'Morning harvest · Tender green leaf · Rich fiber',
-      noteUr: 'صبح کی کٹائی · نرم ہرا چارہ · بہترین ریشہ',
+      image: ASSET_PATHS.maizeGrass,
+      alt: 'Pure Maize Grass (Kuttar) lush green maize field',
+      noteEn: 'Morning harvest · Pure makai ki kuttar · High energy',
+      noteUr: 'صبح کی کٹائی · خالص مکئی کتر · بھرپور توانائی',
     },
   ];
 
@@ -119,14 +120,15 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
                 <span>{COPY.ctaBill[lang]}</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('whatsapp')}
-                className="min-h-[48px] px-5 py-3 rounded-xl bg-white/14 hover:bg-white/24 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+              <a
+                href={OFFICIAL_WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="min-h-[48px] px-5 py-3 rounded-xl bg-white/14 hover:bg-white/24 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{COPY.ctaWhatsApp[lang]}</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -327,12 +329,7 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
                   <span>{branch.phone}</span>
                 </a>
                 <a
-                  href={buildWhatsAppUrl(
-                    branch.whatsappDigits,
-                    isUr
-                      ? `السلام علیکم، ${branch.labelUr} سے چارے کے آرڈر اور ریٹ کی معلومات درکار ہیں۔`
-                      : `Assalam-o-Alaikum, I need fodder rates and order details from ${branch.labelEn}.`
-                  )}
+                  href={OFFICIAL_WHATSAPP_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="min-h-[44px] px-4 py-2 rounded-xl bg-[#ebf7e4] hover:bg-[#d8eccd] text-[#0b3a15] text-sm font-semibold inline-flex items-center gap-2 transition-colors"
@@ -341,7 +338,7 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
                   <span>WhatsApp</span>
                 </a>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.mapsQuery)}`}
+                  href={getBranchMapsUrl(branch)}
                   target="_blank"
                   rel="noreferrer"
                   className="min-h-[44px] px-4 py-2 rounded-xl border border-[#cde4c0] hover:bg-[#f4faf1] text-[#0b3a15] text-sm font-medium inline-flex items-center gap-1.5 transition-colors"

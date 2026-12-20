@@ -8,8 +8,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import {
-  BRANCHES,
-  buildWhatsAppUrl,
+  OFFICIAL_WHATSAPP_URL,
   formatPkr,
   type Lang,
   type MandiHistoryEntry,
@@ -114,9 +113,10 @@ export function MandiRatePage({
             <span>{COPY.copyReceipt[lang]}</span>
           </button>
           <a
-            href={buildWhatsAppUrl(BRANCHES[0].whatsappDigits, buildShareText())}
+            href={OFFICIAL_WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
+            onClick={() => void handleCopy()}
             className="btn-3d-green min-h-[44px] px-5 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4" aria-hidden="true" />

@@ -17,7 +17,7 @@ export const CATEGORY_LABELS: Record<ProductCategory, Record<Lang, string>> = {
   all: { en: 'All Fodder', ur: 'تمام چارہ' },
   silage: { en: 'Silage', ur: 'سائیلیج' },
   road_grass: { en: 'Rhodes Grass', ur: 'روڈس گراس' },
-  green_grass: { en: 'Mix Grass', ur: 'مکس کتر' },
+  green_grass: { en: 'Maize & Mix Grass', ur: 'مکئی اور مکس کتر' },
   dry_fodder: { en: 'Dry Fodder', ur: 'خشک چارہ' },
 };
 
@@ -69,8 +69,8 @@ export const COPY = {
     en: 'A-Quality Silage · Bundles & Bori',
     ur: 'اے کوالٹی سائلیج، بہترین پیکیجنگ اور بوری میں بھی دستیاب',
   },
-  flagshipGrassTitle: { en: 'Mix Grass', ur: 'مکس کتر' },
-  flagshipGrassDesc: { en: 'Mix of Napier & Maize Grass (Mix Kuttar)', ur: 'نیپیئر اور مکئی کتر کا مکس' },
+  flagshipGrassTitle: { en: 'Maize Grass', ur: 'مکئی کتر' },
+  flagshipGrassDesc: { en: 'Pure Maize Grass (Kuttar)', ur: 'خالص مکئی کتر' },
 
   benefitsHeading: { en: 'Key Benefits', ur: 'اہم فوائد' },
   benefitsSub: {
@@ -89,7 +89,7 @@ export const COPY = {
     en: 'Add fodder straight to your online order or Bill Maker invoice.',
     ur: 'چارہ سیدھا آن لائن آرڈر یا بل میکر میں شامل کریں۔',
   },
-  addToOrder: { en: 'Add to Order', ur: 'آرڈر میں شامل' },
+  addToOrder: { en: 'Add to Cart', ur: 'کارٹ میں شامل' },
   addToBill: { en: 'Add to Bill', ur: 'بل میں شامل' },
   inStock: { en: 'Available Today', ur: 'آج دستیاب ہے' },
   outOfStock: { en: 'Ask Availability', ur: 'دستیابی پوچھیں' },

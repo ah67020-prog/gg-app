@@ -10,7 +10,8 @@ import {
 } from 'lucide-react';
 import {
   BRANCHES,
-  buildWhatsAppUrl,
+  OFFICIAL_WHATSAPP_URL,
+  buildOfficialWhatsAppUrl,
   formatPkr,
   getBundleSizes,
   resolveProductVariant,
@@ -111,7 +112,7 @@ export function OrderPage({
     }
   };
 
-  const buildOrderWhatsApp = (order: CustomerOrder) => {
+  const buildOrderMessageText = (order: CustomerOrder) => {
     const branch = BRANCHES.find((b) => b.id === order.branchId) || BRANCHES[0];
     const lines = [
       isUr ? '🌿 *نیا آن لائن آرڈر — اے ایچ گھاس اینڈ سائیلیج*' : '🌿 *New Online Order — A-H Grass & Silage*',
@@ -130,7 +131,37 @@ export function OrderPage({
       `*${isUr ? 'کل رقم' : 'Total'}: ${formatPkr(order.totalAmount)}*`,
       order.notes ? `${isUr ? 'نوٹ' : 'Note'}: ${order.notes}` : '',
     ].filter(Boolean);
-    return buildWhatsAppUrl(branch.whatsappDigits, lines.join('\n'));
+    return lines.join('\n');
+  };
+
+  const buildCartWhatsAppText = () => {
+    const lines = [
+      isUr ? '🌿 *کارٹ آرڈر — اے ایچ گھاس اینڈ سائیلیج*' : '🌿 *Cart Order — A-H Grass & Silage*',
+      `${isUr ? 'برانچ' : 'Branch'}: ${isUr ? selectedBranch.labelUr : selectedBranch.labelEn}`,
+      customerName.trim() ? `${isUr ? 'نام' : 'Name'}: ${customerName.trim()}` : '',
+      customerPhone.trim() ? `${isUr ? 'فون' : 'Phone'}: ${customerPhone.trim()}` : '',
+      `${isUr ? 'طریقہ' : 'Type'}: ${deliveryType === 'delivery' ? (isUr ? 'فارم ڈلیوری' : 'Farm Delivery') : (isUr ? 'برانچ پک اپ' : 'Branch Pickup')}`,
+      customerAddress.trim() ? `${isUr ? 'پتہ' : 'Address'}: ${customerAddress.trim()}` : '',
+      '------------------------',
+      ...cartItems.map((i) => `• ${i.name} × ${i.quantity} = ${formatPkr(i.quantity * i.rate)}`),
+      '------------------------',
+      `*${isUr ? 'کل رقم' : 'Total'}: ${formatPkr(subtotal)}*`,
+      notes.trim() ? `${isUr ? 'نوٹ' : 'Note'}: ${notes.trim()}` : '',
+    ].filter(Boolean);
+    return lines.join('\n');
+  };
+
+  const copyForOfficialWhatsApp = (text: string) => {
+    try {
+      void navigator.clipboard?.writeText(text);
+    } catch {
+      // Ignore clipboard restrictions
+    }
+    onNotify(
+      isUr
+        ? 'آرڈر تفصیل کاپی ہو گئی — آفیشل واٹس ایپ کھل رہا ہے'
+        : 'Order copied — opening official WhatsApp'
+    );
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -347,9 +378,10 @@ export function OrderPage({
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <a
-              href={buildOrderWhatsApp(confirmedOrder)}
+              href={buildOfficialWhatsAppUrl(buildOrderMessageText(confirmedOrder))}
               target="_blank"
               rel="noreferrer"
+              onClick={() => copyForOfficialWhatsApp(buildOrderMessageText(confirmedOrder))}
               className="btn-3d-green min-h-[48px] px-6 rounded-xl text-white text-sm font-bold inline-flex items-center gap-2"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
@@ -453,54 +485,71 @@ export function OrderPage({
                     : 'Tap any product above to add it to your order.'}
                 </p>
               ) : (
-                <div className="divide-y divide-[#e2f0da]">
-                  {cartItems.map((row) => (
-                    <div
-                      key={row.id}
-                      className="py-3 flex flex-wrap items-center justify-between gap-3"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <p className="text-sm font-bold text-[#0b3a15]">{row.name}</p>
-                        <p className="text-xs text-[#4b6a51] font-mono tabular-nums">
-                          {formatPkr(row.rate)} · {row.unit}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <div className="flex items-center bg-white border border-[#cde4c0] rounded-lg h-9">
+                <div className="space-y-4">
+                  <div className="divide-y divide-[#e2f0da]">
+                    {cartItems.map((row) => (
+                      <div
+                        key={row.id}
+                        className="py-3 flex flex-wrap items-center justify-between gap-3"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-bold text-[#0b3a15]">{row.name}</p>
+                          <p className="text-xs text-[#4b6a51] font-mono tabular-nums">
+                            {formatPkr(row.rate)} · {row.unit}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center bg-white border border-[#cde4c0] rounded-lg h-9">
+                            <button
+                              type="button"
+                              onClick={() => updateQty(row.id, row.quantity - 1)}
+                              aria-label="Decrease quantity"
+                              className="w-8 h-full flex items-center justify-center cursor-pointer"
+                            >
+                              <Minus className="w-3.5 h-3.5" aria-hidden="true" />
+                            </button>
+                            <span className="w-9 text-center font-mono tabular-nums text-sm font-bold">
+                              {row.quantity}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => updateQty(row.id, row.quantity + 1)}
+                              aria-label="Increase quantity"
+                              className="w-8 h-full flex items-center justify-center cursor-pointer"
+                            >
+                              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                            </button>
+                          </div>
+                          <p className="w-24 text-end font-mono tabular-nums text-sm font-bold text-[#0e521b]">
+                            {formatPkr(row.quantity * row.rate)}
+                          </p>
                           <button
                             type="button"
-                            onClick={() => updateQty(row.id, row.quantity - 1)}
-                            aria-label="Decrease quantity"
-                            className="w-8 h-full flex items-center justify-center cursor-pointer"
+                            onClick={() => updateQty(row.id, 0)}
+                            aria-label="Remove item"
+                            className="w-9 h-9 rounded-lg text-red-700 hover:bg-red-50 flex items-center justify-center cursor-pointer"
                           >
-                            <Minus className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
-                          <span className="w-9 text-center font-mono tabular-nums text-sm font-bold">
-                            {row.quantity}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => updateQty(row.id, row.quantity + 1)}
-                            aria-label="Increase quantity"
-                            className="w-8 h-full flex items-center justify-center cursor-pointer"
-                          >
-                            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                            <Trash2 className="w-4 h-4" aria-hidden="true" />
                           </button>
                         </div>
-                        <p className="w-24 text-end font-mono tabular-nums text-sm font-bold text-[#0e521b]">
-                          {formatPkr(row.quantity * row.rate)}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => updateQty(row.id, 0)}
-                          aria-label="Remove item"
-                          className="w-9 h-9 rounded-lg text-red-700 hover:bg-red-50 flex items-center justify-center cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" aria-hidden="true" />
-                        </button>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+
+                  <a
+                    href={buildOfficialWhatsAppUrl(buildCartWhatsAppText())}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => copyForOfficialWhatsApp(buildCartWhatsAppText())}
+                    className="btn-3d-green w-full min-h-[46px] px-5 rounded-xl text-white text-sm font-bold inline-flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      {isUr
+                        ? 'کارٹ سیدھا آفیشل واٹس ایپ پر آرڈر کریں'
+                        : 'Order Cart Directly on Official WhatsApp'}
+                    </span>
+                  </a>
                 </div>
               )}
             </div>
@@ -678,6 +727,25 @@ export function OrderPage({
             >
               {submitting ? '...' : COPY.placeOrder[lang]}
             </button>
+
+            <a
+              href={
+                cartItems.length > 0
+                  ? buildOfficialWhatsAppUrl(buildCartWhatsAppText())
+                  : OFFICIAL_WHATSAPP_URL
+              }
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => {
+                if (cartItems.length > 0) {
+                  copyForOfficialWhatsApp(buildCartWhatsAppText());
+                }
+              }}
+              className="btn-3d-green w-full min-h-[46px] px-5 rounded-xl text-white font-bold text-sm inline-flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{COPY.ctaWhatsApp[lang]}</span>
+            </a>
           </div>
         </form>
       )}

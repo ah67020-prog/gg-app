@@ -10,7 +10,14 @@ import {
   ClipboardList,
   Package,
 } from 'lucide-react';
-import { ASSET_PATHS, BRANCHES, KEY_BENEFITS, buildWhatsAppUrl, type Lang } from '../data/catalog.ts';
+import {
+  ASSET_PATHS,
+  BRANCHES,
+  KEY_BENEFITS,
+  OFFICIAL_WHATSAPP_URL,
+  getBranchMapsUrl,
+  type Lang,
+} from '../data/catalog.ts';
 import { COPY } from '../data/translations.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
 
@@ -76,12 +83,7 @@ export function AboutPage({ lang }: AboutPageProps) {
               <span>ahgrassandsilage.com</span>
             </a>
             <a
-              href={buildWhatsAppUrl(
-                BRANCHES[0].whatsappDigits,
-                isUr
-                  ? 'السلام علیکم، اے ایچ گھاس اینڈ سائیلیج سے رابطہ کرنا چاہتا ہوں۔'
-                  : 'Assalam-o-Alaikum, I would like to connect with A-H Grass & Silage.'
-              )}
+              href={OFFICIAL_WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
               className="btn-3d-green min-h-[44px] px-5 py-2 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2"
@@ -223,12 +225,12 @@ export function AboutPage({ lang }: AboutPageProps) {
                 descUr: 'صبح کا نیپیئر اور مکئی کتر کا مکس (36 کلو من فی بیگ)، ریشے اور توانائی سے بھرپور۔',
               },
               {
-                titleEn: 'Maize Grass (Makai)',
-                titleUr: 'مکئی کتر',
+                titleEn: 'Pure Maize Grass (Kuttar)',
+                titleUr: 'خالص مکئی کتر',
                 rateEn: '36 kg Mun / Bag',
                 rateUr: '36 کلو من / بیگ',
-                descEn: 'High-energy fresh cut maize grass (makai ki kuttar) packed at 36 kg mun per bag to support milk fat and energy.',
-                descUr: 'زیادہ توانائی والا تازہ مکئی کتر (36 کلو من فی بیگ) دودھ کی چکنائی اور پیداوار کے لیے۔',
+                descEn: 'Pure Maize Grass (makai ki kuttar) packed at 36 kg mun per bag to support milk fat and energy.',
+                descUr: 'زیادہ توانائی والا خالص مکئی کتر (36 کلو من فی بیگ) دودھ کی چکنائی اور پیداوار کے لیے۔',
               },
               {
                 titleEn: 'Daily Karachi Mandi Supply',
@@ -286,7 +288,7 @@ export function AboutPage({ lang }: AboutPageProps) {
                   <span>{branch.phone}</span>
                 </a>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.mapsQuery)}`}
+                  href={getBranchMapsUrl(branch)}
                   target="_blank"
                   rel="noreferrer"
                   className="min-h-[44px] px-4 rounded-xl bg-[#ebf7e4] hover:bg-[#d8eccd] text-[#0b3a15] text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"

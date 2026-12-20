@@ -14,7 +14,7 @@ import {
   Sprout,
   Ship,
 } from 'lucide-react';
-import { BRANCHES, buildWhatsAppUrl, type Lang, type PageId } from '../data/catalog.ts';
+import { OFFICIAL_WHATSAPP_URL, type Lang, type PageId } from '../data/catalog.ts';
 
 interface ExportProcess3DProps {
   lang: Lang;
@@ -890,12 +890,7 @@ export function ExportProcess3D({ lang, onNavigate }: ExportProcess3DProps) {
             <ArrowIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
           <a
-            href={buildWhatsAppUrl(
-              BRANCHES[0].whatsappDigits,
-              isUr
-                ? 'السلام علیکم، مجھے روڈس گراس اور کارن سائیلیج کے آسان ایکسپورٹ طریقہ کار اور ریٹس کی تفصیل چاہئے۔'
-                : 'Assalam-o-Alaikum, I would like details on your 4-step export process and EX-FARM / CNF rates for Rhodes Grass & Corn Silage.'
-            )}
+            href={OFFICIAL_WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
             className="btn-3d-green min-h-[42px] px-4 rounded-xl text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap"

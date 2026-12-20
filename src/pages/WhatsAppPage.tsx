@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { MessageCircle, Phone, Copy, Send, MapPin } from 'lucide-react';
 import {
   BRANCHES,
-  buildWhatsAppUrl,
+  OFFICIAL_WHATSAPP_URL,
+  buildOfficialWhatsAppUrl,
+  getBranchMapsUrl,
   formatPkr,
   getBundleSizes,
   resolveProductVariant,
@@ -124,6 +126,30 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
         </p>
       </div>
 
+      {/* Official WhatsApp Business Banner */}
+      <div className="forest-arch-3d rounded-3xl p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#ffe05a]">
+            {isUr ? 'آفیشل واٹس ایپ بزنس' : 'Official WhatsApp Business'}
+          </p>
+          <h2 className="text-xl font-extrabold">
+            {isUr ? 'اے ایچ گھاس اینڈ سائیلیج — آفیشل واٹس ایپ' : 'A-H Grass & Silage — Official WhatsApp'}
+          </h2>
+          <p className="text-xs sm:text-sm text-white/85" dir="ltr">
+            {OFFICIAL_WHATSAPP_URL}
+          </p>
+        </div>
+        <a
+          href={OFFICIAL_WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="btn-3d-gold min-h-[46px] px-5 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+        >
+          <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{isUr ? 'آفیشل واٹس ایپ کھولیں' : 'Open Official WhatsApp'}</span>
+        </a>
+      </div>
+
       {/* Direct branch cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {BRANCHES.map((b) => {
@@ -160,10 +186,7 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
 
               <div className="flex flex-wrap gap-2.5 pt-4">
                 <a
-                  href={buildWhatsAppUrl(
-                    b.whatsappDigits,
-                    isUr ? 'السلام علیکم اے ایچ گھاس اینڈ سائیلیج!' : 'Assalam-o-Alaikum A-H Grass & Silage!'
-                  )}
+                  href={OFFICIAL_WHATSAPP_URL}
                   target="_blank"
                   rel="noreferrer"
                   onClick={(e) => e.stopPropagation()}
@@ -179,6 +202,16 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
                 >
                   <Phone className="w-4 h-4 text-[#147425]" aria-hidden="true" />
                   <span>{COPY.ctaCallNow[lang]}</span>
+                </a>
+                <a
+                  href={getBranchMapsUrl(b)}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="min-h-[42px] px-4 rounded-xl border border-[#cde4c0] hover:bg-[#f4faf1] text-[#0b3a15] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
+                >
+                  <MapPin className="w-4 h-4 text-[#147425]" aria-hidden="true" />
+                  <span>{COPY.ctaDirections[lang]}</span>
                 </a>
               </div>
             </div>
@@ -326,7 +359,7 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
 
           <div className="grid grid-cols-2 gap-2.5">
             <a
-              href={buildWhatsAppUrl(branch.whatsappDigits, generatedMessage)}
+              href={buildOfficialWhatsAppUrl(generatedMessage)}
               target="_blank"
               rel="noreferrer"
               className="btn-3d-green col-span-2 min-h-[48px] px-5 rounded-xl text-white font-bold text-sm inline-flex items-center justify-center gap-2"
@@ -362,7 +395,7 @@ export function WhatsAppPage({ lang, products, onNotify }: WhatsAppPageProps) {
                 </div>
                 <div className="flex items-center gap-2.5 pt-1">
                   <a
-                    href={buildWhatsAppUrl(branch.whatsappDigits, body)}
+                    href={buildOfficialWhatsAppUrl(body)}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-3d-green min-h-[40px] px-4 rounded-xl text-white text-xs font-semibold inline-flex items-center gap-1.5"

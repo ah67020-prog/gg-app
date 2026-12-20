@@ -17,9 +17,8 @@ import {
   Globe,
 } from 'lucide-react';
 import {
-  BRANCHES,
+  buildOfficialWhatsAppUrl,
   PRODUCT_IMAGES,
-  buildWhatsAppUrl,
   formatPkr,
   getBundleSizes,
   resolveProductVariant,
@@ -28,6 +27,7 @@ import {
   type ProductCategory,
   type ProductItem,
 } from '../data/catalog.ts';
+import type { BillLineItem } from '../lib/storage.ts';
 import { CATEGORY_LABELS, COPY } from '../data/translations.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
 import { AiNutritionPanel } from '../components/AiNutritionPanel.tsx';
@@ -36,9 +36,11 @@ interface ProductsPageProps {
   lang: Lang;
   products: ProductItem[];
   initialCategory: ProductCategory;
+  cartItems: BillLineItem[];
   onAddToOrder: (product: ProductItem) => void;
   onAddToBill: (product: ProductItem) => void;
   onNavigate: (page: PageId) => void;
+  onNotify: (msg: string) => void;
 }
 
 const CATEGORIES: ProductCategory[] = ['all', 'silage', 'road_grass', 'green_grass'];
@@ -47,9 +49,11 @@ export function ProductsPage({
   lang,
   products,
   initialCategory,
+  cartItems,
   onAddToOrder,
   onAddToBill,
   onNavigate,
+  onNotify,
 }: ProductsPageProps) {
   const isUr = lang === 'ur';
   const [category, setCategory] = useState<ProductCategory>(initialCategory);
@@ -58,18 +62,75 @@ export function ProductsPage({
   const [aiSelectedId, setAiSelectedId] = useState<string | undefined>(undefined);
   const [selectedBundleWeights, setSelectedBundleWeights] = useState<Record<string, number>>({});
 
+  const cartTotal = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.quantity * item.rate, 0),
+    [cartItems]
+  );
+  const cartQty = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.quantity, 0),
+    [cartItems]
+  );
+
+  const copyOrderForWhatsApp = (text: string) => {
+    try {
+      void navigator.clipboard?.writeText(text);
+    } catch {
+      // Ignore clipboard restrictions
+    }
+    onNotify(
+      isUr
+        ? 'آرڈر کاپی ہو گیا — آفیشل واٹس ایپ کھل رہا ہے'
+        : 'Order copied — opening official WhatsApp'
+    );
+  };
+
+  const buildCartOrderText = (extraProduct?: ProductItem) => {
+    const combined = [...cartItems];
+    if (extraProduct) {
+      const idx = combined.findIndex((row) => row.productId === extraProduct.id);
+      if (idx >= 0) {
+        combined[idx] = { ...combined[idx], quantity: combined[idx].quantity + 1 };
+      } else {
+        combined.push({
+          id: `temp-${extraProduct.id}`,
+          productId: extraProduct.id,
+          name: isUr ? extraProduct.nameUr : extraProduct.nameEn,
+          unit: isUr ? extraProduct.unitUr : extraProduct.unitEn,
+          quantity: 1,
+          rate: extraProduct.pricePkr,
+        });
+      }
+    }
+    const total = combined.reduce((sum, row) => sum + row.quantity * row.rate, 0);
+    return [
+      isUr ? '🌿 *واٹس ایپ آرڈر — اے ایچ گھاس اینڈ سائیلیج*' : '🌿 *WhatsApp Order — A-H Grass & Silage*',
+      ...combined.map((i) => `• ${i.name} × ${i.quantity} = ${formatPkr(i.quantity * i.rate)}`),
+      `*${isUr ? 'کل رقم' : 'Total'}: ${formatPkr(total)}*`,
+    ].join('\n');
+  };
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return products.filter((p) => {
-      if (category !== 'all' && p.category !== category) return false;
-      if (!q) return true;
-      return (
-        p.nameEn.toLowerCase().includes(q) ||
-        p.nameUr.toLowerCase().includes(q) ||
-        p.summaryEn.toLowerCase().includes(q) ||
-        p.summaryUr.toLowerCase().includes(q)
-      );
-    });
+    return products
+      .filter((p) => {
+        if (category !== 'all' && p.category !== category) return false;
+        if (!q) return true;
+        return (
+          p.nameEn.toLowerCase().includes(q) ||
+          p.nameUr.toLowerCase().includes(q) ||
+          p.summaryEn.toLowerCase().includes(q) ||
+          p.summaryUr.toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => {
+        if (a.category === 'green_grass' && b.category === 'green_grass') {
+          const priority = (id: string) =>
+            id === 'alfalfa-green-mix' ? 0 : id === 'fresh-green-grass' ? 1 : 2;
+          const diff = priority(a.id) - priority(b.id);
+          if (diff !== 0) return diff;
+        }
+        return (a.sortOrder ?? 99) - (b.sortOrder ?? 99);
+      });
   }, [products, category, search]);
 
   const jumpToAiCalculator = (productId: string) => {
@@ -149,6 +210,40 @@ export function ProductsPage({
         </div>
       </div>
 
+      {/* Direct Cart & Official WhatsApp Order Strip */}
+      {cartItems.length > 0 && (
+        <div className="forest-arch-3d rounded-2xl p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <p className="text-xs font-semibold text-[#ffe05a]">
+              {isUr ? `کارٹ میں ${cartQty} آئٹمز شامل ہیں` : `${cartQty} item(s) in your Order Cart`}
+            </p>
+            <p className="text-lg font-extrabold font-mono tabular-nums">
+              {COPY.grandTotal[lang]}: {formatPkr(cartTotal)}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onNavigate('order')}
+              className="min-h-[42px] px-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <ShoppingCart className="w-4 h-4" aria-hidden="true" />
+              <span>{isUr ? 'کارٹ دیکھیں' : 'View Cart'}</span>
+            </button>
+            <a
+              href={buildOfficialWhatsAppUrl(buildCartOrderText())}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => copyOrderForWhatsApp(buildCartOrderText())}
+              className="btn-3d-gold min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{isUr ? 'کارٹ واٹس ایپ پر آرڈر کریں' : 'Order Cart on WhatsApp'}</span>
+            </a>
+          </div>
+        </div>
+      )}
+
       {/* Product grid */}
       {filtered.length === 0 ? (
         <div className="card-3d rounded-3xl p-12 text-center text-[#4b6a51]">
@@ -171,9 +266,6 @@ export function ProductsPage({
             const unit = isUr ? activeVariant.unitUr : activeVariant.unitEn;
             const nutrition = product.nutrition;
             const isExpanded = expandedNutritionId === product.id;
-            const waText = isUr
-              ? `السلام علیکم، مجھے "${activeVariant.nameUr}" (${formatPkr(activeVariant.pricePkr)} ${activeVariant.unitUr}) آرڈر کرنا ہے۔`
-              : `Assalam-o-Alaikum, I would like to order "${activeVariant.nameEn}" (${formatPkr(activeVariant.pricePkr)} ${activeVariant.unitEn}).`;
 
             return (
               <article key={product.id} className="card-3d rounded-3xl overflow-hidden flex flex-col">
@@ -352,13 +444,19 @@ export function ProductsPage({
                     </div>
 
                     <a
-                      href={buildWhatsAppUrl(BRANCHES[0].whatsappDigits, waText)}
+                      href={buildOfficialWhatsAppUrl(buildCartOrderText(activeVariant))}
                       target="_blank"
                       rel="noreferrer"
-                      className="min-h-[38px] w-full rounded-xl bg-[#ebf7e4] hover:bg-[#d7ecd0] text-[#0b3a15] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                      onClick={() => {
+                        onAddToOrder(activeVariant);
+                        copyOrderForWhatsApp(buildCartOrderText(activeVariant));
+                      }}
+                      className="min-h-[40px] w-full rounded-xl bg-[#ebf7e4] hover:bg-[#d7ecd0] border border-[#cde4c0] text-[#0b3a15] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 text-[#147425]" aria-hidden="true" />
-                      <span>WhatsApp</span>
+                      <MessageCircle className="w-3.5 h-3.5 text-[#147425] shrink-0" aria-hidden="true" />
+                      <span>
+                        {isUr ? 'کارٹ میں شامل اور واٹس ایپ آرڈر' : 'Add to Cart & Order on WhatsApp'}
+                      </span>
                     </a>
                   </div>
                 </div>

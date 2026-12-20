@@ -63,7 +63,7 @@ export interface CustomerOrder {
   createdAt: string;
 }
 
-const PRODUCTS_KEY = 'ah_grass_products_v12';
+const PRODUCTS_KEY = 'ah_grass_products_v14';
 const MANDI_KEY = 'ah_grass_mandi_rates_v10';
 const MANDI_HISTORY_KEY = 'ah_grass_mandi_history_v2';
 const BILLS_KEY = 'ah_grass_bills_v1';

@@ -227,9 +227,11 @@ export default function App() {
           lang={lang}
           products={products}
           initialCategory={productsCategory}
+          cartItems={orderCart}
           onAddToOrder={handleAddToOrder}
           onAddToBill={handleAddToBill}
           onNavigate={(p) => navigate(p)}
+          onNotify={showToast}
         />
       )}
       {page === 'order' && (

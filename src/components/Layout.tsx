@@ -11,7 +11,13 @@ import {
   Globe,
   Shield,
 } from 'lucide-react';
-import { BRANCHES, buildWhatsAppUrl, type Lang, type PageId } from '../data/catalog.ts';
+import {
+  BRANCHES,
+  OFFICIAL_WHATSAPP_URL,
+  getBranchMapsUrl,
+  type Lang,
+  type PageId,
+} from '../data/catalog.ts';
 import { COPY, NAV_LABELS } from '../data/translations.ts';
 import { BrandMark } from './BrandMark.tsx';
 import { PWAInstallButton } from './PWAInstallButton.tsx';
@@ -177,18 +183,22 @@ export function Layout({
                     <span>{branch.phone}</span>
                   </a>
                   <a
-                    href={buildWhatsAppUrl(
-                      branch.whatsappDigits,
-                      isUr
-                        ? 'السلام علیکم، مجھے اے ایچ گھاس اینڈ سائیلیج کے ریٹس اور آرڈر کی معلومات چاہئیں۔'
-                        : 'Assalam-o-Alaikum, I would like rate and order details from A-H Grass & Silage.'
-                    )}
+                    href={OFFICIAL_WHATSAPP_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0b2e10] bg-[#ffe05a] hover:bg-[#f4c41f] px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
                   >
                     <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href={getBranchMapsUrl(branch)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#77d442]" aria-hidden="true" />
+                    <span>{COPY.ctaDirections[lang]}</span>
                   </a>
                 </div>
               </div>

@@ -20,7 +20,7 @@ import {
 import {
   ASSET_PATHS,
   BRANCHES,
-  buildWhatsAppUrl,
+  OFFICIAL_WHATSAPP_URL,
   formatPkr,
   type Lang,
   type PageId,
@@ -330,58 +330,55 @@ export function ExportPage({ lang, onNavigate }: ExportPageProps) {
     {
       qEn: 'How can buyers request an Export Quote (EX-FARM or CNF)?',
       qUr: 'ایکسپورٹ ریٹ (EX-FARM یا CNF) کیسے حاصل کریں؟',
-      aEn: 'Message us directly on WhatsApp at 03055221857 or 03181199520 with your target product (Rhodes Grass or Corn Silage), bale size, container quantity, and destination port.',
-      aUr: 'واٹس ایپ 03055221857 یا 03181199520 پر مطلوبہ پروڈکٹ (روڈس گراس یا کارن سائیلیج)، بیل سائز، کنٹینر تعداد اور بندرگاہ کی تفصیل بھیجیں۔',
+      aEn: 'Message us directly on our official WhatsApp or call 03055221857 / 03181199520 with your target product (Rhodes Grass or Corn Silage), bale size, container quantity, and destination port.',
+      aUr: 'ہمارے آفیشل واٹس ایپ پر میسج کریں یا 03055221857 / 03181199520 پر مطلوبہ پروڈکٹ (روڈس گراس یا کارن سائیلیج)، بیل سائز، کنٹینر تعداد اور بندرگاہ کی تفصیل بھیجیں۔',
     },
   ];
 
-  const exportWhatsAppMsg = (item: string) =>
-    isUr
-      ? `السلام علیکم، مجھے ایکسپورٹ کوالٹی ${item} کے EX-FARM / CNF ریٹس اور کنٹینر لوڈنگ کی معلومات چاہئیں۔`
-      : `Assalam-o-Alaikum, I would like an export quote (EX-FARM / CNF) for ${item} including bale weight options and 40ft container loading details.`;
-
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-14">
-      {/* SEO-Focused Export Hero */}
-      <section className="forest-arch-3d rounded-3xl p-6 sm:p-10 lg:p-12 text-white space-y-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+      {/* Export Hero */}
+      <section className="forest-arch-3d rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#ffe05a]">
-              {isUr
-                ? 'پاکستان ایکسپورٹ گراس · EX-FARM & CNF'
-                : 'Pakistan Export Grass · Direct Farm Supply · EX-FARM & CNF'}
-            </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-white">
-              {isUr
-                ? 'ایکسپورٹ کوالٹی روڈس گراس اور کارن سائیلیج'
-                : 'Export Grass: Rhodes Grass Hay & Corn Silage from Pakistan'}
-            </h1>
-            <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-2xl">
-              {isUr
-                ? 'اے ایچ گھاس اینڈ سائیلیج کراچی سے کم نمی (<12%) والا روڈس گراس (Chloris gayana) اور اے کوالٹی کارن سائیلیج کی کمرشل اور ایکسپورٹ سپلائی۔ 1,500 ٹن ماہانہ صلاحیت، کسٹم بیلز اور 40 فٹ کنٹینر لوڈنگ۔'
-                : 'Premium sun-cured Rhodes Grass hay (Chloris gayana) with <12% moisture and A-quality airtight Corn Silage supplied directly from Karachi, Punjab & Sindh farms for export buyers and commercial dairy herds.'}
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ffe05a] inline-flex items-center gap-1.5">
+              <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>
+                {isUr
+                  ? 'پاکستان سے ایکسپورٹ گراس اور کارن سائیلیج سپلائر'
+                  : 'Pakistan Export Grass & Corn Silage Supplier · EX-FARM & CNF'}
+              </span>
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight">
+              {isUr
+                ? 'ایکسپورٹ روڈس گراس اور کارن سائیلیج'
+                : 'Export Rhodes Grass Hay & Corn Silage from Pakistan'}
+            </h1>
+
+            <p className="text-sm sm:text-base text-white/90 max-w-2xl leading-relaxed">
+              {isUr
+                ? 'اے ایچ گھاس اینڈ سائیلیج (کراچی) 1,300+ ایکڑ سے تیار کردہ ایکسپورٹ کوالٹی روڈس گراس (Chloris gayana) اور اے کوالٹی کارن سائیلیج (Corn Silage) مقامی ڈیری فارمز اور بین الاقوامی کنٹینر شپمنٹس (EX-FARM / CNF) کے لیے فراہم کرتا ہے۔'
+                : 'A-H Grass & Silage supplies export-grade Rhodes Grass Hay (Chloris gayana) from 1,300+ cultivated acres and airtight A-quality Corn Silage for global container shipments (EX-FARM & CNF) and Karachi dairy farms.'}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#rhodes-grass-export"
-                className="btn-3d-gold min-h-[46px] px-5 rounded-xl font-bold text-sm inline-flex items-center gap-2 whitespace-nowrap"
+                className="btn-3d-gold min-h-[46px] px-5 rounded-xl text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap"
               >
-                <Leaf className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{isUr ? 'روڈس گراس تفصیل' : 'Rhodes Grass Export'}</span>
+                <Sprout className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{isUr ? 'روڈس گراس تفصیلات' : 'Rhodes Grass Export'}</span>
               </a>
               <a
                 href="#corn-silage-export"
                 className="min-h-[46px] px-5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm inline-flex items-center gap-2 whitespace-nowrap transition-colors"
               >
-                <Sparkles className="w-4 h-4 text-[#ffe05a] shrink-0" aria-hidden="true" />
-                <span>{isUr ? 'کارن سائیلیج تفصیل' : 'Corn Silage Export'}</span>
+                <Package className="w-4 h-4 text-[#ffe05a] shrink-0" aria-hidden="true" />
+                <span>{isUr ? 'کارن سائیلیج تفصیلات' : 'Corn Silage Export'}</span>
               </a>
               <a
-                href={buildWhatsAppUrl(
-                  BRANCHES[0].whatsappDigits,
-                  exportWhatsAppMsg('Rhodes Grass Hay & Corn Silage')
-                )}
+                href={OFFICIAL_WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-3d-green min-h-[46px] px-5 rounded-xl text-white font-bold text-sm inline-flex items-center gap-2 whitespace-nowrap"
@@ -451,10 +448,7 @@ export function ExportPage({ lang, onNavigate }: ExportPageProps) {
 
             <div className="flex flex-wrap gap-3">
               <a
-                href={buildWhatsAppUrl(
-                  BRANCHES[0].whatsappDigits,
-                  exportWhatsAppMsg('Rhodes Grass Hay (Chloris gayana)')
-                )}
+                href={OFFICIAL_WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-3d-green min-h-[44px] px-5 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2"
@@ -567,10 +561,7 @@ export function ExportPage({ lang, onNavigate }: ExportPageProps) {
 
             <div className="flex flex-wrap gap-3">
               <a
-                href={buildWhatsAppUrl(
-                  BRANCHES[0].whatsappDigits,
-                  exportWhatsAppMsg('Corn Silage (60/80/90kg Bundles, Bori & Export Bulk)')
-                )}
+                href={OFFICIAL_WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-3d-green min-h-[44px] px-5 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2"
@@ -759,10 +750,7 @@ export function ExportPage({ lang, onNavigate }: ExportPageProps) {
                 <span>{b.phone}</span>
               </a>
               <a
-                href={buildWhatsAppUrl(
-                  b.whatsappDigits,
-                  exportWhatsAppMsg('Rhodes Grass Hay & Corn Silage')
-                )}
+                href={OFFICIAL_WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="min-h-[44px] px-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
