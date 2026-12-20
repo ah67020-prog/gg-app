@@ -1,0 +1,150 @@
+import type { Lang, PageId, ProductCategory } from './catalog.ts';
+
+export const NAV_LABELS: Record<PageId, Record<Lang, string>> = {
+  home: { en: 'Home', ur: 'ہوم' },
+  products: { en: 'Products', ur: 'پروڈکٹس' },
+  bill: { en: 'Bill Maker', ur: 'بل میکر' },
+  whatsapp: { en: 'WhatsApp', ur: 'واٹس ایپ' },
+  tools: { en: 'Tools', ur: 'ٹولز' },
+  about: { en: 'About', ur: 'ہمارے بارے میں' },
+};
+
+export const CATEGORY_LABELS: Record<ProductCategory, Record<Lang, string>> = {
+  all: { en: 'All Fodder', ur: 'تمام چارہ' },
+  silage: { en: 'Silage', ur: 'سائیلیج' },
+  road_grass: { en: 'Road Grass', ur: 'روڈ گراس' },
+  green_grass: { en: 'Green Grass', ur: 'ہری گھاس' },
+  dry_fodder: { en: 'Dry Fodder', ur: 'خشک چارہ' },
+};
+
+export const COPY = {
+  brandName: { en: 'A-H Grass & Silage', ur: 'اے ایچ گھاس اینڈ سائیلیج' },
+  brandShort: { en: 'A-H', ur: 'اے ایچ' },
+  brandSubtitle: { en: 'Grass & Silage', ur: 'گھاس اینڈ سائیلیج' },
+  slogan: {
+    en: 'Better Fodder, Healthier Animals, Higher Production',
+    ur: 'بہتر چارہ اور صحتمند جانور، زیادہ پیداوار',
+  },
+  heroTitle: {
+    en: 'Fresh Green Grass & Premium Silage in Karachi',
+    ur: 'کراچی میں تازہ ہری گھاس اور بہترین سائیلیج',
+  },
+  heroSubtitle: {
+    en: 'Daily harvested road grass, sealed corn silage bales, and nutritious green fodder delivered directly to dairy farms in Cattle Colony and Memon Goth.',
+    ur: 'کیٹل کالونی اور میمن گوٹھ کے ڈیری فارمز کے لیے روزانہ تازہ روڈ گراس، محفوظ مکئی کا سائیلیج اور غذائیت سے بھرپور ہرا چارہ۔',
+  },
+  ctaBill: { en: 'Create Bill', ur: 'بل بنائیں' },
+  ctaWhatsApp: { en: 'Order on WhatsApp', ur: 'واٹس ایپ آرڈر' },
+  ctaExploreProducts: { en: 'Browse Products', ur: 'پروڈکٹس دیکھیں' },
+  ctaCallNow: { en: 'Call Now', ur: 'کال کریں' },
+  ctaDirections: { en: 'Directions', ur: 'لوکیشن' },
+
+  flagshipHeading: { en: 'Our Core Fodder Range', ur: 'ہماری خاص مصنوعات' },
+  flagshipSub: {
+    en: 'Selected daily for clean aroma, consistent moisture, and strong milk yield.',
+    ur: 'روزانہ تازہ کٹائی، بہترین خوشبو اور زیادہ دودھ کی پیداوار کے لیے۔',
+  },
+  flagshipRoadTitle: { en: 'Road Grass', ur: 'روڈ گراس' },
+  flagshipRoadDesc: { en: 'Best Cut Fodder Available', ur: 'بہترین کتر دستیاب ہے' },
+  flagshipSilageTitle: { en: 'Silage', ur: 'سائیلیج' },
+  flagshipSilageDesc: { en: 'Best Silage Available', ur: 'بہترین سائیلیج دستیاب ہے' },
+  flagshipGrassTitle: { en: 'Grass', ur: 'گھاس' },
+  flagshipGrassDesc: { en: 'Best Road Grass Available', ur: 'بہترین روڈ گراس دستیاب ہے' },
+
+  benefitsHeading: { en: 'Key Benefits', ur: 'اہم فوائد' },
+  benefitsSub: {
+    en: 'Built around daily cattle nutrition and farm economics across Karachi.',
+    ur: 'کراچی کے ڈیری فارمز اور جانوروں کی صحت و بچت کے لیے۔',
+  },
+
+  branchesHeading: { en: 'Our Two Branches', ur: 'ہماری دونوں برانچز' },
+  branchesSub: {
+    en: 'Pickup and trolley/vehicle loading available at both locations.',
+    ur: 'دونوں برانچز سے سامان لوڈنگ اور سپلائی کی سہولت دستیاب ہے۔',
+  },
+
+  productsHeading: { en: 'Products & Daily Rates', ur: 'پروڈکٹس اور روزانہ ریٹس' },
+  productsSub: {
+    en: 'Tap Add to Bill to build an invoice, or adjust rates anytime for your daily sheet.',
+    ur: 'بل میں شامل کریں یا اپنے روزانہ ریٹ کے مطابق قیمتیں تبدیل کریں۔',
+  },
+  addToBill: { en: 'Add to Bill', ur: 'بل میں شامل کریں' },
+  editRates: { en: 'Edit Rates', ur: 'ریٹس بدلیں' },
+  doneEditing: { en: 'Save Rates', ur: 'ریٹس محفوظ کریں' },
+  inStock: { en: 'Available Today', ur: 'آج دستیاب ہے' },
+  outOfStock: { en: 'Ask Availability', ur: 'دستیابی پوچھیں' },
+  searchProducts: { en: 'Search fodder...', ur: 'چارہ تلاش کریں...' },
+  noProducts: { en: 'No products match this filter.', ur: 'کوئی پروڈکٹ نہیں ملا۔' },
+
+  billHeading: { en: 'Bill Maker', ur: 'بل میکر' },
+  billSub: {
+    en: 'Create clean receipts, print PDFs, save bill history, and send totals directly on WhatsApp.',
+    ur: 'صاف رسید بنائیں، پرنٹ کریں، محفوظ کریں اور سیدھا واٹس ایپ پر بھیجیں۔',
+  },
+  billBranch: { en: 'Branch', ur: 'برانچ' },
+  billNumber: { en: 'Invoice No.', ur: 'بل نمبر' },
+  billDate: { en: 'Date', ur: 'تاریخ' },
+  customerName: { en: 'Customer / Farm Name', ur: 'گاہک / فارم کا نام' },
+  customerPhone: { en: 'Phone / WhatsApp', ur: 'فون / واٹس ایپ' },
+  customerAddress: { en: 'Delivery Address / Bara No.', ur: 'پتہ / باڑہ نمبر' },
+  addItemCatalog: { en: 'Quick Add from Catalog', ur: 'پروڈکٹ شامل کریں' },
+  addCustomItem: { en: 'Add Custom Item', ur: 'نئی آئٹم شامل کریں' },
+  itemName: { en: 'Item', ur: 'آئٹم' },
+  itemQty: { en: 'Qty', ur: 'تعداد' },
+  itemUnit: { en: 'Unit', ur: 'یونٹ' },
+  itemRate: { en: 'Rate (Rs.)', ur: 'ریٹ' },
+  itemTotal: { en: 'Amount', ur: 'رقم' },
+  subtotal: { en: 'Subtotal', ur: 'ٹوٹل رقم' },
+  discount: { en: 'Discount (Rs.)', ur: 'رعایت' },
+  deliveryCharge: { en: 'Transport / Delivery', ur: 'کرایہ / ڈلیوری' },
+  previousBalance: { en: 'Previous Balance', ur: 'سابقہ بقایا' },
+  grandTotal: { en: 'Grand Total', ur: 'کل رقم' },
+  paidAmount: { en: 'Paid / Advance', ur: 'وصول رقم' },
+  balanceDue: { en: 'Balance Due', ur: 'بقایا رقم' },
+  billNotes: { en: 'Notes', ur: 'نوٹ' },
+  saveBill: { en: 'Save Bill', ur: 'بل محفوظ کریں' },
+  printBill: { en: 'Print / PDF', ur: 'پرنٹ / پی ڈی ایف' },
+  copyReceipt: { en: 'Copy Text', ur: 'کاپی کریں' },
+  sendBillWa: { en: 'Send on WhatsApp', ur: 'واٹس ایپ پر بھیجیں' },
+  newBill: { en: 'New Bill', ur: 'نیا بل' },
+  savedBills: { en: 'Saved Bills', ur: 'محفوظ بل' },
+  noSavedBills: { en: 'No saved bills yet. Save your first receipt above.', ur: 'ابھی کوئی محفوظ بل نہیں ہے۔' },
+  billSavedToast: { en: 'Bill saved successfully', ur: 'بل محفوظ ہو گیا ہے' },
+  copiedToast: { en: 'Copied to clipboard', ur: 'کاپی ہو گیا ہے' },
+  addedToBillToast: { en: 'Added to Bill Maker', ur: 'بل میکر میں شامل ہو گیا' },
+
+  waHeading: { en: 'WhatsApp Order Center', ur: 'واٹس ایپ آرڈر سینٹر' },
+  waSub: {
+    en: 'Send fodder orders, ask daily rates, or message either Karachi branch in one tap.',
+    ur: 'ایک کلک میں چارے کا آرڈر دیں، روزانہ ریٹ پوچھیں یا برانچ سے رابطہ کریں۔',
+  },
+  waSelectBranch: { en: 'Choose Branch Line', ur: 'برانچ نمبر منتخب کریں' },
+  waQuickOrder: { en: 'Quick Order Builder', ur: 'فوری آرڈر فارم' },
+  waTemplates: { en: 'Ready Message Templates', ur: 'تیار میسج ٹیمپلیٹس' },
+  waPreview: { en: 'Message Preview', ur: 'میسج کا پیش منظر' },
+  waDeliveryType: { en: 'Order Type', ur: 'آرڈر کی قسم' },
+  waDelivery: { en: 'Farm Delivery', ur: 'فارم ڈلیوری' },
+  waPickup: { en: 'Branch Pickup', ur: 'برانچ پک اپ' },
+
+  toolsHeading: { en: 'Dairy Farm Tools', ur: 'ڈیری فارم ٹولز' },
+  toolsSub: {
+    en: 'Simple calculators to plan daily fodder rations, convert weights, estimate profit, and size silage storage.',
+    ur: 'روزانہ چارے کا حساب، وزن کی تبدیلی، منافع کا اندازہ اور سائیلیج اسٹوریج کیلکولیٹر۔',
+  },
+
+  aboutHeading: { en: 'About A-H Grass & Silage', ur: 'اے ایچ گھاس اینڈ سائیلیج کا تعارف' },
+  aboutSub: {
+    en: 'Trusted daily fodder and silage supply serving dairy farms across Karachi.',
+    ur: 'کراچی بھر کے ڈیری فارمز کے لیے قابل اعتماد روزانہ چارہ اور سائیلیج سپلائی۔',
+  },
+  aboutStory1: {
+    en: 'A-H Grass & Silage specializes in clean, nutritious cut road grass, sealed corn silage bales, and fresh morning green grass. Every load is selected for moisture balance, aroma, and easy digestion so dairy animals stay healthy and milk output stays consistent.',
+    ur: 'اے ایچ گھاس اینڈ سائیلیج صاف، غذائیت سے بھرپور کٹے ہوئے روڈ گراس، محفوظ مکئی سائیلیج بیلز اور صبح کی تازہ ہری گھاس کی سپلائی کرتا ہے۔ ہر لوڈ جانوروں کی صحت اور مستقل دودھ کی پیداوار کو مدنظر رکھ کر تیار کیا جاتا ہے۔',
+  },
+  aboutStory2: {
+    en: 'Operating from two strategic Karachi branches — Road No. 7 Cattle Colony near Gujar Chowk and Major Fasih on Memon Goth Highway near Sulangi Stop — we support both small cattle sheds and large commercial dairy farms with timely loading and transparent billing.',
+    ur: 'کراچی کی دو اہم برانچز — روڈ نمبر 7 کیٹل کالونی نزد گجر چوک اور میجر فصیح میمن گوٹھ ہائی وے نزد سولنگی اسٹاپ — سے ہم چھوٹے اور بڑے تمام ڈیری فارمز کو بروقت سپلائی اور صاف بلنگ فراہم کرتے ہیں۔',
+  },
+  originalPosterTitle: { en: 'Official Rate & Info Banner', ur: 'آفیشل برانچ اور معلومات بینر' },
+  footerRights: { en: 'All rights reserved.', ur: 'تمام حقوق محفوظ ہیں۔' },
+} as const;

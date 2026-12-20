@@ -1,0 +1,220 @@
+import type { ReactNode } from 'react';
+import {
+  Home,
+  ShoppingBag,
+  FileText,
+  MessageCircle,
+  Calculator,
+  Phone,
+  MapPin,
+  Globe,
+} from 'lucide-react';
+import { BRANCHES, buildWhatsAppUrl, type Lang, type PageId } from '../data/catalog.ts';
+import { COPY, NAV_LABELS } from '../data/translations.ts';
+import { BrandMark } from './BrandMark.tsx';
+
+interface LayoutProps {
+  lang: Lang;
+  onToggleLang: () => void;
+  page: PageId;
+  onNavigate: (page: PageId) => void;
+  billItemCount: number;
+  children: ReactNode;
+}
+
+const DESKTOP_NAV: PageId[] = ['home', 'products', 'bill', 'whatsapp', 'tools', 'about'];
+
+const MOBILE_TABS: Array<{ id: PageId; icon: typeof Home; shortEn: string; shortUr: string }> = [
+  { id: 'home', icon: Home, shortEn: 'Home', shortUr: 'ہوم' },
+  { id: 'products', icon: ShoppingBag, shortEn: 'Products', shortUr: 'پروڈکٹس' },
+  { id: 'bill', icon: FileText, shortEn: 'Bill', shortUr: 'بل' },
+  { id: 'whatsapp', icon: MessageCircle, shortEn: 'WhatsApp', shortUr: 'واٹس ایپ' },
+  { id: 'tools', icon: Calculator, shortEn: 'Tools', shortUr: 'ٹولز' },
+];
+
+export function Layout({
+  lang,
+  onToggleLang,
+  page,
+  onNavigate,
+  billItemCount,
+  children,
+}: LayoutProps) {
+  const isUr = lang === 'ur';
+
+  return (
+    <div className="min-h-screen flex flex-col meadow-canvas-bg">
+      {/* Top navigation bar — strict 3-zone single row, compact on mobile (52px) */}
+      <header className="no-print sticky top-0 z-40 h-[52px] lg:h-16 bg-white/92 backdrop-blur-md border-b border-[#d5ecc9]">
+        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
+          {/* Zone 1: Single wordmark */}
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425] rounded-lg"
+          >
+            <BrandMark size={32} className="shrink-0" />
+            <span className="font-bold text-[15px] sm:text-[17px] tracking-tight text-[#0b3a15] whitespace-nowrap">
+              {COPY.brandName[lang]}
+            </span>
+          </button>
+
+          {/* Zone 2: Clean single-line text nav on desktop */}
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+            {DESKTOP_NAV.map((item) => {
+              const active = page === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => onNavigate(item)}
+                  className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    active
+                      ? 'text-[#0e521b] font-semibold'
+                      : 'text-[#395b40] hover:text-[#0b3a15]'
+                  }`}
+                >
+                  {NAV_LABELS[item][lang]}
+                  {item === 'bill' && billItemCount > 0 && (
+                    <span className="ms-1.5 text-xs font-mono tabular-nums text-[#0e521b]">
+                      ({billItemCount})
+                    </span>
+                  )}
+                  {active && (
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#147425]" />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Language toggle */}
+          <button
+            type="button"
+            onClick={onToggleLang}
+            aria-label={isUr ? 'Switch language to English' : 'زبان اردو میں تبدیل کریں'}
+            className="flex items-center gap-1.5 h-9 px-3 rounded-xl bg-[#ebf7e4] hover:bg-[#daf0cf] border border-[#c5e3b6] text-[#0b3a15] text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147425]"
+          >
+            <Globe className="w-3.5 h-3.5 text-[#147425] shrink-0" aria-hidden="true" />
+            <span>{isUr ? 'English' : 'اردو'}</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Main content */}
+      <main className="flex-1 pb-20 lg:pb-0">{children}</main>
+
+      {/* Lush emerald pasture footer */}
+      <footer className="no-print forest-arch-3d text-white mt-14 pt-12 pb-24 lg:pb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <BrandMark size={42} />
+                <div>
+                  <p className="text-lg font-bold leading-tight">{COPY.brandName[lang]}</p>
+                  <p className="text-sm text-[#ffe05a]">ahgrassandsilage.com</p>
+                </div>
+              </div>
+              <p className="text-sm text-white/85 leading-relaxed max-w-sm">
+                {COPY.slogan[lang]}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/85">
+                {DESKTOP_NAV.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => onNavigate(item)}
+                    className="hover:text-[#ffe05a] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {NAV_LABELS[item][lang]}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {BRANCHES.map((branch) => (
+              <div key={branch.id} className="space-y-3">
+                <p className="text-sm font-semibold text-[#ffe05a]">
+                  {isUr ? branch.labelUr : branch.labelEn}
+                </p>
+                <p className="text-sm text-white/90 flex items-start gap-2 leading-relaxed">
+                  <MapPin className="w-4 h-4 text-[#77d442] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{isUr ? branch.addressUr : branch.addressEn}</span>
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={`tel:${branch.phone}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-mono tabular-nums text-white hover:text-[#ffe05a] transition-colors min-h-[40px]"
+                    dir="ltr"
+                  >
+                    <Phone className="w-4 h-4 text-[#ffe05a]" aria-hidden="true" />
+                    <span>{branch.phone}</span>
+                  </a>
+                  <a
+                    href={buildWhatsAppUrl(
+                      branch.whatsappDigits,
+                      isUr
+                        ? 'السلام علیکم، مجھے اے ایچ گھاس اینڈ سائیلیج کے ریٹس اور آرڈر کی معلومات چاہئیں۔'
+                        : 'Assalam-o-Alaikum, I would like rate and order details from A-H Grass & Silage.'
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0b2e10] bg-[#ffe05a] hover:bg-[#f4c41f] px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/75">
+            <p>
+              © {new Date().getFullYear()} {COPY.brandName[lang]} · ahgrassandsilage.com
+            </p>
+            <p>{COPY.footerRights[lang]}</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Mobile thumb-zone bottom navigation bar (60px height — aggregate sticky well under 15%) */}
+      <nav
+        aria-label="Mobile navigation"
+        className="no-print lg:hidden fixed bottom-0 inset-x-0 z-40 h-[60px] pb-safe bg-white/95 backdrop-blur-md border-t border-[#d5ecc9]"
+      >
+        <div className="grid grid-cols-5 h-full max-w-lg mx-auto">
+          {MOBILE_TABS.map(({ id, icon: Icon, shortEn, shortUr }) => {
+            const active = page === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => onNavigate(id)}
+                className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[48px] transition-colors cursor-pointer ${
+                  active ? 'text-[#0e521b]' : 'text-[#58725d]'
+                }`}
+              >
+                <span className="relative">
+                  <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.9} aria-hidden="true" />
+                  {id === 'bill' && billItemCount > 0 && (
+                    <span className="absolute -top-1.5 -end-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#147425] text-white text-[10px] font-mono tabular-nums flex items-center justify-center">
+                      {billItemCount}
+                    </span>
+                  )}
+                </span>
+                <span className={`text-[10px] leading-tight whitespace-nowrap ${active ? 'font-bold' : 'font-medium'}`}>
+                  {isUr ? shortUr : shortEn}
+                </span>
+                {active && (
+                  <span className="absolute top-0 inset-x-4 h-0.5 rounded-b-full bg-[#147425]" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
+}
