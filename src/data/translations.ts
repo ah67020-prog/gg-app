@@ -30,12 +30,12 @@ export const COPY = {
     ur: 'بہتر چارہ اور صحتمند جانور، زیادہ پیداوار',
   },
   heroTitle: {
-    en: 'Mix Grass, Maize Grass & Silage in Karachi',
-    ur: 'کراچی میں مکس کتر، مکئی کتر اور سائیلیج',
+    en: 'Maize Grass, Corn Silage with Premium Packaging and Rhodes Grass in Karachi',
+    ur: 'کراچی میں مکئی کتر، پریمیم پیکیجنگ کے ساتھ کارن سائیلیج اور روڈس گراس',
   },
   heroSubtitle: {
-    en: 'Sun-cured Rhodes grass hay (80kg bundles), A-quality silage (60/80/90kg bundles & Bori), and Mix grass (mix kuttar — Napier aur makai ki kuttar, 36kg/mun) delivered across Cattle Colony and Memon Goth.',
-    ur: 'کیٹل کالونی اور میمن گوٹھ کے ڈیری فارمز کے لیے معیاری روڈس گراس (80 کلو بنڈل)، اے کوالٹی سائلیج (60/80/90 کلو بنڈل اور بوری) اور مکس کتر (نیپیئر اور مکئی کتر کا مکس، 36 کلو فی بیگ)۔',
+    en: 'Pure Maize grass (makai ki kuttar, 36kg/mun), A-quality Corn Silage with premium airtight packaging (60/80/90kg bundles & Bori), sun-cured Rhodes grass hay (80kg bundles), and Mix grass (mix kuttar) delivered across Cattle Colony and Super Highway (Memon Goth).',
+    ur: 'کیٹل کالونی اور سپر ہائی وے (میمن گوٹھ) کے ڈیری فارمز کے لیے خالص مکئی کتر (36 کلو فی بیگ)، پریمیم ہوا بند پیکیجنگ کے ساتھ اے کوالٹی کارن سائیلیج (60/80/90 کلو بنڈل اور بوری)، روڈس گراس (80 کلو بنڈل) اور مکس کتر۔',
   },
   ctaOrder: { en: 'Order Online', ur: 'آن لائن آرڈر' },
   ctaBill: { en: 'Create Bill', ur: 'بل بنائیں' },

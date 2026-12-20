@@ -90,14 +90,14 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 pb-32 sm:pt-16 sm:pb-36 lg:pb-40">
-          <div className="max-w-2xl space-y-5">
+          <div className="max-w-3xl space-y-5">
             <p className="text-sm font-semibold text-[#ffe05a]">
               {COPY.brandName[lang]} · Karachi · ahgrassandsilage.com
             </p>
-            <h1 className="text-[clamp(2rem,5vw,3.6rem)] font-extrabold leading-[1.12] tracking-tight text-white">
+            <h1 className="text-balance text-[clamp(1.85rem,3.8vw,3.15rem)] font-extrabold leading-[1.15] tracking-tight text-white">
               {COPY.heroTitle[lang]}
             </h1>
-            <p className="text-[15px] sm:text-lg text-white/90 leading-relaxed max-w-xl">
+            <p className="text-[15px] sm:text-lg text-white/90 leading-relaxed max-w-2xl">
               {COPY.heroSubtitle[lang]}
             </p>
 

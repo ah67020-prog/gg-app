@@ -396,9 +396,9 @@ export const KEY_BENEFITS = [
 
 export const PAGE_SEO: Record<PageId, { title: string; description: string; path: string }> = {
   home: {
-    title: 'A-H Grass & Silage Karachi – Rhodes Grass, Mix Kuttar & Silage',
+    title: 'A-H Grass & Silage Karachi – Maize Grass, Corn Silage & Rhodes Grass',
     description:
-      'Sun-cured Rhodes grass (روڈس گراس), Mix grass (mix kuttar / Napier aur makai ki kuttar), maize grass (makai ki kuttar), silage bundles & daily Karachi mandi rates in Cattle Colony and Memon Goth.',
+      'Maize grass (makai ki kuttar), Corn Silage with premium packaging (60/80/90kg & Bori), sun-cured Rhodes grass hay (80kg) & Mix kuttar in Karachi.',
     path: '/',
   },
   mandi: {
