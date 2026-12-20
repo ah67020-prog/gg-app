@@ -30,7 +30,7 @@ export const COPY = {
     ur: 'بہتر چارہ اور صحتمند جانور، زیادہ پیداوار',
   },
   heroTitle: {
-    en: 'Maize Grass, Corn Silage with Premium Packaging and Rhodes Grass in Karachi',
+    en: 'Maize Grass, Corn Silage with Premium Packaging, and Rhodes Grass in Karachi',
     ur: 'کراچی میں مکئی کتر، پریمیم پیکیجنگ کے ساتھ کارن سائیلیج اور روڈس گراس',
   },
   heroSubtitle: {

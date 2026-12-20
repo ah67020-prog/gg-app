@@ -46,7 +46,7 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
       'Maize grass (makai ki kuttar), Corn Silage with premium packaging (60/80/90kg & Bori), sun-cured Rhodes grass hay (80kg) & Mix kuttar in Karachi.',
     keywords:
       'A-H Grass and Silage, Karachi fodder supplier, Corn Silage Karachi, Rhodes grass hay Pakistan, makai ki kuttar, mix kuttar, Cattle Colony fodder, Memon Goth grass',
-    heading: 'A-H Grass & Silage Karachi — Maize Grass, Corn Silage & Rhodes Grass',
+    heading: 'Maize Grass, Corn Silage with Premium Packaging, and Rhodes Grass in Karachi',
     summary:
       'Leading Karachi dairy fodder supplier and Pakistan exporter of sun-cured Rhodes grass hay (Chloris gayana), A-quality Corn Silage (60/80/90 kg bundles & Bori), Pure Maize Grass (makai ki kuttar), and Mix Grass (Napier & Maize kuttar).',
     bullets: [
