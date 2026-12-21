@@ -551,6 +551,32 @@ function buildRouteHtml(baseHtml: string, spec: StaticRouteSpec): string {
       `<meta name="twitter:description" content="${escapeHtml(spec.description)}" />`
     );
 
+  // Bidirectional hreflang for English/Urdu Export <-> Arabic GCC Export
+  if (
+    spec.route === '/export' ||
+    spec.route === '/corn-silage-export' ||
+    spec.route === '/rhodes-grass-export'
+  ) {
+    html = html.replace(
+      /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/,
+      `<link rel="alternate" hreflang="ar" href="${SITE_URL}/ar/export" />\n    <link rel="alternate" hreflang="x-default" href="${fullUrl}" />`
+    );
+  } else if (spec.route === '/ar/export') {
+    html = html
+      .replace(
+        /<link\s+rel="alternate"\s+hreflang="en-PK"\s+href="[^"]*"\s*\/>/,
+        `<link rel="alternate" hreflang="en-PK" href="${SITE_URL}/export" />`
+      )
+      .replace(
+        /<link\s+rel="alternate"\s+hreflang="ur-PK"\s+href="[^"]*"\s*\/>/,
+        `<link rel="alternate" hreflang="ur-PK" href="${SITE_URL}/export" />\n    <link rel="alternate" hreflang="ar" href="${SITE_URL}/ar/export" />`
+      )
+      .replace(
+        /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/,
+        `<link rel="alternate" hreflang="x-default" href="${SITE_URL}/export" />`
+      );
+  }
+
   // Inject route-specific BreadcrumbList + extra JSON-LD before </head>
   const extraScripts: string[] = [];
   if (spec.breadcrumb) {
