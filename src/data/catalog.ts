@@ -172,7 +172,7 @@ export const SEED_PRODUCTS: ProductItem[] = [
     pricePkr: 1440,
     inStock: true,
     imageKey: 'silage',
-    sortOrder: 1,
+    sortOrder: 2,
     bundleSizes: [
       { weightKg: 60, labelEn: '60 kg Bundle', labelUr: '60 کلو بنڈل', pricePkr: 1440 },
       { weightKg: 80, labelEn: '80 kg Bundle', labelUr: '80 کلو بنڈل', pricePkr: 1920 },
@@ -207,7 +207,7 @@ export const SEED_PRODUCTS: ProductItem[] = [
     pricePkr: 1440,
     inStock: true,
     imageKey: 'road_grass',
-    sortOrder: 4,
+    sortOrder: 3,
     nutrition: {
       dryMatterPct: 89,
       crudeProteinPct: 8.5,
@@ -236,7 +236,7 @@ export const SEED_PRODUCTS: ProductItem[] = [
     pricePkr: 920,
     inStock: true,
     imageKey: 'maize_grass',
-    sortOrder: 5,
+    sortOrder: 1,
     nutrition: {
       dryMatterPct: 24,
       crudeProteinPct: 8.5,

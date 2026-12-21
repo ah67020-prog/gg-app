@@ -88,13 +88,13 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
 
   const flagship = [
     {
-      key: 'road_grass' as const,
-      title: COPY.flagshipRoadTitle[lang],
-      subtitle: COPY.flagshipRoadDesc[lang],
-      image: ASSET_PATHS.roadGrass,
-      alt: 'Sun-cured Rhodes grass hay fodder bundles on lush green meadow',
-      noteEn: 'Fresh cut · Clean twine rolls · Daily farm supply',
-      noteUr: 'تازہ کٹائی · مضبوط رولز · روزانہ سپلائی',
+      key: 'green_grass' as const,
+      title: COPY.flagshipGrassTitle[lang],
+      subtitle: COPY.flagshipGrassDesc[lang],
+      image: ASSET_PATHS.maizeGrass,
+      alt: 'Pure Maize Grass (Kuttar) lush green maize field',
+      noteEn: 'Morning harvest · Pure makai ki kuttar · High energy',
+      noteUr: 'صبح کی کٹائی · خالص مکئی کتر · بھرپور توانائی',
     },
     {
       key: 'silage' as const,
@@ -106,13 +106,13 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
       noteUr: 'اے کوالٹی سائلیج · بہترین پیکیجنگ · بنڈل اور بوری میں دستیاب',
     },
     {
-      key: 'green_grass' as const,
-      title: COPY.flagshipGrassTitle[lang],
-      subtitle: COPY.flagshipGrassDesc[lang],
-      image: ASSET_PATHS.maizeGrass,
-      alt: 'Pure Maize Grass (Kuttar) lush green maize field',
-      noteEn: 'Morning harvest · Pure makai ki kuttar · High energy',
-      noteUr: 'صبح کی کٹائی · خالص مکئی کتر · بھرپور توانائی',
+      key: 'road_grass' as const,
+      title: COPY.flagshipRoadTitle[lang],
+      subtitle: COPY.flagshipRoadDesc[lang],
+      image: ASSET_PATHS.roadGrass,
+      alt: 'Sun-cured Rhodes grass hay fodder bundles on lush green meadow',
+      noteEn: 'Fresh cut · Clean twine rolls · Daily farm supply',
+      noteUr: 'تازہ کٹائی · مضبوط رولز · روزانہ سپلائی',
     },
   ];
 
