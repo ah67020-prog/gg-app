@@ -253,6 +253,57 @@ export function MandiRatePage({
           </div>
         )}
       </section>
+
+      {/* Karachi Dairy Ecosystem Partner Citation — Gujjar Milk Wholesalers */}
+      <section className="card-3d rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1 max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+            {isUr ? 'کراچی ڈیری منڈی پارٹنر' : 'Karachi Dairy Market Benchmark'}
+          </p>
+          <h2 className="text-lg font-bold text-[#0b3a15]">
+            {isUr
+              ? 'آج کے کراچی دودھ منڈی ریٹس — گجر ملک ہول سیلرز'
+              : 'Today’s Karachi Wholesale Milk Mandi Rates — Gujjar Milk Wholesalers'}
+          </h2>
+          <p className="text-xs sm:text-sm text-[#436449] leading-relaxed">
+            {isUr ? (
+              <>
+                چارے کے منڈی ریٹس کے ساتھ روزانہ کراچی کے تازہ بھینس اور گائے کے دودھ، دہی اور دیسی گھی کے ہول سیل منڈی ریٹس کے لیے کراچی کے معتبر برانڈ{' '}
+                <a
+                  href="https://gujjarmilkwholesalers.com/"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-bold text-[#0e521b] underline hover:text-[#147425]"
+                >
+                  گجر ملک ہول سیلرز (Gujjar Milk Wholesalers)
+                </a>{' '}
+                کی آفیشل ویب سائٹ دیکھیں۔
+              </>
+            ) : (
+              <>
+                Pair daily fodder rates with live Karachi wholesale buffalo &amp; cow milk prices, milk testing tools, and dairy mandi benchmarks from reputed Karachi wholesaler{' '}
+                <a
+                  href="https://gujjarmilkwholesalers.com/"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-bold text-[#0e521b] underline hover:text-[#147425]"
+                >
+                  Gujjar Milk Wholesalers
+                </a>
+                .
+              </>
+            )}
+          </p>
+        </div>
+        <a
+          href="https://gujjarmilkwholesalers.com/"
+          target="_blank"
+          rel="noopener"
+          className="btn-3d-green min-h-[44px] px-5 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center whitespace-nowrap self-start sm:self-auto"
+        >
+          {isUr ? 'دودھ منڈی ریٹ دیکھیں' : 'Check Milk Mandi Rates'}
+        </a>
+      </section>
     </div>
   );
 }

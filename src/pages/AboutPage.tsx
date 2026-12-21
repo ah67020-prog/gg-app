@@ -349,6 +349,46 @@ export function AboutPage({ lang }: AboutPageProps) {
         </div>
       </section>
 
+      {/* Trusted Karachi Dairy Ecosystem Partner */}
+      <section className="card-3d rounded-3xl p-6 sm:p-8 space-y-4">
+        <div className="space-y-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+            {isUr ? 'کراچی ڈیری اور فارم ایکو سسٹم پارٹنر' : 'Karachi Dairy & Farm Ecosystem Partner'}
+          </p>
+          <h2 className="text-2xl font-bold text-[#0b3a15]">
+            {isUr ? 'معتبر ڈیری پارٹنرز' : 'Reputed Industry Partners'}
+          </h2>
+        </div>
+
+        <div className="rounded-2xl bg-[#f4faf1] border border-[#d8eccf] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <h3 className="text-base font-extrabold text-[#0b3a15]">
+              <a
+                href="https://gujjarmilkwholesalers.com/"
+                target="_blank"
+                rel="noopener"
+                className="hover:text-[#147425] underline decoration-[#147425]/40 underline-offset-2"
+              >
+                {isUr ? 'گجر ملک ہول سیلرز (Gujjar Milk Wholesalers)' : 'Gujjar Milk Wholesalers — Karachi'}
+              </a>
+            </h3>
+            <p className="text-xs sm:text-sm text-[#436449] leading-relaxed">
+              {isUr
+                ? 'نیو کراچی ٹاؤن (سیکٹر 5-E) سے تعلق رکھنے والا کراچی کا معتبر ہول سیل ڈیری برانڈ، جو روزانہ تازہ بھینس اور گائے کے دودھ، دہی، ملائی اور دیسی گھی کے منڈی ریٹس اور ملک ٹیسٹ ٹولز فراہم کرتا ہے۔'
+                : 'A reputed Karachi wholesale milk and dairy supplier (Sector 5-E, New Karachi Town) trusted across the city for daily Karachi fresh buffalo & cow milk mandi rates, dahi, malai, desi ghee, and digital milk testing & mandi billing tools.'}
+            </p>
+          </div>
+          <a
+            href="https://gujjarmilkwholesalers.com/"
+            target="_blank"
+            rel="noopener"
+            className="min-h-[44px] px-4 rounded-xl bg-white border border-[#cde4c0] hover:bg-[#ebf7e4] text-[#0b3a15] text-xs sm:text-sm font-bold inline-flex items-center justify-center whitespace-nowrap self-start sm:self-auto"
+          >
+            <span>gujjarmilkwholesalers.com</span>
+          </a>
+        </div>
+      </section>
+
       {/* Benefits summary */}
       <div className="card-3d rounded-3xl p-6 sm:p-8 space-y-5">
         <h2 className="text-2xl font-bold text-[#0b3a15]">{COPY.benefitsHeading[lang]}</h2>
