@@ -138,7 +138,7 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
           }`}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-20 sm:pt-16 sm:pb-36 lg:pb-40">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-32 sm:pt-16 sm:pb-44 lg:pb-48">
           <div className="max-w-3xl space-y-4 sm:space-y-5">
             <p className="text-xs sm:text-sm font-semibold text-[#ffe05a] drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]">
               {COPY.brandName[lang]} · Karachi · ahgrassandsilage.com
