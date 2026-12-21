@@ -36,8 +36,8 @@ export const COPY = {
     ur: 'کراچی میں مکئی کتر، پریمیم پیکیجنگ کے ساتھ کارن سائیلیج اور روڈس گراس',
   },
   heroSubtitle: {
-    en: 'Pure Maize grass (makai ki kuttar, 36kg/mun), A-quality Corn Silage with premium airtight packaging (60/80/90kg bundles & Bori), sun-cured Rhodes grass hay (80kg bundles), and Mix grass (mix kuttar) delivered across Cattle Colony and Super Highway (Memon Goth).',
-    ur: 'کیٹل کالونی اور سپر ہائی وے (میمن گوٹھ) کے ڈیری فارمز کے لیے خالص مکئی کتر (36 کلو فی بیگ)، پریمیم ہوا بند پیکیجنگ کے ساتھ اے کوالٹی کارن سائیلیج (60/80/90 کلو بنڈل اور بوری)، روڈس گراس (80 کلو بنڈل) اور مکس کتر۔',
+    en: 'Pure Maize grass (makai ki kuttar), A-quality Corn Silage with premium airtight packaging, Rhodes grass hay, and Mix grass (mix kuttar) delivered across Cattle Colony and Super Highway.',
+    ur: 'کیٹل کالونی اور سپر ہائی وے کے ڈیری فارمز کے لیے خالص مکئی کتر، پریمیم ہوا بند پیکیجنگ کے ساتھ اے کوالٹی کارن سائیلیج، روڈس گراس اور مکس کتر۔',
   },
   ctaOrder: { en: 'Order Online', ur: 'آن لائن آرڈر' },
   ctaBill: { en: 'Create Bill', ur: 'بل بنائیں' },
