@@ -155,22 +155,8 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
                 href={OFFICIAL_WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-3d-gold min-h-[48px] px-3.5 sm:px-6 py-3 rounded-xl font-bold text-xs sm:text-base inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                className="btn-3d-gold min-h-[48px] px-4 sm:px-6 py-3 rounded-xl font-bold text-xs sm:text-base inline-flex items-center justify-center whitespace-nowrap cursor-pointer"
               >
-                <svg
-                  viewBox="0 0 32 32"
-                  className="w-5 h-5 shrink-0"
-                  aria-hidden="true"
-                >
-                  <path
-                    fill="#128C7E"
-                    d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.784 6.672L2.667 29.333l6.832-1.792A13.27 13.27 0 0 0 16.002 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16.002 2.667z"
-                  />
-                  <path
-                    fill="#ffffff"
-                    d="M23.54 19.65c-.31-.16-1.85-.91-2.14-1.02-.29-.1-.5-.16-.71.16-.21.31-.81 1.02-.99 1.23-.18.21-.37.24-.68.08-.31-.16-1.33-.49-2.53-1.56-.94-.84-1.57-1.87-1.75-2.19-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.62 0 1.54 1.12 3.04 1.28 3.25.16.21 2.21 3.38 5.36 4.74.75.32 1.33.52 1.79.66.75.24 1.44.2 1.98.12.6-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37z"
-                  />
-                </svg>
                 <span>{COPY.ctaWhatsApp[lang]}</span>
               </a>
 
