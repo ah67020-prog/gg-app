@@ -130,7 +130,31 @@ export default function App() {
 
   // Dynamic per-page SEO metadata, hreflang, robots & BreadcrumbList JSON-LD for Google / AI Search / social sharing
   useEffect(() => {
-    const seo = PAGE_SEO[page];
+    const baseSeo = PAGE_SEO[page];
+    const seo =
+      page === 'export' && exportFocus === 'corn-silage'
+        ? {
+            ...baseSeo,
+            title: 'Corn Silage Export from Pakistan (HS 2308 · 40ft HQ Container) – A-H Grass & Silage',
+            description:
+              'Bulk A-quality Corn Silage export from Pakistan: HS Code 2308, 40ft HQ container (22–24 MT MOQ), 750–850 kg jumbo wrapped bales & 60/80/90 kg bundles, FOB Karachi, CNF & EX-FARM (L/C & T/T).',
+            path: '/corn-silage-export',
+            breadcrumb: 'Corn Silage Export',
+            keywords:
+              'corn silage export Pakistan, maize silage export Pakistan, corn silage price in Pakistan, HS 2308 silage, 40ft HQ container silage, jumbo silage bales 750kg 850kg, UAE Saudi Arabia Qatar',
+          }
+        : page === 'export' && exportFocus === 'rhodes-grass'
+          ? {
+              ...baseSeo,
+              title: 'Rhodes Grass Hay Export from Pakistan (Chloris gayana · HS 1214) – A-H Grass & Silage',
+              description:
+                'Export-grade double-compressed sun-cured Rhodes Grass Hay (Chloris gayana) from Pakistan: HS 1214.90, <12% moisture, 0% admixture, 1,500 MT/month, 20–550 kg bales, 40ft HQ container to UAE, Saudi Arabia & GCC.',
+              path: '/rhodes-grass-export',
+              breadcrumb: 'Rhodes Grass Export',
+              keywords:
+                'Rhodes grass export Pakistan, double compressed Rhodes grass bales, Chloris gayana exporter Karachi, Rhodes grass price UAE Dubai Abu Dhabi Sharjah Saudi Arabia, HS 1214.90',
+            }
+          : baseSeo;
     const fullUrl = `https://ahgrassandsilage.com${seo.path}`;
     document.title = seo.title;
 
@@ -185,7 +209,7 @@ export default function App() {
       });
       document.head.appendChild(script);
     }
-  }, [page]);
+  }, [page, exportFocus]);
 
   useEffect(() => {
     const onPop = () => {

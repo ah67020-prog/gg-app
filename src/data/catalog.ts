@@ -406,22 +406,22 @@ export interface PageSeoMeta {
 
 export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   home: {
-    title: 'A-H Grass & Silage Karachi – Maize Grass, Corn Silage & Rhodes Grass',
+    title: 'A-H Grass & Silage Karachi – Corn Silage Price, Maize Grass & Rhodes Grass',
     description:
-      'Maize grass (makai ki kuttar), Corn Silage with premium packaging (60/80/90kg & Bori), sun-cured Rhodes grass hay (80kg) & Mix kuttar in Karachi.',
+      'A-quality Corn Silage (Rs. 24/kg · 60/80/90kg & Bori), Maize grass (makai ki kuttar), sun-cured Rhodes grass hay (80kg · Rs. 18/kg) & Mix kuttar in Bhains Colony (Cattle Colony) & Memon Goth Karachi.',
     path: '/',
     breadcrumb: 'Home',
     keywords:
-      'A-H Grass and Silage, Karachi fodder supplier, Corn Silage Karachi, Rhodes grass hay Pakistan, makai ki kuttar, mix kuttar, Cattle Colony fodder, Memon Goth grass',
+      'A-H Grass and Silage, corn silage price in Pakistan, Bhains Colony Karachi fodder, Cattle Colony grass supplier, Corn Silage Karachi, maize silage Pakistan, Rhodes grass hay Pakistan, makai ki kuttar, mix kuttar, Memon Goth grass',
   },
   mandi: {
-    title: 'Mix Kuttar, Makai ki Kuttar & Rhodes Grass Mandi Rate Karachi',
+    title: 'Today Karachi Fodder Mandi Rate – Mix Kuttar, Corn Silage & Rhodes Grass Price',
     description:
-      'Check today’s live Mix Grass (mix kuttar / Napier aur makai ki kuttar) mandi rate, Rhodes grass hay bundle price (Rs. 18/kg), and silage bundle rates (Rs. 24/kg) in Karachi.',
+      'Check today’s live Karachi (Bhains Colony / Cattle Colony) Mix Grass (mix kuttar) mandi rate, Corn Silage price in Pakistan (Rs. 24/kg), and Rhodes grass hay rate (Rs. 18/kg).',
     path: '/mandi-rate',
     breadcrumb: 'Mandi Rate',
     keywords:
-      'Karachi fodder mandi rate today, mix kuttar rate Karachi, makai ki kuttar rate, Cattle Colony mandi rate, green grass rate Karachi, silage price Pakistan',
+      'Karachi fodder mandi rate today, corn silage price in Pakistan, silage rate per kg per maund Karachi, mix kuttar rate Bhains Colony, Cattle Colony mandi rate, green grass rate Karachi',
   },
   products: {
     title: 'Fodder Products, Kuttar & Nutrition – A-H Grass & Silage Karachi',

@@ -42,14 +42,14 @@ const SHARED_BRANCH_HTML = `
 const STATIC_ROUTES: StaticRouteSpec[] = [
   {
     route: '/',
-    title: 'A-H Grass & Silage Karachi – Maize Grass, Corn Silage & Rhodes Grass',
+    title: 'A-H Grass & Silage Karachi – Corn Silage Price, Maize Grass & Rhodes Grass',
     description:
-      'Maize grass (makai ki kuttar), Corn Silage with premium packaging (60/80/90kg & Bori), sun-cured Rhodes grass hay (80kg) & Mix kuttar in Karachi.',
+      'A-quality Corn Silage (Rs. 24/kg · 60/80/90kg & Bori), Maize grass (makai ki kuttar), sun-cured Rhodes grass hay (80kg · Rs. 18/kg) & Mix kuttar in Bhains Colony (Cattle Colony) & Memon Goth Karachi.',
     keywords:
-      'A-H Grass and Silage, Karachi fodder supplier, Corn Silage Karachi, Rhodes grass hay Pakistan, makai ki kuttar, mix kuttar, Cattle Colony fodder, Memon Goth grass',
+      'A-H Grass and Silage, corn silage price in Pakistan, Bhains Colony Karachi fodder, Cattle Colony grass supplier, Corn Silage Karachi, maize silage Pakistan, Rhodes grass hay Pakistan, double compressed Rhodes grass bales, makai ki kuttar, mix kuttar, Memon Goth grass',
     heading: 'Maize Grass, Corn Silage with Premium Packaging, and Rhodes Grass in Karachi',
     summary:
-      'Leading Karachi dairy fodder supplier and Pakistan exporter of sun-cured Rhodes grass hay (Chloris gayana), A-quality Corn Silage (60/80/90 kg bundles & Bori), Pure Maize Grass (makai ki kuttar), and Mix Grass (Napier & Maize kuttar).',
+      'Leading Karachi (Bhains Colony / Cattle Colony & Super Highway Memon Goth) dairy & beef fattening fodder supplier and Pakistan exporter of sun-cured double-compressed Rhodes grass hay (Chloris gayana, 0% admixture), A-quality Corn Silage (Rs. 24/kg · 60/80/90 kg bundles, Bori & 750–850 kg jumbo export bales), Pure Maize Grass (makai ki kuttar), and Mix Grass (Napier & Maize kuttar).',
     bullets: [
       'A-Quality Corn Silage: Rs. 24/kg — 60 kg (Rs. 1,440), 80 kg (Rs. 1,920), 90 kg (Rs. 2,160) airtight bundles & Bori.',
       'Sun-Cured Rhodes Grass Hay (Chloris gayana): Rs. 18/kg — 80 kg bundle (Rs. 1,440), <12% moisture, 1,500 MT/month export capacity.',

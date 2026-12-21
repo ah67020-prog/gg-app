@@ -73,6 +73,12 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
       aUr: 'جی ہاں۔ آپ ahgrassandsilage.com/order سے آن لائن آرڈر کر سکتے ہیں اور ahgrassandsilage.com/bill پر مفت PDF بل اور واٹس ایپ رسید بنا سکتے ہیں۔',
     },
     {
+      qEn: "What is today's corn silage price in Pakistan and Karachi (per kg, per bundle & per ton)?",
+      qUr: 'آج کراچی اور پاکستان میں کارن سائیلیج کا ریٹ (فی کلو، بنڈل اور ٹن) کیا ہے؟',
+      aEn: 'At A-H Grass & Silage (Bhains Colony / Cattle Colony & Super Highway Memon Goth), A-quality airtight Corn Silage is Rs. 24/kg: 60 kg = Rs. 1,440, 80 kg = Rs. 1,920, 90 kg = Rs. 2,160, plus Bori and custom weights (1 kg+). Bulk 40ft HQ export rates (FOB Karachi / CNF) are quoted on request.',
+      aUr: 'اے ایچ گھاس اینڈ سائیلیج (بھینس کالونی / کیٹل کالونی اور سپر ہائی وے میمن گوٹھ) پر اے کوالٹی ایئر ٹائٹ کارن سائیلیج 24 روپے/کلو ہے: 60 کلو = 1,440، 80 کلو = 1,920، 90 کلو = 2,160 روپے، بوری اور 1 کلو سے اوپر کسٹم وزن بھی دستیاب ہے۔',
+    },
+    {
       qEn: 'Does A-H Grass & Silage export Rhodes Grass hay and Corn Silage from Pakistan?',
       qUr: 'کیا اے ایچ گھاس اینڈ سائیلیج پاکستان سے روڈس گراس اور کارن سائیلیج ایکسپورٹ کرتا ہے؟',
       aEn: 'Yes. We export sun-cured Rhodes Grass hay (Chloris gayana, <12% moisture, 1,500 MT/month capacity, 06–18 MT per 40ft container) and A-quality Corn Silage on EX-FARM and CNF terms. See ahgrassandsilage.com/export.',
