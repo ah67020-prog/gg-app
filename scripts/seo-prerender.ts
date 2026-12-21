@@ -8,6 +8,8 @@ interface StaticRouteSpec {
   keywords: string;
   breadcrumb?: string;
   robots?: string;
+  htmlLang?: string;
+  htmlDir?: 'ltr' | 'rtl';
   heading: string;
   summary: string;
   bullets: string[];
@@ -223,6 +225,41 @@ const STATIC_ROUTES: StaticRouteSpec[] = [
         price: '1440',
         availability: 'https://schema.org/InStock',
         url: `${SITE_URL}/rhodes-grass-export`,
+      },
+    },
+  },
+  {
+    route: '/ar/export',
+    title: 'تصدير رودس جراس وسيلاج الذرة من باكستان إلى الخليج – A-H Grass & Silage',
+    description:
+      'تصدير علف رودس جراس (رطوبة أقل من 12%، 1,500 طن/شهر) وسيلاج الذرة درجة أولى من باكستان بحاويات 40 قدم (HQ) إلى الإمارات والسعودية وقطر وعُمان والكويت والبحرين بشروط FOB و CNF.',
+    keywords:
+      'تصدير رودس جراس من باكستان, تصدير سيلاج الذرة باكستان, علف رودس جراس الامارات السعودية قطر عمان, استيراد اعلاف من باكستان, بالات رودس جراس مضغوطة, حاوية 40 قدم سيلاج ذرة',
+    breadcrumb: 'التصدير بالعربية',
+    htmlLang: 'ar',
+    htmlDir: 'rtl',
+    heading: 'تصدير رودس جراس وسيلاج الذرة من باكستان إلى دول الخليج',
+    summary:
+      'شركة A-H Grass & Silage (AH Export Grass) توفر رودس جراس مجفف بالشمس (HS 1214.90 · رطوبة أقل من 12% · 1,500 طن/شهر) وسيلاج الذرة درجة أولى (HS 2308 · حاويات 40 قدم HQ · 22–24 طن) مع شهادة الصحة النباتية DPP وفحص SGS والشحن إلى الإمارات والسعودية وقطر وعُمان والكويت والبحرين.',
+    bullets: [
+      'رودس جراس (Chloris gayana · HS 1214.90): رطوبة أقل من 12%، بالات مضغوطة 20–500 كجم، 06–18 طن/حاوية 40 قدم.',
+      'سيلاج الذرة (HS 2308): بالات جامبو 750–850 كجم وربطات 60/80/90 كجم، 22–24 طن/حاوية 40 قدم HQ، صلاحية 24–36 شهراً.',
+      'الشحن من ميناء كراتشي وميناء قاسم بشروط EX-FARM و FOB و CNF و CIF والدفع L/C و T/T.',
+    ],
+    extraJsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: 'تصدير رودس جراس وسيلاج الذرة من باكستان (HS 1214.90 & HS 2308)',
+      inLanguage: 'ar',
+      description:
+        'تصدير رودس جراس (رطوبة أقل من 12%) وسيلاج الذرة درجة أولى من باكستان بحاويات 40 قدم مرتفعة إلى دول الخليج.',
+      image: `${SITE_URL}/src/assets/images/product_road_grass_1797787816242.jpg`,
+      brand: { '@type': 'Brand', name: 'A-H Grass & Silage (AH Export Grass)' },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE_URL}/ar/export`,
       },
     },
   },
@@ -459,6 +496,10 @@ function buildRouteHtml(baseHtml: string, spec: StaticRouteSpec): string {
     spec.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   let html = baseHtml
+    .replace(
+      /<html\s+lang="[^"]*"\s+dir="[^"]*">/,
+      `<html lang="${spec.htmlLang || 'en'}" dir="${spec.htmlDir || 'ltr'}">`
+    )
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(spec.title)}</title>`)
     .replace(
       /<meta\s+name="description"[\s\S]*?\/>/,

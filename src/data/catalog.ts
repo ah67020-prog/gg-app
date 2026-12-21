@@ -9,6 +9,7 @@ export type PageId =
   | 'tools'
   | 'about'
   | 'export'
+  | 'ar_export'
   | 'blog'
   | 'admin';
 export type ProductCategory = 'all' | 'silage' | 'road_grass' | 'green_grass' | 'dry_fodder';
@@ -485,6 +486,15 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
     breadcrumb: 'Export Grass',
     keywords:
       'export grass Pakistan, Rhodes grass hay export Pakistan, Chloris gayana exporter Karachi, corn silage export Pakistan, 40ft container hay loading, EX-FARM CNF Rhodes grass',
+  },
+  ar_export: {
+    title: 'تصدير رودس جراس وسيلاج الذرة من باكستان إلى الخليج – A-H Grass & Silage',
+    description:
+      'تصدير علف رودس جراس (رطوبة أقل من 12%، 1,500 طن/شهر) وسيلاج الذرة درجة أولى من باكستان بحاويات 40 قدم (HQ) إلى الإمارات والسعودية وقطر وعُمان والكويت والبحرين بشروط FOB و CNF.',
+    path: '/ar/export',
+    breadcrumb: 'التصدير بالعربية',
+    keywords:
+      'تصدير رودس جراس من باكستان, تصدير سيلاج الذرة باكستان, علف رودس جراس الامارات السعودية قطر عمان, استيراد اعلاف من باكستان, بالات رودس جراس مضغوطة, حاوية 40 قدم سيلاج ذرة',
   },
   blog: {
     title: 'Silage & Dairy Fodder Guides (Blog) – A-H Grass & Silage',

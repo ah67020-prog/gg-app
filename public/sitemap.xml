@@ -56,6 +56,20 @@
     </image:image>
   </url>
   <url>
+    <loc>https://ahgrassandsilage.com/ar/export</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/src/assets/images/product_road_grass_1797787816242.jpg</image:loc>
+      <image:title>تصدير رودس جراس من باكستان إلى دول الخليج</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahgrassandsilage.com/src/assets/images/product_silage_bales_1797787817749.jpg</image:loc>
+      <image:title>تصدير سيلاج الذرة من باكستان إلى الإمارات والسعودية وقطر</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ahgrassandsilage.com/products</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>

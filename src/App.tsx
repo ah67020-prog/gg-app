@@ -37,6 +37,7 @@ import { WhatsAppPage } from './pages/WhatsAppPage.tsx';
 import { ToolsPage } from './pages/ToolsPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { ExportPage, type ExportFocus } from './pages/ExportPage.tsx';
+import { ArabicExportPage } from './pages/ArabicExportPage.tsx';
 import { BlogPage } from './pages/BlogPage.tsx';
 import { AdminPage } from './pages/AdminPage.tsx';
 
@@ -65,6 +66,7 @@ function readPageFromPath(): PageId {
   if (clean === 'tools') return 'tools';
   if (clean === 'about') return 'about';
   if (clean === 'blog' || clean.startsWith('blog/')) return 'blog';
+  if (clean === 'ar/export' || clean === 'ar' || clean === 'export-ar') return 'ar_export';
   if (
     clean === 'export' ||
     clean === 'export-grass' ||
@@ -391,6 +393,7 @@ export default function App() {
           onNavigate={(p) => navigate(p)}
         />
       )}
+      {page === 'ar_export' && <ArabicExportPage onNavigate={(p) => navigate(p)} />}
       {page === 'blog' && (
         <BlogPage
           lang={lang}

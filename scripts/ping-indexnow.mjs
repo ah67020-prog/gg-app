@@ -17,6 +17,7 @@ const URL_LIST = [
   `https://${HOST}/export`,
   `https://${HOST}/corn-silage-export`,
   `https://${HOST}/rhodes-grass-export`,
+  `https://${HOST}/ar/export`,
   `https://${HOST}/order`,
   `https://${HOST}/whatsapp`,
   `https://${HOST}/bill`,

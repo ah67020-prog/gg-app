@@ -39,7 +39,7 @@ interface LayoutProps {
 
 const DESKTOP_NAV: PageId[] = ['home', 'mandi', 'products', 'order', 'bill', 'blog', 'tools'];
 
-const FOOTER_LINKS: PageId[] = ['home', 'mandi', 'products', 'export', 'blog', 'order', 'bill', 'whatsapp', 'tools', 'about'];
+const FOOTER_LINKS: PageId[] = ['home', 'mandi', 'products', 'export', 'ar_export', 'blog', 'order', 'bill', 'whatsapp', 'tools', 'about'];
 
 const MOBILE_TABS: Array<{ id: PageId; icon: typeof Home; shortEn: string; shortUr: string }> = [
   { id: 'home', icon: Home, shortEn: 'Home', shortUr: 'ہوم' },

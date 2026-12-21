@@ -485,6 +485,18 @@ export function ExportPage({
               >
                 {isUr ? 'روڈس گراس ایکسپورٹ' : 'Rhodes Grass Export (HS 1214)'}
               </a>
+              <a
+                href="/ar/export"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate('ar_export');
+                }}
+                className="px-3 py-1.5 rounded-lg border bg-white/15 text-[#ffe05a] border-[#ffe05a]/50 hover:bg-white/25 transition-colors"
+                dir="rtl"
+              >
+                العربية · التصدير للخليج
+              </a>
             </div>
 
             <p className="text-sm sm:text-base text-white/90 max-w-2xl leading-relaxed">
