@@ -242,6 +242,57 @@ export function BlogPage({ lang, slug, onSelectArticle, onNavigate }: BlogPagePr
           ))}
         </div>
 
+        {/* Recommended Karachi Ration & Feed Raw Material Partner — AB Trader */}
+        <section className="rounded-3xl bg-[#f4faf1] border border-[#cde4c0] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+              {isUr ? 'کراچی ڈیری راشن اور فیڈ پارٹنر' : 'Karachi Dairy Ration & Feed Partner'}
+            </p>
+            <h2 className="text-base sm:text-lg font-extrabold text-[#0b3a15]">
+              {isUr
+                ? 'ونڈا را مٹیریل اور کاؤ میٹس — AB Trader (بھینس کالونی، کراچی)'
+                : 'Pair Your Silage with Quality Feed Raw Materials — AB Trader (abtrader.pk)'}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#436449] leading-relaxed">
+              {isUr ? (
+                <>
+                  معیاری کارن سائیلیج اور روڈس گراس کے ساتھ متوازن ڈیری راشن (چوکر، سویا بین میل، سرسوں کھل، مکئی، گندم اور کاؤ میٹس) کے لیے بھینس کالونی کراچی کے معتبر ہول سیل سپلائر{' '}
+                  <a
+                    href="https://abtrader.pk/"
+                    target="_blank"
+                    rel="noopener"
+                    className="font-bold text-[#0e521b] underline hover:text-[#147425]"
+                  >
+                    AB Trader (abtrader.pk)
+                  </a>{' '}
+                  سے رابطہ کریں۔
+                </>
+              ) : (
+                <>
+                  To balance your daily Corn Silage and Rhodes Grass ration with trusted dairy concentrate raw materials—including wheat, maize, chokar, soybean meal, sarso khal, and durable cow mats—check reputed Bhains Colony, Karachi wholesale supplier{' '}
+                  <a
+                    href="https://abtrader.pk/"
+                    target="_blank"
+                    rel="noopener"
+                    className="font-bold text-[#0e521b] underline hover:text-[#147425]"
+                  >
+                    AB Trader (abtrader.pk)
+                  </a>
+                  .
+                </>
+              )}
+            </p>
+          </div>
+          <a
+            href="https://abtrader.pk/"
+            target="_blank"
+            rel="noopener"
+            className="min-h-[42px] px-4 rounded-xl bg-white border border-[#cde4c0] hover:bg-[#ebf7e4] text-[#0b3a15] text-xs sm:text-sm font-bold inline-flex items-center justify-center whitespace-nowrap self-start sm:self-auto"
+          >
+            abtrader.pk
+          </a>
+        </section>
+
         {/* Order CTA Band */}
         <section className="forest-arch-3d rounded-3xl p-6 sm:p-8 text-white space-y-4 text-center">
           <h2 className="text-2xl font-extrabold text-[#ffe05a]">
@@ -358,6 +409,52 @@ export function BlogPage({ lang, slug, onSelectArticle, onNavigate }: BlogPagePr
           </a>
         ))}
       </div>
+
+      {/* Blog Hub Partner Mention — AB Trader */}
+      <section className="card-3d rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1 max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#147425]">
+            {isUr ? 'کراچی ڈیری فیڈ پارٹنر' : 'Karachi Dairy Feed Ecosystem'}
+          </p>
+          <p className="text-xs sm:text-sm text-[#436449] leading-relaxed">
+            {isUr ? (
+              <>
+                سائیلیج اور ہرے چارے کے ساتھ چوکر، سویا بین میل، سرسوں کھل، گندم اور کاؤ میٹس کے لیے بھینس کالونی کراچی میں{' '}
+                <a
+                  href="https://abtrader.pk/"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-bold text-[#0e521b] underline hover:text-[#147425]"
+                >
+                  AB Trader (abtrader.pk)
+                </a>{' '}
+                وزٹ کریں۔
+              </>
+            ) : (
+              <>
+                Looking for wholesale cattle feed raw materials (wheat, maize, chokar, soybean meal, sarso khal) and cow mats in Bhains Colony, Karachi to pair with our Corn Silage? Visit{' '}
+                <a
+                  href="https://abtrader.pk/"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-bold text-[#0e521b] underline hover:text-[#147425]"
+                >
+                  AB Trader (abtrader.pk)
+                </a>
+                .
+              </>
+            )}
+          </p>
+        </div>
+        <a
+          href="https://abtrader.pk/"
+          target="_blank"
+          rel="noopener"
+          className="min-h-[42px] px-4 rounded-xl bg-[#ebf7e4] hover:bg-[#d7ecd0] border border-[#cde4c0] text-[#0b3a15] text-xs sm:text-sm font-bold inline-flex items-center justify-center whitespace-nowrap self-start sm:self-auto"
+        >
+          Visit abtrader.pk
+        </a>
+      </section>
     </div>
   );
 }

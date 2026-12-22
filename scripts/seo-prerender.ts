@@ -39,7 +39,7 @@ const SHARED_BRANCH_HTML = `
           <li><strong>Cattle Colony Branch:</strong> Road No. 7, Cattle Colony, Near Gujar Chowk, Karachi · Phone/WhatsApp: <a href="tel:+923055221857">0305-5221857</a></li>
           <li><strong>Super Highway / Memon Goth Branch:</strong> Major Fasih, Memon Goth Highway, Near Sulangi Stop, Karachi · Phone: <a href="tel:+923181199520">0318-1199520</a></li>
         </ul>
-        <p>Karachi Dairy Ecosystem Partner: <a href="https://gujjarmilkwholesalers.com/" rel="noopener">Gujjar Milk Wholesalers</a> — daily Karachi wholesale milk mandi rates &amp; dairy benchmarks.</p>
+        <p>Karachi Dairy Ecosystem Partner: <a href="https://gujjarmilkwholesalers.com/" rel="noopener">Gujjar Milk Wholesalers</a> — daily Karachi wholesale milk mandi rates &amp; dairy benchmarks · <a href="https://abtrader.pk/" rel="noopener">AB Trader (abtrader.pk)</a> — Bhains Colony wholesale cattle feed raw materials (chokar, soybean meal, sarso khal, wheat, maize &amp; cow mats).</p>
       </section>`;
 
 const STATIC_ROUTES: StaticRouteSpec[] = [
