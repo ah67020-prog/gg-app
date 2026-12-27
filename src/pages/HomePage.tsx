@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import { Suspense, lazy, type MouseEvent } from 'react';
 import {
   FileText,
   MessageCircle,
@@ -26,8 +26,12 @@ import {
 } from '../data/catalog.ts';
 import { COPY } from '../data/translations.ts';
 import { Grass3DBackdrop } from '../components/Grass3DBackdrop.tsx';
-import { ExportProcess3D } from '../components/ExportProcess3D.tsx';
 import { SafeImage } from '../components/SafeImage.tsx';
+
+// Lazy-load Three.js 3D Export showcase so it never blocks initial homepage FCP/LCP
+const ExportProcess3D = lazy(() =>
+  import('../components/ExportProcess3D.tsx').then((m) => ({ default: m.ExportProcess3D }))
+);
 
 interface HomePageProps {
   lang: Lang;
@@ -285,9 +289,17 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Interactive 3D Three.js Easy Export Process Showcase */}
+      {/* Interactive 3D Three.js Easy Export Process Showcase (lazy-loaded) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ExportProcess3D lang={lang} onNavigate={(p) => onNavigate(p)} />
+        <Suspense
+          fallback={
+            <div className="card-3d rounded-3xl p-8 text-center text-sm font-semibold text-[#3b5e42] min-h-[320px] flex items-center justify-center">
+              {isUr ? '3D ایکسپورٹ ویو لوڈ ہو رہا ہے...' : 'Loading interactive 3D Export showcase...'}
+            </div>
+          }
+        >
+          <ExportProcess3D lang={lang} onNavigate={(p) => onNavigate(p)} />
+        </Suspense>
       </section>
 
       {/* Slogan Arch Band */}

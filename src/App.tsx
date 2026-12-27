@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
   PAGE_SEO,
   SEED_MANDI_RATES,
@@ -29,17 +29,42 @@ import {
 } from './lib/storage.ts';
 import { Layout } from './components/Layout.tsx';
 import { HomePage } from './pages/HomePage.tsx';
-import { MandiRatePage } from './pages/MandiRatePage.tsx';
-import { ProductsPage } from './pages/ProductsPage.tsx';
-import { OrderPage } from './pages/OrderPage.tsx';
-import { BillMakerPage } from './pages/BillMakerPage.tsx';
-import { WhatsAppPage } from './pages/WhatsAppPage.tsx';
-import { ToolsPage } from './pages/ToolsPage.tsx';
-import { AboutPage } from './pages/AboutPage.tsx';
-import { ExportPage, type ExportFocus } from './pages/ExportPage.tsx';
-import { ArabicExportPage } from './pages/ArabicExportPage.tsx';
-import { BlogPage } from './pages/BlogPage.tsx';
-import { AdminPage } from './pages/AdminPage.tsx';
+import type { ExportFocus } from './pages/ExportPage.tsx';
+
+// Code-split secondary routes so initial homepage JS stays fast & lightweight
+const MandiRatePage = lazy(() =>
+  import('./pages/MandiRatePage.tsx').then((m) => ({ default: m.MandiRatePage }))
+);
+const ProductsPage = lazy(() =>
+  import('./pages/ProductsPage.tsx').then((m) => ({ default: m.ProductsPage }))
+);
+const OrderPage = lazy(() =>
+  import('./pages/OrderPage.tsx').then((m) => ({ default: m.OrderPage }))
+);
+const BillMakerPage = lazy(() =>
+  import('./pages/BillMakerPage.tsx').then((m) => ({ default: m.BillMakerPage }))
+);
+const WhatsAppPage = lazy(() =>
+  import('./pages/WhatsAppPage.tsx').then((m) => ({ default: m.WhatsAppPage }))
+);
+const ToolsPage = lazy(() =>
+  import('./pages/ToolsPage.tsx').then((m) => ({ default: m.ToolsPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage.tsx').then((m) => ({ default: m.AboutPage }))
+);
+const ExportPage = lazy(() =>
+  import('./pages/ExportPage.tsx').then((m) => ({ default: m.ExportPage }))
+);
+const ArabicExportPage = lazy(() =>
+  import('./pages/ArabicExportPage.tsx').then((m) => ({ default: m.ArabicExportPage }))
+);
+const BlogPage = lazy(() =>
+  import('./pages/BlogPage.tsx').then((m) => ({ default: m.BlogPage }))
+);
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage.tsx').then((m) => ({ default: m.AdminPage }))
+);
 
 function readExportFocusFromPath(): ExportFocus {
   const clean = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -332,88 +357,96 @@ export default function App() {
       {page === 'home' && (
         <HomePage lang={lang} mandiRates={mandiRates} onNavigate={navigate} />
       )}
-      {page === 'mandi' && (
-        <MandiRatePage
-          lang={lang}
-          rates={mandiRates}
-          history={mandiHistory}
-          onNavigate={(p) => navigate(p)}
-          onNotify={showToast}
-        />
-      )}
-      {page === 'products' && (
-        <ProductsPage
-          lang={lang}
-          products={products}
-          initialCategory={productsCategory}
-          cartItems={orderCart}
-          onAddToOrder={handleAddToOrder}
-          onAddToBill={handleAddToBill}
-          onNavigate={(p) => navigate(p)}
-          onNotify={showToast}
-        />
-      )}
-      {page === 'order' && (
-        <OrderPage
-          lang={lang}
-          products={products}
-          cartItems={orderCart}
-          onChangeCart={setOrderCart}
-          onNotify={showToast}
-        />
-      )}
-      {page === 'bill' && (
-        <BillMakerPage
-          lang={lang}
-          products={products}
-          items={billItems}
-          onChangeItems={setBillItems}
-          savedBills={savedBills}
-          onSaveBill={handleSaveBill}
-          onDeleteBill={handleDeleteBill}
-          onNotify={showToast}
-        />
-      )}
-      {page === 'whatsapp' && (
-        <WhatsAppPage lang={lang} products={products} onNotify={showToast} />
-      )}
-      {page === 'tools' && (
-        <ToolsPage
-          lang={lang}
-          products={products}
-          onSendRationToBill={handleSendRationToBill}
-        />
-      )}
-      {page === 'about' && <AboutPage lang={lang} />}
-      {page === 'export' && (
-        <ExportPage
-          lang={lang}
-          focus={exportFocus}
-          onSelectFocus={navigateToExportFocus}
-          onNavigate={(p) => navigate(p)}
-        />
-      )}
-      {page === 'ar_export' && <ArabicExportPage onNavigate={(p) => navigate(p)} />}
-      {page === 'blog' && (
-        <BlogPage
-          lang={lang}
-          slug={blogSlug}
-          onSelectArticle={navigateToBlog}
-          onNavigate={(p) => navigate(p)}
-        />
-      )}
-      {page === 'admin' && (
-        <AdminPage
-          lang={lang}
-          products={products}
-          mandiRates={mandiRates}
-          savedBills={savedBills}
-          onRefreshData={refreshData}
-          onDeleteBill={handleDeleteBill}
-          onConvertOrderToBill={handleConvertOrderToBill}
-          onNotify={showToast}
-        />
-      )}
+      <Suspense
+        fallback={
+          <div className="max-w-7xl mx-auto px-4 py-16 text-center text-sm font-semibold text-[#3b5e42]">
+            {lang === 'ur' ? 'لوڈ ہو رہا ہے...' : 'Loading...'}
+          </div>
+        }
+      >
+        {page === 'mandi' && (
+          <MandiRatePage
+            lang={lang}
+            rates={mandiRates}
+            history={mandiHistory}
+            onNavigate={(p) => navigate(p)}
+            onNotify={showToast}
+          />
+        )}
+        {page === 'products' && (
+          <ProductsPage
+            lang={lang}
+            products={products}
+            initialCategory={productsCategory}
+            cartItems={orderCart}
+            onAddToOrder={handleAddToOrder}
+            onAddToBill={handleAddToBill}
+            onNavigate={(p) => navigate(p)}
+            onNotify={showToast}
+          />
+        )}
+        {page === 'order' && (
+          <OrderPage
+            lang={lang}
+            products={products}
+            cartItems={orderCart}
+            onChangeCart={setOrderCart}
+            onNotify={showToast}
+          />
+        )}
+        {page === 'bill' && (
+          <BillMakerPage
+            lang={lang}
+            products={products}
+            items={billItems}
+            onChangeItems={setBillItems}
+            savedBills={savedBills}
+            onSaveBill={handleSaveBill}
+            onDeleteBill={handleDeleteBill}
+            onNotify={showToast}
+          />
+        )}
+        {page === 'whatsapp' && (
+          <WhatsAppPage lang={lang} products={products} onNotify={showToast} />
+        )}
+        {page === 'tools' && (
+          <ToolsPage
+            lang={lang}
+            products={products}
+            onSendRationToBill={handleSendRationToBill}
+          />
+        )}
+        {page === 'about' && <AboutPage lang={lang} />}
+        {page === 'export' && (
+          <ExportPage
+            lang={lang}
+            focus={exportFocus}
+            onSelectFocus={navigateToExportFocus}
+            onNavigate={(p) => navigate(p)}
+          />
+        )}
+        {page === 'ar_export' && <ArabicExportPage onNavigate={(p) => navigate(p)} />}
+        {page === 'blog' && (
+          <BlogPage
+            lang={lang}
+            slug={blogSlug}
+            onSelectArticle={navigateToBlog}
+            onNavigate={(p) => navigate(p)}
+          />
+        )}
+        {page === 'admin' && (
+          <AdminPage
+            lang={lang}
+            products={products}
+            mandiRates={mandiRates}
+            savedBills={savedBills}
+            onRefreshData={refreshData}
+            onDeleteBill={handleDeleteBill}
+            onConvertOrderToBill={handleConvertOrderToBill}
+            onNotify={showToast}
+          />
+        )}
+      </Suspense>
 
       {toast && (
         <div
