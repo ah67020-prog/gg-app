@@ -27,6 +27,7 @@ export interface BranchInfo {
   whatsappDigits: string;
   mapsQuery: string;
   mapsUrl?: string;
+  reviewUrl?: string;
 }
 
 export interface ProductNutrition {
@@ -142,6 +143,7 @@ export const BRANCHES: BranchInfo[] = [
     whatsappDigits: '923055221857',
     mapsQuery: 'Road No 7 Cattle Colony Near Gujar Chowk Karachi',
     mapsUrl: 'https://maps.app.goo.gl/4yLPrym4wN28T8VN8',
+    reviewUrl: 'https://g.page/r/CRGhxIbFmqIUEBM/review',
   },
   {
     id: 'branch2',
@@ -156,6 +158,7 @@ export const BRANCHES: BranchInfo[] = [
     whatsappDigits: '923181199520',
     mapsQuery: 'Major Fasih Memon Goth Highway Near Sulangi Stop Karachi',
     mapsUrl: 'https://maps.app.goo.gl/afE3mpm3fmh2Qin47',
+    reviewUrl: 'https://g.page/r/CSxlZfoqnuwyEBM/review',
   },
 ];
 

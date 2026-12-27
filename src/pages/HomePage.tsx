@@ -11,6 +11,7 @@ import {
   TrendingDown,
   ShoppingCart,
   HelpCircle,
+  Star,
 } from 'lucide-react';
 import {
   ASSET_PATHS,
@@ -397,6 +398,17 @@ export function HomePage({ lang, mandiRates, onNavigate }: HomePageProps) {
                   <MapPin className="w-4 h-4 text-[#147425]" aria-hidden="true" />
                   <span>{COPY.ctaDirections[lang]}</span>
                 </a>
+                {branch.reviewUrl && (
+                  <a
+                    href={branch.reviewUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="min-h-[44px] px-4 py-2 rounded-xl bg-[#fff8dc] border border-[#f2d06b] hover:bg-[#ffefad] text-[#5c4300] text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <Star className="w-4 h-4 text-[#d99b00] fill-[#f5b400] shrink-0" aria-hidden="true" />
+                    <span>{isUr ? 'گوگل ریویو دیں' : 'Review on Google'}</span>
+                  </a>
+                )}
               </div>
             </div>
           ))}
